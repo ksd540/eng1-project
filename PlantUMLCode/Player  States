@@ -1,0 +1,10 @@
+@startuml
+[*]->BasePlayerState
+BasePlayerState : Sprite = normal sprite
+
+BasePlayerState -> PlayerWithSeed : seed obtained
+
+PlayerWithSeed : Sprite = seed sprite
+
+PlayerWithSeed -> BasePlayerState : seed used
+@enduml
