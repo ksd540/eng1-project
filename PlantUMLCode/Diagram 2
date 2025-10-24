@@ -1,0 +1,54 @@
+@startuml
+title UI & Menus — Component View
+
+skinparam dpi 300
+skinparam shadowing false
+skinparam componentStyle rectangle
+skinparam packageStyle rectangle
+skinparam defaultFontSize 15
+skinparam linetype ortho
+skinparam nodesep 55
+skinparam ranksep 75
+skinparam ArrowThickness 1.2
+skinparam wrapWidth 130
+top to bottom direction
+
+component "Game\nOrchestrator" as Orchestrator
+component "Audio\n(Music/SFX)" as Audio
+
+package "UI & Menus" as UI {
+  component "Start\nScreen" as StartScreen
+  component "Pause\nScreen" as PauseScreen
+  component "Settings\nScreen" as SettingsScreen
+  component "Game Over\nScreen" as GameOverScreen
+  component "HUD:\nScore" as HudScore
+  component "HUD:\nTimer" as HudTimer
+  component "Start\nButton" as StartBtn
+  component "Pause\nButton" as PauseBtn
+  component "Volume\nControl" as VolumeCtrl
+  component "Pop-ups" as Popups
+}
+
+StartBtn --> Orchestrator : startGame()
+PauseBtn --> Orchestrator : pause()
+SettingsScreen --> Orchestrator : backToGame()
+
+Orchestrator --> StartScreen    : show/hide
+Orchestrator --> PauseScreen    : show/hide
+Orchestrator --> SettingsScreen : show/hide
+Orchestrator --> GameOverScreen : show(score/result)
+Orchestrator --> HudScore       : setScore
+Orchestrator --> HudTimer       : setTime
+Orchestrator --> Popups         : show(msg)
+
+VolumeCtrl --> Audio : setVolume\n/ muteToggle
+
+StartScreen -[dotted]-> StartBtn
+PauseScreen -[dotted]-> PauseBtn
+SettingsScreen -[dotted]-> VolumeCtrl
+
+legend bottom
+  Start, Pause, Settings, Game Over screens.
+  HUD (Score/Timer), buttons, pop-ups, volume control.
+end legend
+@enduml
