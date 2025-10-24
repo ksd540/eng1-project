@@ -16,13 +16,13 @@ top to bottom direction
 component "Game\nOrchestrator" as Orchestrator
 component "Audio\n(Music/SFX)" as Audio
 
-package "UI & Menus" as UI {
+package "\n                                                             UI & Menus" as UI {
   component "Start\nScreen" as StartScreen
   component "Pause\nScreen" as PauseScreen
   component "Settings\nScreen" as SettingsScreen
   component "Game Over\nScreen" as GameOverScreen
-  component "HUD:\nScore" as HudScore
-  component "HUD:\nTimer" as HudTimer
+  component "Score" as HudScore
+  component "Timer" as HudTimer
   component "Start\nButton" as StartBtn
   component "Pause\nButton" as PauseBtn
   component "Volume\nControl" as VolumeCtrl
@@ -36,10 +36,10 @@ SettingsScreen --> Orchestrator : backToGame()
 Orchestrator --> StartScreen    : show/hide
 Orchestrator --> PauseScreen    : show/hide
 Orchestrator --> SettingsScreen : show/hide
-Orchestrator --> GameOverScreen : show(score/result)
-Orchestrator --> HudScore       : setScore
-Orchestrator --> HudTimer       : setTime
-Orchestrator --> Popups         : show(msg)
+Orchestrator --> GameOverScreen : show(score/result)?
+Orchestrator --> HudScore       : setScore?
+Orchestrator --> HudTimer       : setTime?
+Orchestrator --> Popups         : show(msg)?
 
 VolumeCtrl --> Audio : setVolume\n/ muteToggle
 
@@ -48,7 +48,14 @@ PauseScreen -[dotted]-> PauseBtn
 SettingsScreen -[dotted]-> VolumeCtrl
 
 legend bottom
-  Start, Pause, Settings, Game Over screens.
-  HUD (Score/Timer), buttons, pop-ups, volume control.
+CRC Stereotypes: 
+- Pup-Ups - Service Provider
+- Volume Control -  Interfacer, Service Provider
+- Score - Information Holder, Coordinator
+- Timer - Information Holder
+
+UI Interacts with Orchestrator for state change
+and with audio for volume/mute.
+Function names are still examples and not finalised.
 end legend
 @enduml
