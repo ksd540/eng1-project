@@ -15,18 +15,18 @@ top to bottom direction
 
 component "Game\nOrchestrator" as Orchestrator
 rectangle "UI &\nMenus" as UI
-rectangle "World\n(Map/Tiles)" as World
-rectangle "Entities\n(Player, Duck…)" as Entities
+rectangle "Map/Tiles" as Map
+rectangle "Entities\n(Player)" as Entities
 rectangle "Game Logic /\nSystems" as Systems
 rectangle "Event\nSystem" as Events
 rectangle "Audio\n(Music/SFX)" as Audio
 
 Orchestrator --> UI       : UI commands /\ncollect input
-Orchestrator --> World    : map queries /\nplacement/collision
-Orchestrator --> Entities : spawn /\nlifecycle update
-Orchestrator --> Systems  : per-tick rules /\nscoring/movement
-Orchestrator --> Events   : publish /\nsubscribe
-Orchestrator --> Audio    : music/SFX cues
+Orchestrator --> Map    : map queries /\nplacement/collision
+Orchestrator --> Entities : spawn /\n update
+Orchestrator --> Systems  : rules /\nscoring/movement
+Orchestrator --> Events   : push
+Orchestrator --> Audio    : \nmusic cues
 
 UI ..> Audio       : volume /\nmute
 Events ..> Systems : dispatch\ntriggers
