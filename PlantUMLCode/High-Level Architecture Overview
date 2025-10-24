@@ -1,0 +1,38 @@
+@startuml
+title High-Level Architecture Overview
+
+skinparam dpi 300
+skinparam shadowing false
+skinparam componentStyle rectangle
+skinparam packageStyle rectangle
+skinparam defaultFontSize 15
+skinparam linetype ortho
+skinparam nodesep 55
+skinparam ranksep 75
+skinparam ArrowThickness 1.2
+skinparam wrapWidth 130
+top to bottom direction
+
+component "Game\nOrchestrator" as Orchestrator
+rectangle "UI &\nMenus" as UI
+rectangle "Map/Tiles" as Map
+rectangle "Entities\n(Player)" as Entities
+rectangle "Game Logic /\nSystems" as Systems
+rectangle "Event\nSystem" as Events
+rectangle "Audio\n(Music/SFX)" as Audio
+
+Orchestrator --> UI       : UI commands /\ncollect input
+Orchestrator --> Map    : map queries /\nplacement/collision
+Orchestrator --> Entities : spawn /\n update
+Orchestrator --> Systems  : rules /\nscoring/movement
+Orchestrator --> Events   : push
+Orchestrator --> Audio    : \nmusic cues
+
+UI ..> Audio       : volume /\nmute
+Events ..> Systems : dispatch\ntriggers
+
+legend bottom
+  Shows only major components and dependencies.
+  Internals are detailed in following diagrams.
+end legend
+@enduml

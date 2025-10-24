@@ -1,0 +1,9 @@
+@startuml
+[*] -> DuckResting
+
+DuckResting : Sprite = DuckResting\nCollision = True
+
+DuckResting -> DuckHappy : Seeds given
+
+DuckHappy : Sprite = DuckHappy\nCollision=False
+@enduml
