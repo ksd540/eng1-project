@@ -1,0 +1,18 @@
+@startuml
+hide empty description
+[*] -> StartScreen
+
+StartScreen --> GameScreen : Start button\npressed
+
+GameScreen --> PauseScreen : Pause button\npressed
+
+PauseScreen -up-> GameScreen : Resume button\npressed
+
+GameScreen -left-> WinScreen : Game win event\ntriggered
+
+WinScreen -up-> StartScreen : Main menu button\npressed
+
+GameScreen -> LoseScreen : timer ends
+
+LoseScreen -up-> StartScreen
+@enduml

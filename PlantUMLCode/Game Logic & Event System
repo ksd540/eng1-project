@@ -1,0 +1,60 @@
+@startuml
+title Game Logic & Event System
+
+skinparam dpi 300
+skinparam shadowing false
+skinparam componentStyle rectangle
+skinparam packageStyle rectangle
+skinparam defaultFontSize 15
+skinparam linetype ortho
+skinparam nodesep 55
+skinparam ranksep 75
+skinparam ArrowThickness 1.2
+skinparam wrapWidth 130
+top to bottom direction
+
+component "Game\nOrchestrator" as Orchestrator
+component "World" as World
+component "Entities" as Entities
+component "Audio" as Audio
+
+package "Systems" as SysPkg {
+  component "Movement\nSystem" as Movement
+  component "SpeedBoost\nSystem" as SpeedBoost
+  component "Score\nCalculator" as ScoreCalc
+  component "Game Over\nConditions" as GameOverLogic
+}
+
+package "Events" as EventPkg {
+  component "EventBus" as EventBus
+  component "Inhaler\nEvent" as InhalerEvent
+  component "Hidden\nEvent" as HiddenEvent
+  component "Negative\nEvent" as NegativeEvent
+}
+
+Orchestrator --> SysPkg
+Orchestrator --> EventBus
+
+SysPkg --> World
+SysPkg --> Entities
+
+Entities --> EventBus
+World --> EventBus
+
+EventBus --> InhalerEvent
+EventBus --> HiddenEvent
+EventBus --> NegativeEvent
+
+InhalerEvent --> SpeedBoost
+HiddenEvent --> Movement
+NegativeEvent --> Audio
+
+ScoreCalc --> Orchestrator
+GameOverLogic --> Orchestrator
+GameOverLogic --> Audio
+
+legend bottom
+  Movement, SpeedBoost, Score, GameOver logic.
+  EventBus routes Inhaler, Hidden, Negative events.
+end legend
+@enduml

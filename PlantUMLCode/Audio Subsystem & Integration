@@ -1,0 +1,60 @@
+@startuml
+title Audio Subsystem & Integration
+
+skinparam dpi 300
+skinparam shadowing false
+skinparam componentStyle rectangle
+skinparam packageStyle rectangle
+skinparam defaultFontSize 15
+skinparam linetype ortho
+skinparam nodesep 55
+skinparam ranksep 75
+skinparam ArrowThickness 1.2
+skinparam wrapWidth 130
+top to bottom direction
+
+component "Game\nOrchestrator" as Orchestrator
+component "UI:\nVolume Control" as VolumeCtrl
+
+package "Events" as EventPkg {
+  component "EventBus" as EventBus
+  component "Negative\nEvent" as NegativeEvent
+  component "Hidden\nEvent" as HiddenEvent
+  component "Inhaler\nEvent" as InhalerEvent
+}
+
+package "Systems" as Systems {
+  component "Game Over\nConditions" as GameOverLogic
+  component "Movement\nSystem" as Movement
+}
+
+package "Audio" as AudioPkg {
+  component "Music" as Music
+  component "Sound\nEffects" as SFX
+}
+
+Orchestrator --> Music : play()\npause()/stop()
+Orchestrator --> SFX   : play sound
+
+VolumeCtrl --> Music : setVolume\n/ muteToggle
+VolumeCtrl --> SFX   : setVolume\n/ muteToggle
+
+EventBus --> NegativeEvent
+EventBus --> HiddenEvent
+EventBus --> InhalerEvent
+
+NegativeEvent --> SFX : play\nblocked
+HiddenEvent  --> SFX : play\ninvert
+InhalerEvent --> SFX : play\npowerup
+
+GameOverLogic --> Music : stop\nplay end
+GameOverLogic --> SFX   : play\nwin/lose
+
+Movement ..> SFX
+
+legend bottom
+  Music and SFX as service providers.
+  Volume Control adjusts volume/mute.
+  Events and Game Logic trigger audio cues.
+end legend
+@enduml
