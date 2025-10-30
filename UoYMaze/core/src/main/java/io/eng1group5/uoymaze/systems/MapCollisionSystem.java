@@ -1,7 +1,5 @@
 package io.eng1group5.uoymaze.systems;
 
-import java.util.HashMap;
-
 import com.badlogic.gdx.maps.tiled.TiledMap;
 import com.badlogic.gdx.maps.tiled.TiledMapTileLayer;
 import com.badlogic.gdx.maps.tiled.TiledMapTile;
