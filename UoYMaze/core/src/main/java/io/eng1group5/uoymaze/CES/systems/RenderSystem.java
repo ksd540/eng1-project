@@ -1,4 +1,4 @@
-package io.eng1group5.uoymaze.systems;
+package io.eng1group5.uoymaze.CES.systems;
 
 import com.badlogic.ashley.core.*;
 import com.badlogic.ashley.utils.ImmutableArray;
@@ -10,9 +10,9 @@ import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.maps.tiled.renderers.OrthogonalTiledMapRenderer;
-import io.eng1group5.uoymaze.components.PositionComponent;
-import io.eng1group5.uoymaze.components.PlayerComponent;
-import io.eng1group5.uoymaze.orchestrators.EventOrchestrator;
+import io.eng1group5.uoymaze.CES.components.PositionComponent;
+import io.eng1group5.uoymaze.CES.components.PlayerComponent;
+import io.eng1group5.uoymaze.CES.orchestrators.EventOrchestrator;
 
 public class RenderSystem extends EntitySystem {
 

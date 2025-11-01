@@ -1,4 +1,4 @@
-package io.eng1group5.uoymaze.components;
+package io.eng1group5.uoymaze.CES.components;
 
 import com.badlogic.ashley.core.Component;
 
