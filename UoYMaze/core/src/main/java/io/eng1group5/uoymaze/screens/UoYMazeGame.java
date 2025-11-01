@@ -11,12 +11,13 @@ import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
  */
 public class UoYMazeGame extends Game {
 
-    SpriteBatch batch;
-    ShapeRenderer shapeRenderer;
-    BitmapFont font;
+    protected SpriteBatch batch;
+    protected ShapeRenderer shapeRenderer;
+    protected BitmapFont font;
 
     @Override
     public void create() {
+        // This is the entry point of the game
         batch = new SpriteBatch();
         shapeRenderer = new ShapeRenderer();
         font = new BitmapFont();
@@ -26,8 +27,8 @@ public class UoYMazeGame extends Game {
 
     @Override
     public void render() {
+        // Called continuously to allow the screen to be redrawn for animation
         super.render();
-        System.out.println("Main.render()");
     }
 
     @Override

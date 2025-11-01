@@ -19,6 +19,8 @@ public class StartScreen implements Screen {
 
     @Override
     public void show(){
+        // Listen for the user to press the space key
+        // When it is pressed, set the screen to the game screen
         Gdx.input.setInputProcessor(new InputAdapter() {
             @Override
             public boolean keyDown(int keyCode) {
@@ -36,28 +38,26 @@ public class StartScreen implements Screen {
         Gdx.gl.glClearColor(0, .25f, 0, 1);
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
         GAME.batch.begin();
-        GAME.font.draw(GAME.batch, "Title Screen!", Gdx.graphics.getWidth() * .45f, Gdx.graphics.getHeight() * .75f);
-        GAME.font.draw(GAME.batch, "Escape the maze by finding Central Hall.", Gdx.graphics.getWidth() * .10f, Gdx.graphics.getHeight() * .55f);
-        GAME.font.draw(GAME.batch, "Remember that ducks enjoy seeds, and that the damp can make you disorientated.", Gdx.graphics.getWidth() * .10f, Gdx.graphics.getHeight() * .35f);
-        GAME.font.draw(GAME.batch, "You have 5 minutes! Press space to play.", Gdx.graphics.getWidth() * .30f, Gdx.graphics.getHeight() * .15f);
+
+        GAME.font.draw(GAME.batch, "Title Screen!", Gdx.graphics.getWidth() * .45f,
+            Gdx.graphics.getHeight() * .75f);
+        GAME.font.draw(GAME.batch, "Escape the maze by finding Central Hall.", Gdx.graphics.getWidth() * .10f,
+            Gdx.graphics.getHeight() * .55f);
+        GAME.font.draw(GAME.batch, "Remember that ducks enjoy seeds, and that the damp can make you disorientated.",
+            Gdx.graphics.getWidth() * .10f, Gdx.graphics.getHeight() * .35f);
+        GAME.font.draw(GAME.batch, "You have 5 minutes! Press space to play.", Gdx.graphics.getWidth() * .30f,
+            Gdx.graphics.getHeight() * .15f);
         GAME.batch.end();
-        System.out.println("StartScreen.render()");
     }
 
     @Override
-    public void resize(int width, int height) {
-
-    }
+    public void resize(int width, int height) {}
 
     @Override
-    public void pause() {
-
-    }
+    public void pause() {}
 
     @Override
-    public void resume() {
-
-    }
+    public void resume() {}
 
     @Override
     public void hide(){
@@ -65,7 +65,5 @@ public class StartScreen implements Screen {
     }
 
     @Override
-    public void dispose() {
-
-    }
+    public void dispose() {}
 }

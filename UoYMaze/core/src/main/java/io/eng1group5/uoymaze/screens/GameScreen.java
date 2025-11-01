@@ -22,7 +22,7 @@ public class GameScreen implements Screen {
 
     @Override
     public void show() {
-        // automatically called when this screen becomes the current screen
+        // Automatically called when this screen becomes the current screen
 
         // Creates the camera.
         OrthographicCamera camera = new OrthographicCamera();
@@ -34,6 +34,7 @@ public class GameScreen implements Screen {
         OrthogonalTiledMapRenderer renderer = new OrthogonalTiledMapRenderer(map, 1f);
         // Creates the main game orchestrator.
         gameOrchestrator = new GameOrchestrator(map, camera, renderer);
+
         GAME.render();
     }
 
@@ -42,23 +43,16 @@ public class GameScreen implements Screen {
         // Renders the new frame using the GameOrchestrator's update method.
         delta = Gdx.graphics.getDeltaTime();
         gameOrchestrator.update(delta);
-        System.out.println("GameScreen.render(delta)");
     }
 
     @Override
-    public void resize(int width, int height) {
-
-    }
+    public void resize(int width, int height) {}
 
     @Override
-    public void pause() {
-
-    }
+    public void pause() {}
 
     @Override
-    public void resume() {
-
-    }
+    public void resume() {}
 
     @Override
     public void hide() {
