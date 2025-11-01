@@ -23,13 +23,12 @@ public class StartScreen implements Screen {
             @Override
             public boolean keyDown(int keyCode) {
                 if (keyCode == Input.Keys.SPACE) {
-                    System.out.println("Space pressed");
                     GAME.setScreen(new GameScreen(GAME));
+                    GAME.render();
                 }
                 return true;
             }
         });
-        System.out.println("StartScreen.show()");
     }
 
     @Override
@@ -37,11 +36,11 @@ public class StartScreen implements Screen {
         Gdx.gl.glClearColor(0, .25f, 0, 1);
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
         GAME.batch.begin();
-        GAME.font.draw(GAME.batch, "Title Screen!", Gdx.graphics.getWidth() * .25f, Gdx.graphics.getHeight() * .75f);
-        GAME.font.draw(GAME.batch, "Click the circle to win.", Gdx.graphics.getWidth() * .25f, Gdx.graphics.getHeight() * .5f);
-        GAME.font.draw(GAME.batch, "Press space to play.", Gdx.graphics.getWidth() * .25f, Gdx.graphics.getHeight() * .25f);
+        GAME.font.draw(GAME.batch, "Title Screen!", Gdx.graphics.getWidth() * .45f, Gdx.graphics.getHeight() * .75f);
+        GAME.font.draw(GAME.batch, "Escape the maze by finding Central Hall.", Gdx.graphics.getWidth() * .10f, Gdx.graphics.getHeight() * .55f);
+        GAME.font.draw(GAME.batch, "Remember that ducks enjoy seeds, and that the damp can make you disorientated.", Gdx.graphics.getWidth() * .10f, Gdx.graphics.getHeight() * .35f);
+        GAME.font.draw(GAME.batch, "You have 5 minutes! Press space to play.", Gdx.graphics.getWidth() * .30f, Gdx.graphics.getHeight() * .15f);
         GAME.batch.end();
-        System.out.println("StartScreen.render()");
     }
 
     @Override

@@ -34,13 +34,12 @@ public class GameScreen implements Screen {
         OrthogonalTiledMapRenderer renderer = new OrthogonalTiledMapRenderer(map, 1f);
         // Creates the main game orchestrator.
         gameOrchestrator = new GameOrchestrator(map, camera, renderer);
-        System.out.println("GameScreen.show()");
     }
 
     @Override
     public void render(float delta) {
         // Renders the new frame using the GameOrchestrator's update method.
-        //delta = Gdx.graphics.getDeltaTime();
+        delta = Gdx.graphics.getDeltaTime();
         gameOrchestrator.update(delta);
         System.out.println("GameScreen.render(delta)");
     }

@@ -21,6 +21,7 @@ public class UoYMazeGame extends Game {
         shapeRenderer = new ShapeRenderer();
         font = new BitmapFont();
         setScreen(new StartScreen(this));
+        super.render();
     }
 
     @Override
@@ -28,5 +29,10 @@ public class UoYMazeGame extends Game {
         batch.dispose();
         shapeRenderer.dispose();
         font.dispose();
+    }
+
+    @Override
+    public void render() {
+        super.render();
     }
 }
