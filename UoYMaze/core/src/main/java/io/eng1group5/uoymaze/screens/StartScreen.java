@@ -41,6 +41,7 @@ public class StartScreen implements Screen {
         GAME.font.draw(GAME.batch, "Remember that ducks enjoy seeds, and that the damp can make you disorientated.", Gdx.graphics.getWidth() * .10f, Gdx.graphics.getHeight() * .35f);
         GAME.font.draw(GAME.batch, "You have 5 minutes! Press space to play.", Gdx.graphics.getWidth() * .30f, Gdx.graphics.getHeight() * .15f);
         GAME.batch.end();
+        System.out.println("StartScreen.render()");
     }
 
     @Override

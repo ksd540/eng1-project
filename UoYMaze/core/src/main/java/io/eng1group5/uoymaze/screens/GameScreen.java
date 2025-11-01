@@ -34,6 +34,7 @@ public class GameScreen implements Screen {
         OrthogonalTiledMapRenderer renderer = new OrthogonalTiledMapRenderer(map, 1f);
         // Creates the main game orchestrator.
         gameOrchestrator = new GameOrchestrator(map, camera, renderer);
+        GAME.render();
     }
 
     @Override

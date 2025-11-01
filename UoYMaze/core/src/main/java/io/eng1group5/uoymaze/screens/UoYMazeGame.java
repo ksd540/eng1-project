@@ -16,7 +16,7 @@ public class UoYMazeGame extends Game {
     BitmapFont font;
 
     @Override
-    public void create () {
+    public void create() {
         batch = new SpriteBatch();
         shapeRenderer = new ShapeRenderer();
         font = new BitmapFont();
@@ -25,14 +25,15 @@ public class UoYMazeGame extends Game {
     }
 
     @Override
-    public void dispose () {
-        batch.dispose();
-        shapeRenderer.dispose();
-        font.dispose();
+    public void render() {
+        super.render();
+        System.out.println("Main.render()");
     }
 
     @Override
-    public void render() {
-        super.render();
+    public void dispose() {
+        batch.dispose();
+        shapeRenderer.dispose();
+        font.dispose();
     }
 }
