@@ -16,9 +16,11 @@ public class Main extends ApplicationAdapter {
     public void create() {
         // Creates the camera.
         OrthographicCamera camera = new OrthographicCamera();
+        final int VIEWPORT_WIDTH = 320;
+        final int VIEWPORT_HEIGHT = 240;
         // 320x240 is NOT the resolution. Changing these values will change the amount of space visible on screen.
         // smaller viewport = more zoomed in.
-        camera.setToOrtho(false, 320, 240);
+        camera.setToOrtho(false, VIEWPORT_WIDTH, VIEWPORT_HEIGHT);
         // Loads the tilemap.
         TiledMap map = new TmxMapLoader().load("maps/maze.tmx");
         OrthogonalTiledMapRenderer renderer = new OrthogonalTiledMapRenderer(map, 1f);

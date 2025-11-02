@@ -17,12 +17,41 @@ public class MapCollisionSystem {
         this.PLAYER_SIZE = playerSize;
     }
 
-    public int check(float x, float y) {
+    public CollisionType check(float x, float y) {
 
         return check(x, y, PLAYER_SIZE / 2f);
     }
 
-    public int check(float x, float y, float halfSize) {
+    public enum TileIds {
+        FLOOR_1(1),
+        FLOOR_2(2),
+        WHITE_WALL(3),
+        GREEN_WALL(4),
+        DUCK(5),
+        SEED(6),
+        HIDDEN(7),
+        INHALER(8),
+        END_DOOR(9);
+
+        private final int tileId;
+
+        TileIds(int tileId) {
+            this.tileId = tileId;
+        }
+
+        public int tileId() {
+            return this.tileId;
+        }
+
+    }
+
+    public enum CollisionType {
+        NO_COLLISION,
+        WALL,
+        END_DOOR;
+    }
+
+    public CollisionType check(float x, float y, float halfSize) {
         // Gets the first layer from the tilemap. Currently the map only has one layer.
         TiledMapTileLayer layer = (TiledMapTileLayer) MAP.getLayers().get(0);
         // These variables track the tiles the player is currently in or attempting to move to.
@@ -38,23 +67,15 @@ public class MapCollisionSystem {
                 // Checks the cell and the individual tiles in that cell.
                 TiledMapTileLayer.Cell cell = layer.getCell(tileX, tileY);
                 TiledMapTile tile = cell.getTile();
-                // Retrieves the IDs of the tiles. Current tile IDs are:
-                // 1 & 2 = floor
-                // 3 & 4 = walls
-                // 5 = duck
-                // 6 = seeds
-                // 7 = hidden tile
-                // 8 = inhaler
-                // 9 = end door
                 int id = tile.getId();
-                if (id == 3 || id == 4) {
-                    return 1;
+                if (id == TileIds.GREEN_WALL.tileId() || id == TileIds.WHITE_WALL.tileId()) {
+                    return CollisionType.WALL;
                 }
-                if (id == 9) {
-                    return 9;
+                if (id == TileIds.END_DOOR.tileId()) {
+                    return CollisionType.END_DOOR;
                 }
             }
         }
-        return 0;
+        return CollisionType.NO_COLLISION;
     }
 }
