@@ -6,7 +6,7 @@ import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.maps.tiled.TiledMap;
 import com.badlogic.gdx.maps.tiled.TmxMapLoader;
 import com.badlogic.gdx.maps.tiled.renderers.OrthogonalTiledMapRenderer;
-import io.eng1group5.uoymaze.CES.orchestrators.GameOrchestrator;
+import io.eng1group5.uoymaze.ECS.orchestrators.GameOrchestrator;
 
 /**
  * The game screen (in which the user will play the maze game)

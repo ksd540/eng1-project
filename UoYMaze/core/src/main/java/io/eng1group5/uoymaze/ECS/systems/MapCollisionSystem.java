@@ -1,4 +1,4 @@
-package io.eng1group5.uoymaze.CES.systems;
+package io.eng1group5.uoymaze.ECS.systems;
 
 import com.badlogic.gdx.maps.tiled.TiledMap;
 import com.badlogic.gdx.maps.tiled.TiledMapTileLayer;

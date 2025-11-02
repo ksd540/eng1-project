@@ -1,11 +1,11 @@
-package io.eng1group5.uoymaze.CES.systems;
+package io.eng1group5.uoymaze.ECS.systems;
 
 import com.badlogic.ashley.core.*;
 import com.badlogic.ashley.utils.ImmutableArray;
-import io.eng1group5.uoymaze.CES.components.MovementComponent;
-import io.eng1group5.uoymaze.CES.components.PositionComponent;
-import io.eng1group5.uoymaze.CES.components.PlayerComponent;
-import io.eng1group5.uoymaze.CES.orchestrators.EventOrchestrator;
+import io.eng1group5.uoymaze.ECS.components.MovementComponent;
+import io.eng1group5.uoymaze.ECS.components.PositionComponent;
+import io.eng1group5.uoymaze.ECS.components.PlayerComponent;
+import io.eng1group5.uoymaze.ECS.orchestrators.EventOrchestrator;
 
 public class MovementSystem extends EntitySystem {
 
