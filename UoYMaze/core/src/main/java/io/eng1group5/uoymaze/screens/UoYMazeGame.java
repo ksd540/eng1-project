@@ -26,6 +26,7 @@ public class UoYMazeGame extends Game {
         font = new BitmapFont(Gdx.files.internal("assets/fonts/CascadiaCode32.fnt"));
         boldFont = new BitmapFont(Gdx.files.internal("assets/fonts/CascadiaCode42Bold.fnt"));
         italicFont = new BitmapFont(Gdx.files.internal("assets/fonts/CascadiaCode25Italic.fnt"));
+
         setScreen(new StartScreen(this));
         super.render();
     }

@@ -6,15 +6,17 @@ import com.badlogic.gdx.InputAdapter;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.Texture;
-import com.badlogic.gdx.graphics.g2d.Sprite;
 
 /**
  * The start screen
+ * Shown once at start of game.
+ * Once space key is pressed, replace this screen with the game screen.
  */
 public class StartScreen implements Screen {
 
-    private final UoYMazeGame GAME;
     private final Texture backgroundImage;
+    // UoYMazeGame GAME is responsible for handling multiple screens
+    private final UoYMazeGame GAME;
 
     public StartScreen(UoYMazeGame game) {
         this.GAME = game;
@@ -23,6 +25,8 @@ public class StartScreen implements Screen {
 
     @Override
     public void show(){
+        // Automatically called when this screen becomes the current screen
+
         // Listen for the user to press the space key
         // When it is pressed, set the screen to the game screen
         Gdx.input.setInputProcessor(new InputAdapter() {
@@ -43,8 +47,10 @@ public class StartScreen implements Screen {
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
         GAME.batch.begin();
 
+        // Set background image
         GAME.batch.draw(backgroundImage, 0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
 
+        // Write text on top of background image
         GAME.boldFont.draw(GAME.batch, "UoY Maze Escape!", Gdx.graphics.getWidth() * .30f,
             Gdx.graphics.getHeight() * .85f);
 

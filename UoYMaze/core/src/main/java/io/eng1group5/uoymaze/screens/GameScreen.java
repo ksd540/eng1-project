@@ -14,6 +14,7 @@ import io.eng1group5.uoymaze.CES.orchestrators.GameOrchestrator;
 public class GameScreen implements Screen {
 
     private GameOrchestrator gameOrchestrator;
+    // UoYMazeGame GAME is responsible for handling multiple screens
     private final UoYMazeGame GAME;
 
     public GameScreen(UoYMazeGame game) {
@@ -41,6 +42,7 @@ public class GameScreen implements Screen {
     @Override
     public void render(float delta) {
         // Renders the new frame using the GameOrchestrator's update method.
+        // Continually called while GameScreen is showing.
         delta = Gdx.graphics.getDeltaTime();
         gameOrchestrator.update(delta);
     }
