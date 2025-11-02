@@ -1,17 +1,17 @@
-package io.eng1group5.uoymaze.ECS.orchestrators;
+package io.eng1group5.uoymaze.EntityComponentSystem.orchestrators;
 
 import com.badlogic.ashley.core.Engine;
 import com.badlogic.ashley.core.Entity;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.maps.tiled.TiledMap;
 import com.badlogic.gdx.maps.tiled.renderers.OrthogonalTiledMapRenderer;
-import io.eng1group5.uoymaze.ECS.components.MovementComponent;
-import io.eng1group5.uoymaze.ECS.components.PositionComponent;
-import io.eng1group5.uoymaze.ECS.components.PlayerComponent;
-import io.eng1group5.uoymaze.ECS.systems.PlayerControlSystem;
-import io.eng1group5.uoymaze.ECS.systems.MovementSystem;
-import io.eng1group5.uoymaze.ECS.systems.RenderSystem;
-import io.eng1group5.uoymaze.ECS.systems.MapCollisionSystem;
+import io.eng1group5.uoymaze.EntityComponentSystem.components.MovementComponent;
+import io.eng1group5.uoymaze.EntityComponentSystem.components.PositionComponent;
+import io.eng1group5.uoymaze.EntityComponentSystem.components.PlayerComponent;
+import io.eng1group5.uoymaze.EntityComponentSystem.systems.PlayerControlSystem;
+import io.eng1group5.uoymaze.EntityComponentSystem.systems.MovementSystem;
+import io.eng1group5.uoymaze.EntityComponentSystem.systems.RenderSystem;
+import io.eng1group5.uoymaze.EntityComponentSystem.systems.MapCollisionSystem;
 
 public class GameOrchestrator {
 

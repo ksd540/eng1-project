@@ -18,9 +18,11 @@ public class UoYMazeGame extends Game {
     protected BitmapFont boldFont;
     protected BitmapFont italicFont;
 
+    /**
+     * Entry point of maze game. Called when the game is first started.
+     */
     @Override
     public void create() {
-        // This is the entry point of the game
         batch = new SpriteBatch();
         shapeRenderer = new ShapeRenderer();
         font = new BitmapFont(Gdx.files.internal("assets/fonts/CascadiaCode32.fnt"));
@@ -31,9 +33,11 @@ public class UoYMazeGame extends Game {
         super.render();
     }
 
+    /**
+     * Called continuously to allow the screen to be redrawn for animation
+     */
     @Override
     public void render() {
-        // Called continuously to allow the screen to be redrawn for animation
         super.render();
     }
 

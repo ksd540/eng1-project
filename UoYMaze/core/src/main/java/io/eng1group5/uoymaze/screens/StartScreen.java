@@ -8,9 +8,8 @@ import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.Texture;
 
 /**
- * The start screen
- * Shown once at start of game.
- * Once space key is pressed, replace this screen with the game screen.
+ * The start screen shown at the start of the game.
+ * Once space key is pressed, this screen is replaced with the game screen.
  */
 public class StartScreen implements Screen {
 
@@ -18,17 +17,23 @@ public class StartScreen implements Screen {
     // UoYMazeGame GAME is responsible for handling multiple screens
     private final UoYMazeGame GAME;
 
+    /**
+     * Constructor
+     *
+     * @param game The UoYMazeGame object used to manage multiple screens
+     */
     public StartScreen(UoYMazeGame game) {
         this.GAME = game;
         backgroundImage = new Texture("assets/maps/startScreenBackground.png");
     }
 
+    /**
+     * Listens for space key press, when this happens set current screen to game screen
+     * Automatically called when this screen becomes the current screen
+     */
     @Override
-    public void show(){
-        // Automatically called when this screen becomes the current screen
+    public void show() {
 
-        // Listen for the user to press the space key
-        // When it is pressed, set the screen to the game screen
         Gdx.input.setInputProcessor(new InputAdapter() {
             @Override
             public boolean keyDown(int keyCode) {
@@ -41,6 +46,11 @@ public class StartScreen implements Screen {
         });
     }
 
+    /**
+     * Create start screen graphic including background image and text.
+     *
+     * @param delta The time in seconds since the last render.
+     */
     @Override
     public void render(float delta) {
         Gdx.gl.glClearColor(0, 0, 0, 1);
