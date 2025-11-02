@@ -23,9 +23,9 @@ public class UoYMazeGame extends Game {
         // This is the entry point of the game
         batch = new SpriteBatch();
         shapeRenderer = new ShapeRenderer();
-        font = new BitmapFont(Gdx.files.internal("assets/fonts/CascadiaCode.fnt"));
-        boldFont = new BitmapFont(Gdx.files.internal("assets/fonts/CascadiaCodeBold.fnt"));
-        italicFont = new BitmapFont(Gdx.files.internal("assets/fonts/CascadiaCodeItalic.fnt"));
+        font = new BitmapFont(Gdx.files.internal("assets/fonts/CascadiaCode32.fnt"));
+        boldFont = new BitmapFont(Gdx.files.internal("assets/fonts/CascadiaCode42Bold.fnt"));
+        italicFont = new BitmapFont(Gdx.files.internal("assets/fonts/CascadiaCode25Italic.fnt"));
         setScreen(new StartScreen(this));
         super.render();
     }

@@ -5,7 +5,8 @@ import com.badlogic.gdx.Input;
 import com.badlogic.gdx.InputAdapter;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.GL20;
-import com.badlogic.gdx.graphics.g2d.BitmapFont;
+import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.Sprite;
 
 /**
  * The start screen
@@ -13,9 +14,11 @@ import com.badlogic.gdx.graphics.g2d.BitmapFont;
 public class StartScreen implements Screen {
 
     private final UoYMazeGame GAME;
+    private final Texture backgroundImage;
 
     public StartScreen(UoYMazeGame game) {
         this.GAME = game;
+        backgroundImage = new Texture("assets/maps/startScreenBackground.png");
     }
 
     @Override
@@ -36,18 +39,25 @@ public class StartScreen implements Screen {
 
     @Override
     public void render(float delta) {
-        Gdx.gl.glClearColor(0, .25f, 0, 1);
+        Gdx.gl.glClearColor(0, 0, 0, 1);
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
         GAME.batch.begin();
 
-        GAME.boldFont.draw(GAME.batch, "Title Screen!", Gdx.graphics.getWidth() * .45f,
-            Gdx.graphics.getHeight() * .75f);
+        GAME.batch.draw(backgroundImage, 0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
+
+        GAME.boldFont.draw(GAME.batch, "UoY Maze Escape!", Gdx.graphics.getWidth() * .30f,
+            Gdx.graphics.getHeight() * .85f);
+
         GAME.font.draw(GAME.batch, "Escape the maze by finding Central Hall.", Gdx.graphics.getWidth() * .10f,
-            Gdx.graphics.getHeight() * .55f);
+            Gdx.graphics.getHeight() * .65f);
+
         GAME.italicFont.draw(GAME.batch, "Remember that ducks enjoy seeds, and that the damp can make you disorientated.",
-            Gdx.graphics.getWidth() * .10f, Gdx.graphics.getHeight() * .35f);
-        GAME.font.draw(GAME.batch, "You have 5 minutes! Press space to play.", Gdx.graphics.getWidth() * .30f,
+            Gdx.graphics.getWidth() * .05f, Gdx.graphics.getHeight() * .5f, Gdx.graphics.getWidth()*0.9f,
+            1, true);
+
+        GAME.font.draw(GAME.batch, "You have 5 minutes! Press space to play.", Gdx.graphics.getWidth() * .10f,
             Gdx.graphics.getHeight() * .15f);
+
         GAME.batch.end();
     }
 
