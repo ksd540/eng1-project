@@ -1,6 +1,7 @@
 package io.eng1group5.uoymaze.screens;
 
 import com.badlogic.gdx.Game;
+import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
@@ -14,13 +15,17 @@ public class UoYMazeGame extends Game {
     protected SpriteBatch batch;
     protected ShapeRenderer shapeRenderer;
     protected BitmapFont font;
+    protected BitmapFont boldFont;
+    protected BitmapFont italicFont;
 
     @Override
     public void create() {
         // This is the entry point of the game
         batch = new SpriteBatch();
         shapeRenderer = new ShapeRenderer();
-        font = new BitmapFont();
+        font = new BitmapFont(Gdx.files.internal("assets/fonts/CascadiaCode.fnt"));
+        boldFont = new BitmapFont(Gdx.files.internal("assets/fonts/CascadiaCodeBold.fnt"));
+        italicFont = new BitmapFont(Gdx.files.internal("assets/fonts/CascadiaCodeItalic.fnt"));
         setScreen(new StartScreen(this));
         super.render();
     }

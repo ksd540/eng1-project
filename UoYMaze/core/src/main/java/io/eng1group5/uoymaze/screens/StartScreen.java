@@ -5,6 +5,7 @@ import com.badlogic.gdx.Input;
 import com.badlogic.gdx.InputAdapter;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.GL20;
+import com.badlogic.gdx.graphics.g2d.BitmapFont;
 
 /**
  * The start screen
@@ -39,11 +40,11 @@ public class StartScreen implements Screen {
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
         GAME.batch.begin();
 
-        GAME.font.draw(GAME.batch, "Title Screen!", Gdx.graphics.getWidth() * .45f,
+        GAME.boldFont.draw(GAME.batch, "Title Screen!", Gdx.graphics.getWidth() * .45f,
             Gdx.graphics.getHeight() * .75f);
         GAME.font.draw(GAME.batch, "Escape the maze by finding Central Hall.", Gdx.graphics.getWidth() * .10f,
             Gdx.graphics.getHeight() * .55f);
-        GAME.font.draw(GAME.batch, "Remember that ducks enjoy seeds, and that the damp can make you disorientated.",
+        GAME.italicFont.draw(GAME.batch, "Remember that ducks enjoy seeds, and that the damp can make you disorientated.",
             Gdx.graphics.getWidth() * .10f, Gdx.graphics.getHeight() * .35f);
         GAME.font.draw(GAME.batch, "You have 5 minutes! Press space to play.", Gdx.graphics.getWidth() * .30f,
             Gdx.graphics.getHeight() * .15f);
