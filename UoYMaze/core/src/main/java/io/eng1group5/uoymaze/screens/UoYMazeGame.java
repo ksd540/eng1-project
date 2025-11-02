@@ -42,5 +42,7 @@ public class UoYMazeGame extends Game {
         batch.dispose();
         shapeRenderer.dispose();
         font.dispose();
+        boldFont.dispose();
+        italicFont.dispose();
     }
 }
