@@ -21,6 +21,9 @@ public class Main extends ApplicationAdapter {
     public void create() {
         final float VIEWPORT_WIDTH = 320f;
         final float VIEWPORT_HEIGHT = 240f;
+        // 320x240 is NOT the resolution. Changing these values will change the amount of space visible on screen.
+        // smaller viewport = more zoomed in.
+
         camera = new OrthographicCamera();
         viewport = new FillViewport(VIEWPORT_WIDTH, VIEWPORT_HEIGHT, camera);
 
@@ -29,11 +32,13 @@ public class Main extends ApplicationAdapter {
         TiledMap map = new TmxMapLoader().load("maps/maze.tmx");
         OrthogonalTiledMapRenderer renderer = new OrthogonalTiledMapRenderer(map, 1f);
 
+        // Creates the main game orchestrator.
         orchestrator = new GameOrchestrator(map, camera, renderer);
     }
 
     @Override
     public void render() {
+        // Renders the new frame using the GameOrchestrator's update method.
         float delta = Gdx.graphics.getDeltaTime();
         viewport.apply();
         camera.update();
