@@ -1,4 +1,4 @@
-package io.eng1group5.uoymaze.orchestrators;
+package io.eng1group5.uoymaze.EntityComponentSystem.orchestrators;
 
 public class EventOrchestrator {
 
