@@ -7,14 +7,14 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.maps.tiled.TiledMap;
 import com.badlogic.gdx.maps.tiled.TmxMapLoader;
 import com.badlogic.gdx.maps.tiled.renderers.OrthogonalTiledMapRenderer;
-import com.badlogic.gdx.utils.viewport.ExtendViewport;
+import com.badlogic.gdx.utils.viewport.FillViewport;
 
 import io.eng1group5.uoymaze.orchestrators.GameOrchestrator;
 
 public class Main extends ApplicationAdapter {
     private GameOrchestrator orchestrator;
     private OrthographicCamera camera;
-    private ExtendViewport extendViewport;
+    private FillViewport viewport;
     private SpriteBatch spriteBatch;
 
     @Override
@@ -22,7 +22,7 @@ public class Main extends ApplicationAdapter {
         final float VIEWPORT_WIDTH = 320f;
         final float VIEWPORT_HEIGHT = 240f;
         camera = new OrthographicCamera();
-        extendViewport = new ExtendViewport(VIEWPORT_WIDTH, VIEWPORT_HEIGHT, camera);
+        viewport = new FillViewport(VIEWPORT_WIDTH, VIEWPORT_HEIGHT, camera);
 
         spriteBatch = new SpriteBatch();
 
@@ -35,14 +35,16 @@ public class Main extends ApplicationAdapter {
     @Override
     public void render() {
         float delta = Gdx.graphics.getDeltaTime();
-        extendViewport.apply();
+        viewport.apply();
         camera.update();
         orchestrator.update(delta);
     }
 
     @Override
     public void resize(int width, int height) {
-        extendViewport.update(width, height, true);
+        // Always make the viewport update to fix the size of the screen.
+        // This prevents the aspect ratio from breaking when the window is resized.
+        viewport.update(width, height, true);
     }
 
     @Override
