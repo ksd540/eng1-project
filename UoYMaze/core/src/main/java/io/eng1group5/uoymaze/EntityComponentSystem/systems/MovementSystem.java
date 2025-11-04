@@ -1,12 +1,12 @@
-package io.eng1group5.uoymaze.systems;
+package io.eng1group5.uoymaze.EntityComponentSystem.systems;
 
 import com.badlogic.ashley.core.*;
 import com.badlogic.ashley.utils.ImmutableArray;
-import io.eng1group5.uoymaze.components.MovementComponent;
-import io.eng1group5.uoymaze.components.PositionComponent;
-import io.eng1group5.uoymaze.components.PlayerComponent;
-import io.eng1group5.uoymaze.orchestrators.EventOrchestrator;
-import io.eng1group5.uoymaze.systems.MapCollisionSystem.CollisionType;
+import io.eng1group5.uoymaze.EntityComponentSystem.components.MovementComponent;
+import io.eng1group5.uoymaze.EntityComponentSystem.components.PositionComponent;
+import io.eng1group5.uoymaze.EntityComponentSystem.components.PlayerComponent;
+import io.eng1group5.uoymaze.EntityComponentSystem.orchestrators.EventOrchestrator;
+import io.eng1group5.uoymaze.EntityComponentSystem.systems.MapCollisionSystem.CollisionType;
 
 /**
  * Handles the movement logic for every entity in the game engine.

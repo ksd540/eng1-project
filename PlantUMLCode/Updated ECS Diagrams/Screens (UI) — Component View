@@ -1,0 +1,70 @@
+@startuml
+title Screens (UI) — Component View
+
+skinparam dpi 100
+skinparam shadowing false
+skinparam componentStyle rectangle
+skinparam packageStyle rectangle
+skinparam defaultFontSize 12
+skinparam linetype ortho
+skinparam nodesep 22
+skinparam ranksep 28
+skinparam ArrowThickness 1
+skinparam wrapWidth 80
+top to bottom direction
+scale max 16384 width
+
+component "GameOrchestrator" as GameOrchestrator
+component "PlayerControlSystem" as PlayerControlSystem
+component "RenderSystem" as RenderSystem
+
+package "Screens" as Screens {
+  component "MazeGame"
+  component "StartScreen"
+  component "GameScreen"
+  component "«planned» PauseScreen"
+  component "«planned» SettingsScreen"
+  component "«planned» GameOverScreen"
+  component "«planned» HUD: Score"
+  component "«planned» HUD: Timer"
+  component "«planned» Popups"
+  component "«planned» VolumeControl"
+}
+
+package "Other Objects" as OtherPkg {
+  component "Score"
+  component "Timer"
+}
+
+MazeGame --> StartScreen
+MazeGame --> GameScreen
+StartScreen --> GameOrchestrator
+GameScreen --> PlayerControlSystem
+RenderSystem --> GameScreen
+
+GameOrchestrator --> "«planned» PauseScreen"
+GameOrchestrator --> "«planned» SettingsScreen"
+GameOrchestrator --> "«planned» GameOverScreen"
+GameOrchestrator --> "«planned» HUD: Score"
+GameOrchestrator --> "«planned» HUD: Timer"
+GameOrchestrator --> "«planned» Popups"
+
+"«planned» HUD: Score" .. Score
+"«planned» HUD: Timer" .. Timer
+"«planned» VolumeControl" .. GameOrchestrator
+
+legend left
+  Scope
+  - Current: MazeGame, StartScreen, GameScreen
+  - «planned»: Pause, Settings, GameOver, HUD (Score/Timer), Popups, Volume
+
+  Responsibilities
+  - GameOrchestrator: controls screen flow; updates Score and Timer
+  - PlayerControlSystem: maps input → intents
+  - RenderSystem: draws the active screen/world frame
+
+  Notes
+  - HUD reads Score/Timer from Other Objects
+  - GameScreen hosts input and rendering
+end legend
+@enduml

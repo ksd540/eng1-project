@@ -1,17 +1,17 @@
-package io.eng1group5.uoymaze.orchestrators;
+package io.eng1group5.uoymaze.EntityComponentSystem.orchestrators;
 
 import com.badlogic.ashley.core.Engine;
 import com.badlogic.ashley.core.Entity;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.maps.tiled.TiledMap;
 import com.badlogic.gdx.maps.tiled.renderers.OrthogonalTiledMapRenderer;
-import io.eng1group5.uoymaze.components.MovementComponent;
-import io.eng1group5.uoymaze.components.PositionComponent;
-import io.eng1group5.uoymaze.components.PlayerComponent;
-import io.eng1group5.uoymaze.systems.PlayerControlSystem;
-import io.eng1group5.uoymaze.systems.MovementSystem;
-import io.eng1group5.uoymaze.systems.RenderSystem;
-import io.eng1group5.uoymaze.systems.MapCollisionSystem;
+import io.eng1group5.uoymaze.EntityComponentSystem.components.MovementComponent;
+import io.eng1group5.uoymaze.EntityComponentSystem.components.PositionComponent;
+import io.eng1group5.uoymaze.EntityComponentSystem.components.PlayerComponent;
+import io.eng1group5.uoymaze.EntityComponentSystem.systems.PlayerControlSystem;
+import io.eng1group5.uoymaze.EntityComponentSystem.systems.MovementSystem;
+import io.eng1group5.uoymaze.EntityComponentSystem.systems.RenderSystem;
+import io.eng1group5.uoymaze.EntityComponentSystem.systems.MapCollisionSystem;
 
 /**
  * Manages the crucial systems of the game including map and player loading, rendering and collision.
