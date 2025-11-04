@@ -8,10 +8,19 @@ import com.badlogic.gdx.maps.tiled.TmxMapLoader;
 import com.badlogic.gdx.maps.tiled.renderers.OrthogonalTiledMapRenderer;
 import io.eng1group5.uoymaze.orchestrators.GameOrchestrator;
 
+/**
+ * Main class.
+ * Sets up the camera, loads the tilemap and creates the GameOrchestrator, which is needed
+ * to manage all the systems of the game.
+ */
 public class Main extends ApplicationAdapter {
 
     private GameOrchestrator orchestrator;
 
+    /**
+     * Called once the game starts.
+     * Initialises the camera, loads the tilemap and creates the GameOrchestrator.
+     */
     @Override
     public void create() {
         // Creates the camera.
@@ -28,6 +37,10 @@ public class Main extends ApplicationAdapter {
         orchestrator = new GameOrchestrator(map, camera, renderer);
     }
 
+    /**
+     * Called once per frame.
+     * Delegates the rendering to the GameOrchestrator
+     */
     @Override
     public void render() {
         // Renders the new frame using the GameOrchestrators update method.
@@ -35,6 +48,10 @@ public class Main extends ApplicationAdapter {
         orchestrator.update(delta);
     }
 
+    /**
+     * Called once the game is closed.
+     * Delegates disposing to the GameOrchestrator.
+     */
     @Override
     public void dispose() {
         // Runs the dispose commands when the game is closed.
