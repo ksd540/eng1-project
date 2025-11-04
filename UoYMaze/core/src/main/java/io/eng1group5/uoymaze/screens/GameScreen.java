@@ -3,17 +3,22 @@ package io.eng1group5.uoymaze.screens;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.OrthographicCamera;
+import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.maps.tiled.TiledMap;
 import com.badlogic.gdx.maps.tiled.TmxMapLoader;
 import com.badlogic.gdx.maps.tiled.renderers.OrthogonalTiledMapRenderer;
+import com.badlogic.gdx.utils.viewport.FillViewport;
+
 import io.eng1group5.uoymaze.EntityComponentSystem.orchestrators.GameOrchestrator;
 
 /**
  * The game screen (in which the user will play the maze game)
  */
 public class GameScreen implements Screen {
-
     private GameOrchestrator gameOrchestrator;
+    private OrthographicCamera camera;
+    private FillViewport viewport;
+    private SpriteBatch spriteBatch;
     // UoYMazeGame GAME is responsible for handling multiple screens
     private final UoYMazeGame GAME;
 
@@ -32,18 +37,22 @@ public class GameScreen implements Screen {
      */
     @Override
     public void show() {
-
-        // Creates the camera.
-        OrthographicCamera camera = new OrthographicCamera();
+        final float VIEWPORT_WIDTH = 320f;
+        final float VIEWPORT_HEIGHT = 240f;
         // 320x240 is NOT the resolution. Changing these values will change the amount of space visible on screen.
         // smaller viewport = more zoomed in.
-        camera.setToOrtho(false, 320, 240);
+
+        camera = new OrthographicCamera();
+        viewport = new FillViewport(VIEWPORT_WIDTH, VIEWPORT_HEIGHT, camera);
+
+        spriteBatch = new SpriteBatch();
+
         // Loads the tilemap.
         TiledMap map = new TmxMapLoader().load("maps/maze.tmx");
         OrthogonalTiledMapRenderer renderer = new OrthogonalTiledMapRenderer(map, 1f);
+
         // Creates the main game orchestrator.
         gameOrchestrator = new GameOrchestrator(map, camera, renderer);
-
         GAME.render();
     }
 
@@ -56,11 +65,17 @@ public class GameScreen implements Screen {
     @Override
     public void render(float delta) {
         delta = Gdx.graphics.getDeltaTime();
+        viewport.apply();
+        camera.update();
         gameOrchestrator.update(delta);
     }
 
     @Override
-    public void resize(int width, int height) {}
+    public void resize(int width, int height) {
+        // Always make the viewport update to fix the size of the screen.
+        // This prevents the aspect ratio from breaking when the window is resized.
+        viewport.update(width, height, true);
+    }
 
     @Override
     public void pause() {}
@@ -76,5 +91,6 @@ public class GameScreen implements Screen {
     @Override
     public void dispose() {
         gameOrchestrator.dispose();
+        spriteBatch.dispose();
     }
 }
