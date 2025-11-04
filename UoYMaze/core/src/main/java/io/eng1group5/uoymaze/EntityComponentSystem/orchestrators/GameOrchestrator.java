@@ -12,9 +12,11 @@ import io.eng1group5.uoymaze.EntityComponentSystem.systems.PlayerControlSystem;
 import io.eng1group5.uoymaze.EntityComponentSystem.systems.MovementSystem;
 import io.eng1group5.uoymaze.EntityComponentSystem.systems.RenderSystem;
 import io.eng1group5.uoymaze.EntityComponentSystem.systems.MapCollisionSystem;
+import io.eng1group5.uoymaze.screens.UoYMazeGame;
 
 public class GameOrchestrator {
 
+    private final UoYMazeGame GAME;
     private final Engine ENGINE;
     private final TiledMap MAP;
     private final OrthogonalTiledMapRenderer MAP_RENDERER;
@@ -24,8 +26,9 @@ public class GameOrchestrator {
     private final float TILE_SIZE = 32f;
     final float PLAYER_SIZE = TILE_SIZE * 0.8f;
 
-    public GameOrchestrator(TiledMap map, OrthographicCamera camera, OrthogonalTiledMapRenderer mapRenderer) {
+    public GameOrchestrator(TiledMap map, OrthographicCamera camera, OrthogonalTiledMapRenderer mapRenderer, UoYMazeGame game) {
         // Initialises the player and all the systems required when the game first launches.
+        this.GAME = game;
         this.MAP = map;
         this.MAP_RENDERER = mapRenderer;
         this.ENGINE = new Engine();
@@ -34,7 +37,7 @@ public class GameOrchestrator {
         createPlayer();
         ENGINE.addSystem(new PlayerControlSystem(EVENTS));
         ENGINE.addSystem(new MovementSystem(COLLISION, EVENTS));
-        this.RENDER_SYSTEM = new RenderSystem(camera, mapRenderer, EVENTS, PLAYER_SIZE);
+        this.RENDER_SYSTEM = new RenderSystem(camera, mapRenderer, EVENTS, PLAYER_SIZE, GAME);
         ENGINE.addSystem(RENDER_SYSTEM);
     }
 
@@ -66,6 +69,10 @@ public class GameOrchestrator {
         RENDER_SYSTEM.dispose();
         MAP.dispose();
         MAP_RENDERER.dispose();
+    }
+
+    public EventOrchestrator getEventOrchestrator() {
+        return EVENTS;
     }
 
 }

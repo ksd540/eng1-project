@@ -42,7 +42,7 @@ public class GameScreen implements Screen {
         TiledMap map = new TmxMapLoader().load("maps/maze.tmx");
         OrthogonalTiledMapRenderer renderer = new OrthogonalTiledMapRenderer(map, 1f);
         // Creates the main game orchestrator.
-        gameOrchestrator = new GameOrchestrator(map, camera, renderer);
+        gameOrchestrator = new GameOrchestrator(map, camera, renderer, GAME);
 
         GAME.render();
     }

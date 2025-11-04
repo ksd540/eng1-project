@@ -1,8 +1,11 @@
 package io.eng1group5.uoymaze.EntityComponentSystem.orchestrators;
 
+import io.eng1group5.uoymaze.screens.EndScreen;
+import io.eng1group5.uoymaze.screens.GameScreen;
+
 public class EventOrchestrator {
 
-    private boolean gameWon = false;
+    public boolean gameWon = false;
 
     public void trigger(String event) {
         // Triggers the event that ends the game when the PLAYER_WIN event is called.
