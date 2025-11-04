@@ -1,8 +1,5 @@
 package io.eng1group5.uoymaze.EntityComponentSystem.orchestrators;
 
-import io.eng1group5.uoymaze.screens.EndScreen;
-import io.eng1group5.uoymaze.screens.GameScreen;
-
 public class EventOrchestrator {
 
     public boolean gameWon = false;

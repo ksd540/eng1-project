@@ -17,7 +17,15 @@ public class UoYMazeGame extends Game {
     protected BitmapFont font;
     protected BitmapFont boldFont;
     protected BitmapFont italicFont;
-    public EndScreen endScreen;
+
+    /**
+     * The GameWon screen
+     */
+    public GameWonScreen gameWonScreen;
+    /**
+     * The game Start screen
+     */
+    public StartScreen startScreen;
 
 
     /**
@@ -31,8 +39,9 @@ public class UoYMazeGame extends Game {
         boldFont = new BitmapFont(Gdx.files.internal("assets/fonts/CascadiaCode42Bold.fnt"));
         italicFont = new BitmapFont(Gdx.files.internal("assets/fonts/CascadiaCode25Italic.fnt"));
 
-        endScreen = new EndScreen(this);
-        setScreen(new StartScreen(this));
+        gameWonScreen = new GameWonScreen(this);
+        startScreen = new StartScreen(this);
+        setStartScreen();
         super.render();
     }
 
@@ -53,7 +62,17 @@ public class UoYMazeGame extends Game {
         italicFont.dispose();
     }
 
-    public void setEndScreen() {
-        setScreen(endScreen);
+    /**
+     * Sets the current screen to the GameWon screen
+     */
+    public void setGameWonScreen() {
+        setScreen(gameWonScreen);
+    }
+
+    /**
+     * Sets the current screen to the Start screen
+     */
+    public void setStartScreen() {
+        setScreen(startScreen);
     }
 }

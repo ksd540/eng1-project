@@ -5,7 +5,7 @@ import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.Texture;
 
-public class EndScreen implements Screen {
+public class GameWonScreen implements Screen {
 
     private final Texture backgroundImage;
     // UoYMazeGame GAME is responsible for handling multiple screens
@@ -16,7 +16,7 @@ public class EndScreen implements Screen {
      *
      * @param game The UoYMazeGame object used to manage multiple screens
      */
-    public EndScreen(UoYMazeGame game) {
+    public GameWonScreen(UoYMazeGame game) {
         this.GAME = game;
         backgroundImage = new Texture("assets/maps/startScreenBackground.png");
     }

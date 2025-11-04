@@ -75,14 +75,7 @@ public class RenderSystem extends EntitySystem {
         SHAPE_RENDERER.end();
 
         if (EVENTS.isGameWon() && PLAYERS.size() > 0) {
-//            // Draws the end text above the player if the game has been won.
-//            // will be changed to the proper end screen later.
-//            PositionComponent position = POSITION_MAPPER.get(PLAYERS.first());
-//            BATCH.setProjectionMatrix(CAMERA.combined);
-//            BATCH.begin();
-//            FONT.draw(BATCH, "You Win!", position.positionX - 50, position.positionY + 60);
-//            BATCH.end();
-            GAME.setEndScreen();
+            GAME.setGameWonScreen();
         }
     }
 
