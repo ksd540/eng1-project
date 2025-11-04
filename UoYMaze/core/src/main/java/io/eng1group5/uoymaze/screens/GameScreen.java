@@ -1,11 +1,9 @@
 package io.eng1group5.uoymaze.screens;
 
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.Input;
+import com.badlogic.gdx.InputAdapter;
 import com.badlogic.gdx.Screen;
-import com.badlogic.gdx.graphics.OrthographicCamera;
-import com.badlogic.gdx.maps.tiled.TiledMap;
-import com.badlogic.gdx.maps.tiled.TmxMapLoader;
-import com.badlogic.gdx.maps.tiled.renderers.OrthogonalTiledMapRenderer;
 import io.eng1group5.uoymaze.EntityComponentSystem.orchestrators.GameOrchestrator;
 
 /**
@@ -22,8 +20,9 @@ public class GameScreen implements Screen {
      *
      * @param game The UoYMazeGame object used to manage multiple screens
      */
-    public GameScreen(UoYMazeGame game) {
+    public GameScreen(UoYMazeGame game, GameOrchestrator gameOrchestrator) {
         this.GAME = game;
+        this.gameOrchestrator = gameOrchestrator;
     }
 
     /**
@@ -33,40 +32,45 @@ public class GameScreen implements Screen {
     @Override
     public void show() {
 
-        // Creates the camera.
-        OrthographicCamera camera = new OrthographicCamera();
-        // 320x240 is NOT the resolution. Changing these values will change the amount of space visible on screen.
-        // smaller viewport = more zoomed in.
-        camera.setToOrtho(false, 320, 240);
-        // Loads the tilemap.
-        TiledMap map = new TmxMapLoader().load("maps/maze.tmx");
-        OrthogonalTiledMapRenderer renderer = new OrthogonalTiledMapRenderer(map, 1f);
-        // Creates the main game orchestrator.
-        gameOrchestrator = new GameOrchestrator(map, camera, renderer);
+        Gdx.input.setInputProcessor(new InputAdapter() {
+            @Override
+            public boolean keyDown(int keyCode) {
+                if (keyCode == Input.Keys.SPACE) {
+                    pause();
+                    GAME.render();
+                }
+                return true;
+            }
+        });
 
         GAME.render();
     }
 
     /**
      * Renders the new frame using the GameOrchestrator's update method.
-     * Continually called while GameScreen is showing, this allows the game to be animated.
+     * Continually called while GameScreen is showing, this allows the game to be
+     * animated.
      *
      * @param delta The time in seconds since the last render.
      */
     @Override
     public void render(float delta) {
         delta = Gdx.graphics.getDeltaTime();
-        gameOrchestrator.update(delta);
+        this.gameOrchestrator.update(delta);
     }
 
     @Override
-    public void resize(int width, int height) {}
+    public void resize(int width, int height) {
+    }
 
     @Override
-    public void pause() {}
+    public void pause() {
+        GAME.setScreen(new PauseScreen(GAME, this));
+    }
 
     @Override
-    public void resume() {}
+    public void resume() {
+    }
 
     @Override
     public void hide() {
