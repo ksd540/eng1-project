@@ -1,7 +1,7 @@
 @startuml
 title Audio (Music Only) & UI Control
 
-skinparam dpi 300
+skinparam dpi 100
 skinparam shadowing false
 skinparam componentStyle rectangle
 skinparam packageStyle rectangle
