@@ -75,7 +75,7 @@ public class RenderSystem extends EntitySystem {
         SHAPE_RENDERER.end();
 
         if (EVENTS.isGameWon() && PLAYERS.size() > 0) {
-            GAME.setGameWonScreen();
+            GAME.setWinScreen();
         }
     }
 

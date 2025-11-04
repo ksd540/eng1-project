@@ -19,13 +19,17 @@ public class UoYMazeGame extends Game {
     protected BitmapFont italicFont;
 
     /**
-     * The GameWon screen
-     */
-    public GameWonScreen gameWonScreen;
-    /**
-     * The game Start screen
+     * The screen displayed when the game starts
      */
     public StartScreen startScreen;
+    /**
+     * The screen displayed when the game is won
+     */
+    public WinScreen winScreen;
+    /**
+     * The screen displayed when the game is lost
+     */
+    public LoseScreen loseScreen;
 
 
     /**
@@ -39,9 +43,11 @@ public class UoYMazeGame extends Game {
         boldFont = new BitmapFont(Gdx.files.internal("assets/fonts/CascadiaCode42Bold.fnt"));
         italicFont = new BitmapFont(Gdx.files.internal("assets/fonts/CascadiaCode25Italic.fnt"));
 
-        gameWonScreen = new GameWonScreen(this);
         startScreen = new StartScreen(this);
+        winScreen = new WinScreen(this);
+        loseScreen = new LoseScreen(this);
         setStartScreen();
+
         super.render();
     }
 
@@ -63,16 +69,23 @@ public class UoYMazeGame extends Game {
     }
 
     /**
-     * Sets the current screen to the GameWon screen
-     */
-    public void setGameWonScreen() {
-        setScreen(gameWonScreen);
-    }
-
-    /**
      * Sets the current screen to the Start screen
      */
     public void setStartScreen() {
         setScreen(startScreen);
+    }
+
+    /**
+     * Sets the current screen to the Win screen
+     */
+    public void setWinScreen() {
+        setScreen(winScreen);
+    }
+
+    /**
+     * Sets the current screen to the Lose screen
+     */
+    public void setLoseScreen() {
+        setScreen(loseScreen);
     }
 }
