@@ -1,0 +1,119 @@
+@startuml
+title High-Level Architecture Overview
+
+skinparam dpi 300
+skinparam shadowing false
+skinparam componentStyle rectangle
+skinparam packageStyle rectangle
+skinparam defaultFontSize 12
+skinparam linetype ortho
+skinparam nodesep 22
+skinparam ranksep 28
+skinparam ArrowThickness 1
+skinparam wrapWidth 80
+top to bottom direction
+scale max 16384 width
+
+package "Screens" as Screens {
+  component "MazeGame"
+  component "StartScreen"
+  component "GameScreen"
+  component "«planned» PauseScreen"
+  component "«planned» SettingsScreen"
+  component "«planned» GameOverScreen"
+  component "«planned» HUD: Score"
+  component "«planned» HUD: Timer"
+  component "«planned» Popups"
+  component "«planned» VolumeControl"
+}
+
+package "Orchestrators" as Orchs {
+  component "GameOrchestrator"
+  component "EventOrchestrator"
+}
+
+package "World" as WorldPkg {
+  component "Maze / Map"
+  component "Tile"
+  component "Collision"
+  component "Position"
+}
+
+package "Entity" as EntityPkg {
+  component "Player"
+}
+
+package "ECS Components" as ECSPkg {
+  component "PlayerComponent"
+  component "MovementComponent"
+  component "PositionComponent"
+}
+
+package "Systems" as SystemsPkg {
+  component "PlayerControlSystem"
+  component "MovementSystem"
+  component "MapCollisionSystem"
+  component "RenderSystem"
+  component "«planned» GameOverConditions"
+}
+
+package "Other Objects" as OtherPkg {
+  component "Score"
+  component "Timer"
+  component "DuckGateTile"
+  component "SeedTile"
+  component "InhalerTile"
+  component "CentralHallTile"
+  component "MouldyTile (Hidden)"
+  component "FloorTile"
+  component "WallTile"
+  component "DoorTile"
+}
+
+package "Events" as EventsPkg {
+  component "EventBus"
+  component "«planned» InhalerEvent"
+  component "«planned» HiddenEvent"
+  component "«planned» NegativeEvent"
+}
+
+MazeGame --> StartScreen
+MazeGame --> GameScreen
+StartScreen --> GameOrchestrator
+
+GameOrchestrator --> SystemsPkg
+GameOrchestrator --> EventOrchestrator
+EventOrchestrator --> EventsPkg
+
+SystemsPkg --> WorldPkg
+SystemsPkg --> EntityPkg
+EntityPkg --> ECSPkg
+RenderSystem --> GameScreen
+
+GameOrchestrator --> Score
+GameOrchestrator --> Timer
+"«planned» HUD: Score" .. Score
+"«planned» HUD: Timer" .. Timer
+"«planned» GameOverConditions" --> Score
+"«planned» GameOverConditions" --> Timer
+
+WorldPkg ..> OtherPkg
+EventsPkg ..> OtherPkg
+
+legend left
+  Scope
+  - Current = implemented now
+  - «planned» = to be added later
+
+  Responsibilities
+  - Orchestrators: GameOrchestrator runs loop/state; EventOrchestrator routes events
+  - Systems: input, movement, map collision, rendering; GameOver «planned»
+  - World/Entity: Map/Tile/Collision/Position; single entity Player with ECS components
+  - Other Objects: Score & Timer (objects); tile sprites (DuckGate/Seed/Inhaler/CentralHall/Mouldy/Floor/Wall/Door)
+  - Screens/UI: MazeGame switches screens; Start/Game implemented; others «planned»
+
+  Notes
+  - Only Player is an entity; all other gameplay items live as tiles/objects
+  - Events decouple triggers from systems; more tile-triggered events «planned»
+end legend
+@enduml
