@@ -41,17 +41,17 @@ public class GameWonScreen implements Screen {
         GAME.batch.draw(backgroundImage, 0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
 
         // Write text on top of background image
-        GAME.boldFont.draw(GAME.batch, "You won!", Gdx.graphics.getWidth() * .30f,
+        GAME.boldFont.draw(GAME.batch, "You won!", Gdx.graphics.getWidth() * .40f,
             Gdx.graphics.getHeight() * .85f);
 
         GAME.font.draw(GAME.batch, "You managed to escape the maze, well done!", Gdx.graphics.getWidth() * .10f,
             Gdx.graphics.getHeight() * .65f);
 
         GAME.italicFont.draw(GAME.batch, "You had [time] minutes left.",
-            Gdx.graphics.getWidth() * .05f, Gdx.graphics.getHeight() * .5f);
+            Gdx.graphics.getWidth() * .10f, Gdx.graphics.getHeight() * .5f);
 
         GAME.italicFont.draw(GAME.batch, "Your score is: ", Gdx.graphics.getWidth() * .10f,
-            Gdx.graphics.getHeight() * .15f);
+            Gdx.graphics.getHeight() * .45f);
 
         GAME.batch.end();
     }
