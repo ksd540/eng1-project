@@ -1,0 +1,91 @@
+@startuml
+title Systems, Orchestrators, Events, and Other Objects
+
+skinparam dpi 100
+skinparam shadowing false
+skinparam componentStyle rectangle
+skinparam packageStyle rectangle
+skinparam defaultFontSize 12
+skinparam linetype ortho
+skinparam nodesep 22
+skinparam ranksep 28
+skinparam ArrowThickness 1
+skinparam wrapWidth 80
+top to bottom direction
+scale max 16384 width
+
+package "Orchestrators" as Orchs {
+  component "GameOrchestrator"
+  component "EventOrchestrator"
+}
+
+package "Systems" as SystemsPkg {
+  component "PlayerControlSystem"
+  component "MovementSystem"
+  component "MapCollisionSystem"
+  component "RenderSystem"
+  component "«planned» GameOverConditions"
+}
+
+package "World" as WorldPkg {
+  component "Maze / Map"
+  component "Collision"
+  component "Position"
+}
+
+package "ECS Components" as ECSPkg {
+  component "PlayerComponent"
+  component "MovementComponent"
+  component "PositionComponent"
+}
+
+package "Other Objects" as OtherPkg {
+  component "Score"
+  component "Timer"
+  component "DuckGateTile"
+  component "SeedTile"
+  component "InhalerTile"
+  component "CentralHallTile"
+  component "MouldyTile (Hidden)"
+}
+
+package "Events" as EventsPkg {
+  component "EventBus"
+  component "«planned» InhalerEvent"
+  component "«planned» HiddenEvent"
+  component "«planned» NegativeEvent"
+}
+
+component "GameScreen"
+
+GameOrchestrator --> SystemsPkg
+GameOrchestrator --> EventOrchestrator
+EventOrchestrator --> EventsPkg
+
+SystemsPkg --> WorldPkg
+SystemsPkg --> ECSPkg
+
+
+GameOrchestrator --> Score
+GameOrchestrator --> Timer
+"«planned» GameOverConditions" --> Score
+"«planned» GameOverConditions" --> Timer
+
+EventsPkg ..> OtherPkg
+SystemsPkg ..> OtherPkg
+
+legend left
+  Scope
+  - Current: PlayerControl, Movement, MapCollision, Render
+  - «planned»: GameOverConditions and additional Events
+
+  Responsibilities
+  - GameOrchestrator: tick/state; updates Score/Timer
+  - EventOrchestrator: route publish/subscribe
+  - Systems: mechanics & rendering; consult World/ECS/Other Objects
+  - Other Objects: Score/Timer & tile sprites used by logic/events
+
+  Notes
+  - GameOverConditions will read Score & Timer when implemented
+end legend
+@enduml
