@@ -67,7 +67,7 @@ public class MovementSystem extends EntitySystem {
             float newX = position.positionX + movement.velocityX * speedBoost * deltaTime;
             float newY = position.positionY + movement.velocityY * speedBoost * deltaTime;
             // Checks the tile properties of the tiles the entity will move to.
-            CollisionType collision = COLLISION.check(newX, newY);
+            CollisionType collision = COLLISION.checkForCollision(newX, newY);
 
             if (collision == CollisionType.WALL) {
                 // Wall reached, stop all movement.

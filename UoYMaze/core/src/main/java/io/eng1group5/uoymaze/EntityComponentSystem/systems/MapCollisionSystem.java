@@ -37,9 +37,9 @@ public class MapCollisionSystem {
      * @param currentY The current Y coordinate.
      * @return The type of collision that was detected at that location.
      */
-    public CollisionType check(float currentX, float currentY) {
+    public CollisionType checkForCollision(float currentX, float currentY) {
 
-        return check(currentX, currentY, PLAYER_SIZE / 2f);
+        return checkForCollision(currentX, currentY, PLAYER_SIZE / 2f);
     }
 
     /**
@@ -88,7 +88,7 @@ public class MapCollisionSystem {
      * @param halfSize Half the width of the entity, which is used to check the whole area the entity takes up.
      * @return The CollisionType corresponding to the tile IDs collided with.
      */
-    public CollisionType check(float x, float y, float halfSize) {
+    public CollisionType checkForCollision(float x, float y, float halfSize) {
         // Gets the first layer from the tilemap. Currently the map only has one layer.
         TiledMapTileLayer layer = (TiledMapTileLayer) MAP.getLayers().get(0);
         // These variables track the tiles the player is currently in or attempting to move to.
