@@ -60,6 +60,13 @@ public class EventOrchestrator {
     }
 
     /**
+     * Returns time left in seconds
+     */
+    public float getTimeLeft() {
+        return gameTimer;
+    }
+
+    /**
      * Updates the orchestrator every frame, handling timer logic for timed events.
      * @param deltaTime The time passed since the last frame.
      */
