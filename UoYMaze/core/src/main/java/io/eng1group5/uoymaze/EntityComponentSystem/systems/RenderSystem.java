@@ -13,6 +13,7 @@ import com.badlogic.gdx.maps.tiled.renderers.OrthogonalTiledMapRenderer;
 import io.eng1group5.uoymaze.EntityComponentSystem.components.PositionComponent;
 import io.eng1group5.uoymaze.EntityComponentSystem.components.PlayerComponent;
 import io.eng1group5.uoymaze.EntityComponentSystem.orchestrators.EventOrchestrator;
+import io.eng1group5.uoymaze.screens.UoYMazeGame;
 
 /**
  * Renders all the visual elements of the game.
@@ -20,6 +21,7 @@ import io.eng1group5.uoymaze.EntityComponentSystem.orchestrators.EventOrchestrat
  */
 public class RenderSystem extends EntitySystem {
 
+    private final UoYMazeGame GAME;
     private final ComponentMapper<PositionComponent> POSITION_MAPPER = ComponentMapper.getFor(PositionComponent.class);
     private ImmutableArray<Entity> PLAYERS;
     private final OrthographicCamera CAMERA;
@@ -37,9 +39,12 @@ public class RenderSystem extends EntitySystem {
      * @param mapRenderer The renderer that draws the map.
      * @param events The event orchestrator.
      * @param playerSize The size of the player entity.
+     * @param game The UoYMazeGame object.
      */
-    public RenderSystem(OrthographicCamera camera, OrthogonalTiledMapRenderer mapRenderer, EventOrchestrator events, float playerSize) {
+    public RenderSystem(OrthographicCamera camera, OrthogonalTiledMapRenderer mapRenderer, EventOrchestrator events,
+                        float playerSize, UoYMazeGame game) {
         // Initialises all the visual components when the game is run.
+        this.GAME = game;
         this.CAMERA = camera;
         this.MAP_RENDERER = mapRenderer;
         this.EVENTS = events;
@@ -95,13 +100,7 @@ public class RenderSystem extends EntitySystem {
         SHAPE_RENDERER.end();
 
         if (EVENTS.isGameWon() && PLAYERS.size() > 0) {
-            // Draws the end text above the player if the game has been won.
-            // will be changed to the proper end screen later.
-            PositionComponent position = POSITION_MAPPER.get(PLAYERS.first());
-            BATCH.setProjectionMatrix(CAMERA.combined);
-            BATCH.begin();
-            FONT.draw(BATCH, "You Win!", position.positionX - 50, position.positionY + 60);
-            BATCH.end();
+            GAME.setWinScreen();
         }
     }
 
