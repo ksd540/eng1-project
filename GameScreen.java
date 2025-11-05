@@ -22,7 +22,7 @@ public class GameScreen implements Screen {
 
     /**
      * Constructor
-     * also creates GameOrchestrator, camera and map
+     * also creates the renderer, camera and map to create a GameOrchestrator
      *
      * @param game The UoYMazeGame object used to manage multiple screens
      */
@@ -80,7 +80,9 @@ public class GameScreen implements Screen {
     public void resize(int width, int height) {
     }
 
-    /* sets screen to pause screen, passing the GameScreen */
+    /**
+     * sets screen to pause screen, passing the GameScreen that called the method
+     */
     @Override
     public void pause() {
         GAME.setScreen(new PauseScreen(GAME, this));

@@ -6,25 +6,39 @@ import com.badlogic.gdx.InputAdapter;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.Texture;
 
+/**
+ * the pause screen
+ */
 public class PauseScreen implements Screen {
 
     private final UoYMazeGame GAME;
     private final Texture backgroundImage;
-    private final GameScreen pausedGameScreen;
+    private final GameScreen pausedScreen;
 
-    public PauseScreen(UoYMazeGame game, GameScreen pausedGameScreen) {
+    /**
+     * constructor
+     *
+     * @param pausedScreen The screen that was paused before switching to this
+     *                     screen
+     */
+    public PauseScreen(UoYMazeGame game, GameScreen pausedScreen) {
         this.GAME = game;
-        this.pausedGameScreen = pausedGameScreen;
+        this.pausedScreen = pausedScreen;
         backgroundImage = new Texture("UoYMaze/assets/maps/startScreenBackground.png");
     }
 
+    /**
+     * checks for space key press, when space key is pressed
+     * switches back to the screen that was paused.
+     * Automatically called when this screen is the current screen
+     */
     @Override
     public void show() {
         Gdx.input.setInputProcessor(new InputAdapter() {
             @Override
             public boolean keyDown(int keyCode) {
                 if (keyCode == Input.Keys.SPACE) {
-                    GAME.setScreen(pausedGameScreen);
+                    GAME.setScreen(pausedScreen);
                     GAME.render();
                 }
                 return true;
@@ -32,13 +46,19 @@ public class PauseScreen implements Screen {
         });
     }
 
+    /**
+     * renders the background and the text on the screen
+     */
     @Override
     public void render(float delta) {
         GAME.batch.begin();
+
         GAME.batch.draw(backgroundImage, 0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
+
         GAME.font.draw(GAME.batch, "Game Paused", Gdx.graphics.getWidth() * 0.4f, Gdx.graphics.getHeight() * 0.8f);
         GAME.font.draw(GAME.batch, "press space to resume", Gdx.graphics.getWidth() * 0.3f,
                 Gdx.graphics.getHeight() * 0.7f);
+
         GAME.batch.end();
     }
 
