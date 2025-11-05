@@ -52,8 +52,16 @@ public class LoseScreen implements Screen {
         GAME.batch.end();
     }
 
+    /**
+     * Prevent the aspect ratio of the text from breaking when the window is resized.
+     *
+     * @param width Width of screen
+     * @param height Height of screen
+     */
     @Override
-    public void resize(int width, int height) {}
+    public void resize(int width, int height) {
+        GAME.batch.getProjectionMatrix().setToOrtho2D(0, 0, width, height);
+    }
 
     @Override
     public void pause() {}
