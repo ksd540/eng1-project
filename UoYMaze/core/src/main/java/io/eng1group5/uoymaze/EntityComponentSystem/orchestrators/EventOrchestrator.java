@@ -11,7 +11,7 @@ public class EventOrchestrator {
     private boolean gameLost = false;
     private boolean speedBoostActive = false;
     private float speedBoostTimer = 0f;
-    public float gameTimer = 300f;
+    private float gameTimer = 300f;
 
     /**
      * Triggers the event based on the name passed into the method.
@@ -44,6 +44,13 @@ public class EventOrchestrator {
     }
 
     /**
+     * Returns time left in seconds
+     */
+    public float getTimeLeft() {
+        return gameTimer;
+    }
+
+    /**
      * Checks if the speed boost event is currently active.
      * @return True if it is active, otherwise return false.
      */
@@ -57,13 +64,6 @@ public class EventOrchestrator {
     private void ActivateSpeedBoost() {
         speedBoostActive = true;
         speedBoostTimer = 30f;
-    }
-
-    /**
-     * Returns time left in seconds
-     */
-    public float getTimeLeft() {
-        return gameTimer;
     }
 
     /**

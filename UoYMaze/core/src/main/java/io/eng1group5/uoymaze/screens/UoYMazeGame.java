@@ -19,20 +19,6 @@ public class UoYMazeGame extends Game {
     protected BitmapFont italicFont;
 
     /**
-     * The screen displayed when the game starts
-     */
-    public StartScreen startScreen;
-    /**
-     * The screen displayed when the game is won
-     */
-    public WinScreen winScreen;
-    /**
-     * The screen displayed when the game is lost
-     */
-    public LoseScreen loseScreen;
-
-
-    /**
      * Entry point of maze game. Called when the game is first started.
      */
     @Override
@@ -74,6 +60,8 @@ public class UoYMazeGame extends Game {
 
     /**
      * Sets the current screen to the Win screen
+     *
+     * @param secondsLeft The number of seconds left on the game timer
      */
     public void setWinScreen(float secondsLeft) {
         setScreen(new WinScreen(this, secondsLeft));

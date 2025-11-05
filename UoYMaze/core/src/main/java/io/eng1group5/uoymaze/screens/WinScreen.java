@@ -13,6 +13,8 @@ public class WinScreen implements Screen {
     private final Texture backgroundImage;
     private final String timeLeftString;
     private final int score;
+    // Constant used to calculate the score, chosen arbitrarily
+    private final int SCORE_CONSTANT = 7;
     // UoYMazeGame GAME is responsible for handling multiple screens
     private final UoYMazeGame GAME;
 
@@ -20,6 +22,7 @@ public class WinScreen implements Screen {
      * Constructor
      *
      * @param game The UoYMazeGame object used to manage multiple screens
+     * @param secondsLeft The number of seconds left on the game timer
      */
     public WinScreen(UoYMazeGame game, float secondsLeft) {
         this.GAME = game;
@@ -59,14 +62,26 @@ public class WinScreen implements Screen {
         GAME.batch.end();
     }
 
+    /**
+     * Format the time left on the game timer into a string
+     *
+     * @param timeLeft The number of seconds left on the game timer
+     * @return Formatted string of form "M minutes and S seconds" where M and S are integers
+     */
     private String formatTimeLeft(float timeLeft) {
         int minutesLeft = (int) timeLeft / 60;
         int secondsLeft = (int) timeLeft - (minutesLeft * 60);
         return String.format("%d minutes and %d seconds", minutesLeft, secondsLeft);
     }
 
+    /**
+     * Calculates the player's score
+     *
+     * @param timeLeft Number of seconds left on the timer
+     * @return Player's score
+     */
     private int calculateScore(float timeLeft) {
-        return (int) timeLeft*7;
+        return (int) timeLeft*this.SCORE_CONSTANT;
     }
 
     /**
