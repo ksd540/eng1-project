@@ -39,19 +39,18 @@ public class GameScreen implements Screen {
      */
     @Override
     public void show() {
-        final float VIEWPORT_WIDTH = 320f;
-        final float VIEWPORT_HEIGHT = 240f;
-        // Creates the camera.
-        OrthographicCamera camera = new OrthographicCamera();
-
-        music = Gdx.audio.newMusic(Gdx.files.internal("music.mp3"));
 
         // 320x240 is NOT the resolution. Changing these values will change the amount of space visible on screen.
         // smaller viewport = more zoomed in.
+        final float VIEWPORT_WIDTH = 320f;
+        final float VIEWPORT_HEIGHT = 240f;
 
+        music = Gdx.audio.newMusic(Gdx.files.internal("music.mp3"));
+
+        // Creates the camera.
         camera = new OrthographicCamera();
-        viewport = new FillViewport(VIEWPORT_WIDTH, VIEWPORT_HEIGHT, camera);
 
+        viewport = new FillViewport(VIEWPORT_WIDTH, VIEWPORT_HEIGHT, camera);
         spriteBatch = new SpriteBatch();
 
         // Loads the tilemap.
