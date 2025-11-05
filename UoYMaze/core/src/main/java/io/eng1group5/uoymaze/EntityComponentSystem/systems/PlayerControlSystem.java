@@ -52,7 +52,7 @@ public class PlayerControlSystem extends EntitySystem {
     @Override
     public void update(float deltaTime) {
 
-        if (EVENTS.isGameWon()) {
+        if (EVENTS.isGameWon() || EVENTS.isGameLost()) {
             // Player has no more control after the game has ended.
             return;
         }

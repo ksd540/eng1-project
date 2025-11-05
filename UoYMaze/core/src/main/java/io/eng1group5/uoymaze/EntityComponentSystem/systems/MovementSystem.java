@@ -53,7 +53,7 @@ public class MovementSystem extends EntitySystem {
     @Override
     public void update(float deltaTime) {
 
-        if (EVENTS.isGameWon()) {
+        if (EVENTS.isGameWon() || EVENTS.isGameLost()) {
             // Nothing can move if the game has already ended.
             return;
         }
