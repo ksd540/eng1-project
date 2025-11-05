@@ -5,6 +5,9 @@ import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.Texture;
 
+/**
+ * The screen shown when the game is won.
+ */
 public class WinScreen implements Screen {
 
     private final Texture backgroundImage;
@@ -27,7 +30,7 @@ public class WinScreen implements Screen {
     }
 
     /**
-     * Create start screen graphic including background image and text.
+     * Create screen graphic including background image and text.
      *
      * @param delta The time in seconds since the last render.
      */
@@ -57,27 +60,17 @@ public class WinScreen implements Screen {
     }
 
     @Override
-    public void resize(int width, int height) {
-
-    }
+    public void resize(int width, int height) {}
 
     @Override
-    public void pause() {
-
-    }
+    public void pause() {}
 
     @Override
-    public void resume() {
-
-    }
+    public void resume() {}
 
     @Override
-    public void hide() {
-
-    }
+    public void hide() {}
 
     @Override
-    public void dispose() {
-
-    }
+    public void dispose() {}
 }

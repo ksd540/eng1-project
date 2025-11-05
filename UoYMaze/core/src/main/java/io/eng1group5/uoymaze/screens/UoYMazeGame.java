@@ -46,7 +46,7 @@ public class UoYMazeGame extends Game {
         startScreen = new StartScreen(this);
         winScreen = new WinScreen(this);
         loseScreen = new LoseScreen(this);
-        setStartScreen();
+        this.setStartScreen();
 
         super.render();
     }

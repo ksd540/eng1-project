@@ -2,7 +2,7 @@ package io.eng1group5.uoymaze.EntityComponentSystem.orchestrators;
 
 public class EventOrchestrator {
 
-    public boolean gameWon = false;
+    private boolean gameWon = false;
 
     public void trigger(String event) {
         // Triggers the event that ends the game when the PLAYER_WIN event is called.

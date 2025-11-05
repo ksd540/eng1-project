@@ -70,9 +70,4 @@ public class GameOrchestrator {
         MAP.dispose();
         MAP_RENDERER.dispose();
     }
-
-    public EventOrchestrator getEventOrchestrator() {
-        return EVENTS;
-    }
-
 }

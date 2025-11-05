@@ -5,6 +5,9 @@ import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.Texture;
 
+/**
+ * The screen shown when the game is lost.
+ */
 public class LoseScreen implements Screen {
 
     private final Texture backgroundImage;
@@ -27,7 +30,7 @@ public class LoseScreen implements Screen {
     }
 
     /**
-     * Create start screen graphic including background image and text.
+     * Create screen graphic including background image and text.
      *
      * @param delta The time in seconds since the last render.
      */
@@ -43,7 +46,6 @@ public class LoseScreen implements Screen {
         // Write text on top of background image
         GAME.boldFont.draw(GAME.batch, "You Lost!", Gdx.graphics.getWidth() * .40f,
             Gdx.graphics.getHeight() * .85f);
-
         GAME.font.draw(GAME.batch, "You did not escape the maze in time.", Gdx.graphics.getWidth() * .15f,
             Gdx.graphics.getHeight() * .65f);
 
@@ -51,27 +53,17 @@ public class LoseScreen implements Screen {
     }
 
     @Override
-    public void resize(int width, int height) {
-
-    }
+    public void resize(int width, int height) {}
 
     @Override
-    public void pause() {
-
-    }
+    public void pause() {}
 
     @Override
-    public void resume() {
-
-    }
+    public void resume() {}
 
     @Override
-    public void hide() {
-
-    }
+    public void hide() {}
 
     @Override
-    public void dispose() {
-
-    }
+    public void dispose() {}
 }
