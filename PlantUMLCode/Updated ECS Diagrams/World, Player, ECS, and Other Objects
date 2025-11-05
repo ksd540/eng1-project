@@ -1,0 +1,72 @@
+@startuml
+title World, Player, ECS, and Other Objects
+
+skinparam dpi 100
+skinparam shadowing false
+skinparam componentStyle rectangle
+skinparam packageStyle rectangle
+skinparam defaultFontSize 12
+skinparam linetype ortho
+skinparam nodesep 22
+skinparam ranksep 28
+skinparam ArrowThickness 1
+skinparam wrapWidth 80
+top to bottom direction
+scale max 16384 width
+
+component "MovementSystem" as MovementSystem
+component "MapCollisionSystem" as MapCollisionSystem
+component "RenderSystem" as RenderSystem
+
+package "World" as WorldPkg {
+  component "Maze / Map"
+  component "Tile (data)"
+  component "Collision"
+  component "Position"
+}
+
+package "Entity" as EntityPkg {
+  component "Player"
+}
+
+package "ECS Components" as ECSPkg {
+  component "PlayerComponent"
+  component "MovementComponent"
+  component "PositionComponent"
+}
+
+package "Other Objects" as OtherPkg {
+  component "Score"
+  component "Timer"
+  component "DuckGateTile"
+  component "SeedTile"
+  component "InhalerTile"
+  component "CentralHallTile"
+  component "MouldyTile (Hidden)"
+  component "FloorTile"
+  component "WallTile"
+  component "DoorTile"
+}
+
+EntityPkg --> ECSPkg
+WorldPkg ..> OtherPkg
+
+MovementSystem --> WorldPkg
+MapCollisionSystem --> WorldPkg
+RenderSystem --> WorldPkg
+RenderSystem --> EntityPkg
+
+legend left
+  Scope
+  - Current: world data + player entity (ECS) + movement/collision/render systems
+  - Other Objects: Score/Timer + all tile sprites (DuckGate/Seed/Inhaler/CentralHall/Mouldy/Floor/Wall/Door)
+
+  Responsibilities
+  - Movement: updates Position
+  - MapCollision: validates moves against tiles
+  - Render: draws map and player
+
+  Notes
+  - Non-player gameplay items live as tiles/objects in World/Other Objects
+end legend
+@enduml
