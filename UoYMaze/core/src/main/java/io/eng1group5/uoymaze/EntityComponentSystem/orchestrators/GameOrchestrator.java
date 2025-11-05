@@ -34,6 +34,7 @@ public class GameOrchestrator {
      * @param map The tilemap used as the game's map.
      * @param camera The camera that the game is viewed from.
      * @param mapRenderer The renderer that displays the map every frame.
+     * @param game The UoYMazeGame object.
      */
     public GameOrchestrator(TiledMap map, OrthographicCamera camera, OrthogonalTiledMapRenderer mapRenderer, UoYMazeGame game) {
         // Initialises the player and all the systems required when the game first launches.
