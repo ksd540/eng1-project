@@ -40,7 +40,8 @@ public class RenderSystem extends EntitySystem {
      * @param events The event orchestrator.
      * @param playerSize The size of the player entity.
      */
-    public RenderSystem(OrthographicCamera camera, OrthogonalTiledMapRenderer mapRenderer, EventOrchestrator events, float playerSize) {
+    public RenderSystem(OrthographicCamera camera, OrthogonalTiledMapRenderer mapRenderer, EventOrchestrator events,
+                        float playerSize, UoYMazeGame game) {
         // Initialises all the visual components when the game is run.
         this.GAME = game;
         this.CAMERA = camera;
