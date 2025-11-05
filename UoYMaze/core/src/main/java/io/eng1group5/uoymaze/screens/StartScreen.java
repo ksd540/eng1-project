@@ -77,6 +77,12 @@ public class StartScreen implements Screen {
         GAME.batch.end();
     }
 
+    /**
+     * When window is resized, ensure that the text maintains its correct proportions
+     *
+     * @param width Width of window
+     * @param height Height of window
+     */
     @Override
     public void resize(int width, int height) {
         GAME.batch.getProjectionMatrix().setToOrtho2D(0, 0, width, height);
