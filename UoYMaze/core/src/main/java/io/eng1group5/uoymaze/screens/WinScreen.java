@@ -13,8 +13,6 @@ public class WinScreen implements Screen {
     private final Texture backgroundImage;
     private final String timeLeftString;
     private final int score;
-    // Constant used to calculate the score, chosen arbitrarily
-    private final int SCORE_CONSTANT = 7;
     // UoYMazeGame GAME is responsible for handling multiple screens
     private final UoYMazeGame GAME;
 
@@ -81,7 +79,9 @@ public class WinScreen implements Screen {
      * @return Player's score
      */
     private int calculateScore(float timeLeft) {
-        return (int) timeLeft*this.SCORE_CONSTANT;
+        // Constant used to calculate the score, chosen arbitrarily
+        int SCORE_CONSTANT = 7;
+        return (int) timeLeft* SCORE_CONSTANT;
     }
 
     /**
