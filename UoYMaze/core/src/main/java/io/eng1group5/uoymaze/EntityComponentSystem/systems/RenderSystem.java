@@ -15,6 +15,10 @@ import io.eng1group5.uoymaze.EntityComponentSystem.components.PlayerComponent;
 import io.eng1group5.uoymaze.EntityComponentSystem.orchestrators.EventOrchestrator;
 import io.eng1group5.uoymaze.screens.UoYMazeGame;
 
+/**
+ * Renders all the visual elements of the game.
+ * Draws the tilemap, player entity, the camera tracking and any text that is displayed
+ */
 public class RenderSystem extends EntitySystem {
 
     private final UoYMazeGame GAME;
@@ -28,8 +32,15 @@ public class RenderSystem extends EntitySystem {
     private final EventOrchestrator EVENTS;
     private final float PLAYER_SIZE;
 
-    public RenderSystem(OrthographicCamera camera, OrthogonalTiledMapRenderer mapRenderer, EventOrchestrator events,
-                        float playerSize, UoYMazeGame game) {
+    /**
+     * Initialises the render system and all the visual components.
+     *
+     * @param camera The camera that the player views the game through.
+     * @param mapRenderer The renderer that draws the map.
+     * @param events The event orchestrator.
+     * @param playerSize The size of the player entity.
+     */
+    public RenderSystem(OrthographicCamera camera, OrthogonalTiledMapRenderer mapRenderer, EventOrchestrator events, float playerSize) {
         // Initialises all the visual components when the game is run.
         this.GAME = game;
         this.CAMERA = camera;
@@ -40,12 +51,24 @@ public class RenderSystem extends EntitySystem {
         FONT.getData().setScale(2f);
     }
 
+    /**
+     * Called when the system is added to the engine.
+     * Retrieves the player entity in order to track it with the camera.
+     *
+     * @param engine The engine that manages entities and systems.
+     */
     @Override
     public void addedToEngine(Engine engine) {
         // Adds the player to the engine.
         PLAYERS = engine.getEntitiesFor(Family.all(PlayerComponent.class, PositionComponent.class).get());
     }
 
+    /**
+     * Updates the rendering system each frame.
+     * Clears the previous frame, updates the camera, renders the tilemap, draws the player and shows text.
+     *
+     * @param deltaTime The time since the last frame.
+     */
     @Override
     public void update(float deltaTime) {
         // Clears the previous frame before drawing a new one.
@@ -79,6 +102,10 @@ public class RenderSystem extends EntitySystem {
         }
     }
 
+    /**
+     * Disposes of any leftover processes once the game is closed.
+     * Prevents memory leaks.
+     */
     public void dispose() {
         // Disposes of these things when the game is closed.
         SHAPE_RENDERER.dispose();
