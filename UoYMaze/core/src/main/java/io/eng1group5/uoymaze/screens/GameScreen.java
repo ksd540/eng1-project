@@ -10,6 +10,7 @@ import com.badlogic.gdx.maps.tiled.renderers.OrthogonalTiledMapRenderer;
 import com.badlogic.gdx.utils.viewport.FillViewport;
 
 import io.eng1group5.uoymaze.EntityComponentSystem.orchestrators.GameOrchestrator;
+import com.badlogic.gdx.audio.Music;
 
 /**
  * The game screen (in which the user will play the maze game)
@@ -21,6 +22,7 @@ public class GameScreen implements Screen {
     private SpriteBatch spriteBatch;
     // UoYMazeGame GAME is responsible for handling multiple screens
     private final UoYMazeGame GAME;
+    Music music;
 
     /**
      * Constructor
@@ -39,6 +41,11 @@ public class GameScreen implements Screen {
     public void show() {
         final float VIEWPORT_WIDTH = 320f;
         final float VIEWPORT_HEIGHT = 240f;
+        // Creates the camera.
+        OrthographicCamera camera = new OrthographicCamera();
+
+        music = Gdx.audio.newMusic(Gdx.files.internal("music.mp3"));
+
         // 320x240 is NOT the resolution. Changing these values will change the amount of space visible on screen.
         // smaller viewport = more zoomed in.
 
@@ -54,6 +61,10 @@ public class GameScreen implements Screen {
         // Creates the main game orchestrator.
         gameOrchestrator = new GameOrchestrator(map, camera, renderer);
         GAME.render();
+
+        music.setLooping(true);
+        music.setVolume(.4f);
+        music.play();
     }
 
     /**
