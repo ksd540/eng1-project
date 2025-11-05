@@ -70,10 +70,15 @@ public class GameScreen implements Screen {
         gameOrchestrator.update(delta);
     }
 
+    /**
+     * Prevent the aspect ratio from breaking when the window is resized.
+     * This is achieved by updating the viewport to fix the size of the screen.
+     *
+     * @param width Width of screen
+     * @param height Height of screen
+     */
     @Override
     public void resize(int width, int height) {
-        // Always make the viewport update to fix the size of the screen.
-        // This prevents the aspect ratio from breaking when the window is resized.
         viewport.update(width, height, true);
     }
 

@@ -78,10 +78,10 @@ public class StartScreen implements Screen {
     }
 
     /**
-     * When window is resized, ensure that the text maintains its correct proportions
+     * Prevent the aspect ratio of the text from breaking when the window is resized.
      *
-     * @param width Width of window
-     * @param height Height of window
+     * @param width Width of screen
+     * @param height Height of screen
      */
     @Override
     public void resize(int width, int height) {
