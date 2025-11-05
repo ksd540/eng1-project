@@ -1,18 +1,65 @@
 package io.eng1group5.uoymaze.EntityComponentSystem.orchestrators;
 
+
+/**
+ * Handles game events triggered by the player colliding with the player.
+ * Detects the triggers for these events and then applies their effects.
+ */
 public class EventOrchestrator {
 
     private boolean gameWon = false;
+    private boolean speedBoostActive = false;
+    private float speedBoostTimer = 0f;
 
+    /**
+     * Triggers the event based on the name passed into the method.
+     * @param event The name of the event that should be triggered.
+     */
     public void trigger(String event) {
         // Triggers the event that ends the game when the PLAYER_WIN event is called.
         if ("PLAYER_WIN".equals(event)) {
             gameWon = true;
         }
+        if ("SPEED_BOOST".equals(event)) {
+            ActivateSpeedBoost();
+        }
     }
 
+    /**
+     * Checks if the game has been won.
+     * @return True if won, otherwise return false
+     */
     public boolean isGameWon() {
-        // Checks if the game has been won.
         return gameWon;
+    }
+
+    /**
+     * Checks if the speed boost event is currently active.
+     * @return True if it is active, otherwise return false.
+     */
+    public boolean isSpeedBoostActive() {
+        return speedBoostActive;
+    }
+
+    /**
+     * Activates the speed boost effect on the player character for 30 seconds.
+     */
+    private void ActivateSpeedBoost() {
+        speedBoostActive = true;
+        speedBoostTimer = 30f;
+    }
+
+    /**
+     * Updates the orchestrator every frame, handling timer logic for timed events.
+     * @param deltaTime The time passed since the last frame.
+     */
+    public void update(float deltaTime) {
+        if (speedBoostActive) {
+            speedBoostTimer -= deltaTime;
+            if (speedBoostTimer <= 0f) {
+                speedBoostActive = false;
+                speedBoostTimer = 0f;
+            }
+        }
     }
 }

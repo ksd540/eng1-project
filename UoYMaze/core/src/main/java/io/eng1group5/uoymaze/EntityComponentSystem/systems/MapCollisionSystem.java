@@ -4,12 +4,25 @@ import com.badlogic.gdx.maps.tiled.TiledMap;
 import com.badlogic.gdx.maps.tiled.TiledMapTileLayer;
 import com.badlogic.gdx.maps.tiled.TiledMapTile;
 
+
+/**
+ * Handles all collision logic for entities in the game.
+ * Checks for collision with walls or event tiles, which then trigger the event orchestrator.
+ */
 public class MapCollisionSystem {
 
     private final TiledMap MAP;
     private final float TILE_SIZE;
     private final float PLAYER_SIZE;
+    public boolean playerHasSeeds;
 
+    /**
+     * Initialises the map collision system.
+     *
+     * @param map The tilemap used as the game map.
+     * @param tileSize The width and height of a tile in pixels.
+     * @param playerSize The width and height of the player in pixels.
+     */
     public MapCollisionSystem(TiledMap map, float tileSize, float playerSize) {
 
         this.MAP = map;
@@ -17,11 +30,21 @@ public class MapCollisionSystem {
         this.PLAYER_SIZE = playerSize;
     }
 
-    public CollisionType check(float x, float y) {
+    /**
+     * Checks for collisions at the entity's current location.
+     *
+     * @param currentX The current X coordinate.
+     * @param currentY The current Y coordinate.
+     * @return The type of collision that was detected at that location.
+     */
+    public CollisionType checkForCollision(float currentX, float currentY) {
 
-        return check(x, y, PLAYER_SIZE / 2f);
+        return checkForCollision(currentX, currentY, PLAYER_SIZE / 2f);
     }
 
+    /**
+     * Enum that defines all the possible tile IDs the player could collide with.
+     */
     public enum TileIds {
         FLOOR_1(1),
         FLOOR_2(2),
@@ -45,13 +68,27 @@ public class MapCollisionSystem {
 
     }
 
+    /**
+     * Enum that defines all the possible types of collision the player could encounter.
+     * Each one will either block movement, allow movement, or trigger an events.
+     */
     public enum CollisionType {
         NO_COLLISION,
         WALL,
+        INHALER,
         END_DOOR;
     }
 
-    public CollisionType check(float x, float y, float halfSize) {
+    /**
+     * Performs the collision check for the given coordinates and entity size.
+     * Loops through all the tiles that the entity is currently in contact with.
+     *
+     * @param x The X coordinate of the entity.
+     * @param y The Y coordinate of the entity.
+     * @param halfSize Half the width of the entity, which is used to check the whole area the entity takes up.
+     * @return The CollisionType corresponding to the tile IDs collided with.
+     */
+    public CollisionType checkForCollision(float x, float y, float halfSize) {
         // Gets the first layer from the tilemap. Currently the map only has one layer.
         TiledMapTileLayer layer = (TiledMapTileLayer) MAP.getLayers().get(0);
         // These variables track the tiles the player is currently in or attempting to move to.
@@ -70,6 +107,17 @@ public class MapCollisionSystem {
                 int id = tile.getId();
                 if (id == TileIds.GREEN_WALL.tileId() || id == TileIds.WHITE_WALL.tileId()) {
                     return CollisionType.WALL;
+                }
+                if (id == TileIds.DUCK.tileId()) {
+                    if (!playerHasSeeds) {
+                        return CollisionType.WALL;
+                    }
+                }
+                if (id == TileIds.SEED.tileId()) {
+                    playerHasSeeds = true;
+                }
+                if (id == TileIds.INHALER.tileId()) {
+                    return CollisionType.INHALER;
                 }
                 if (id == TileIds.END_DOOR.tileId()) {
                     return CollisionType.END_DOOR;
