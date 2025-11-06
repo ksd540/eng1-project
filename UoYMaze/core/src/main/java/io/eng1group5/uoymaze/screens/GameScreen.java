@@ -5,11 +5,14 @@ import com.badlogic.gdx.Input;
 import com.badlogic.gdx.InputAdapter;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.OrthographicCamera;
+import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.maps.tiled.TiledMap;
 import com.badlogic.gdx.maps.tiled.TmxMapLoader;
 import com.badlogic.gdx.maps.tiled.renderers.OrthogonalTiledMapRenderer;
+import com.badlogic.gdx.utils.viewport.FillViewport;
 
 import io.eng1group5.uoymaze.EntityComponentSystem.orchestrators.GameOrchestrator;
+import com.badlogic.gdx.audio.Music;
 
 /**
  * The game screen (in which the user will play the maze game)
@@ -17,8 +20,12 @@ import io.eng1group5.uoymaze.EntityComponentSystem.orchestrators.GameOrchestrato
 public class GameScreen implements Screen {
 
     private GameOrchestrator gameOrchestrator;
+    private OrthographicCamera camera;
+    private FillViewport viewport;
+    private SpriteBatch spriteBatch;
     // UoYMazeGame GAME is responsible for handling multiple screens
     private final UoYMazeGame GAME;
+    Music music;
 
     /**
      * Constructor
@@ -29,17 +36,24 @@ public class GameScreen implements Screen {
     public GameScreen(UoYMazeGame game) {
         this.GAME = game;
 
-        // Creates the camera.
-        OrthographicCamera camera = new OrthographicCamera();
         // 320x240 is NOT the resolution. Changing these values will change the amount
         // of space visible on screen.
         // smaller viewport = more zoomed in.
-        camera.setToOrtho(false, 320, 240);
+        final float VIEWPORT_WIDTH = 320f;
+        final float VIEWPORT_HEIGHT = 240f;
+
+        // Creates the camera.
+        camera = new OrthographicCamera();
+
+        viewport = new FillViewport(VIEWPORT_WIDTH, VIEWPORT_HEIGHT, camera);
+        spriteBatch = new SpriteBatch();
+
         // Loads the tilemap.
         TiledMap map = new TmxMapLoader().load("maps/maze.tmx");
         OrthogonalTiledMapRenderer renderer = new OrthogonalTiledMapRenderer(map, 1f);
+
         // Creates the main game orchestrator.
-        gameOrchestrator = new GameOrchestrator(map, camera, renderer);
+        gameOrchestrator = new GameOrchestrator(map, camera, renderer, GAME);
     }
 
     /**
@@ -49,6 +63,8 @@ public class GameScreen implements Screen {
      */
     @Override
     public void show() {
+      
+        music = Gdx.audio.newMusic(Gdx.files.internal("music.mp3"));
 
         Gdx.input.setInputProcessor(new InputAdapter() {
             @Override
@@ -61,6 +77,10 @@ public class GameScreen implements Screen {
         });
 
         GAME.render();
+
+        music.setLooping(true);
+        music.setVolume(.4f);
+        music.play();
     }
 
     /**
@@ -74,16 +94,26 @@ public class GameScreen implements Screen {
     @Override
     public void render(float delta) {
         delta = Gdx.graphics.getDeltaTime();
-        this.gameOrchestrator.update(delta);
-
+        
         GAME.batch.begin();
         GAME.outlinedFont.draw(GAME.batch, "press space to pause", Gdx.graphics.getWidth() * 0.05f,
                 Gdx.graphics.getHeight() * 0.1f);
         GAME.batch.end();
+        viewport.apply();
+        camera.update();
+        gameOrchestrator.update(delta);
     }
 
+    /**
+     * Prevent the aspect ratio from breaking when the window is resized.
+     * This is achieved by updating the viewport to fix the size of the screen.
+     *
+     * @param width Width of screen
+     * @param height Height of screen
+     */
     @Override
     public void resize(int width, int height) {
+        viewport.update(width, height, true);
     }
 
     /**
@@ -106,5 +136,6 @@ public class GameScreen implements Screen {
     @Override
     public void dispose() {
         gameOrchestrator.dispose();
+        spriteBatch.dispose();
     }
 }

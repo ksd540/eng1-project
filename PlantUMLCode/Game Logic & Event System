@@ -1,5 +1,5 @@
 @startuml
-title Game Logic & Event System
+title Game Logic & Event System — Component View
 
 skinparam dpi 300
 skinparam shadowing false
@@ -13,11 +13,13 @@ skinparam ArrowThickness 1.2
 skinparam wrapWidth 130
 top to bottom direction
 
+' --- Context components (external) ---
 component "Game\nOrchestrator" as Orchestrator
 component "World" as World
 component "Entities" as Entities
 component "Audio" as Audio
 
+' --- Game Logic / Systems ---
 package "Systems" as SysPkg {
   component "Movement\nSystem" as Movement
   component "SpeedBoost\nSystem" as SpeedBoost
@@ -25,36 +27,48 @@ package "Systems" as SysPkg {
   component "Game Over\nConditions" as GameOverLogic
 }
 
+' --- Event System ---
 package "Events" as EventPkg {
-  component "EventBus" as EventBus
+  component "EventBus\n(Publish/Subscribe)" as EventBus
   component "Inhaler\nEvent" as InhalerEvent
   component "Hidden\nEvent" as HiddenEvent
   component "Negative\nEvent" as NegativeEvent
 }
 
-Orchestrator --> SysPkg
-Orchestrator --> EventBus
+' --- Main Logic Flow ---
+Orchestrator --> SysPkg : run systems
+Orchestrator --> EventBus : subscribe /\npublish events
 
-SysPkg --> World
-SysPkg --> Entities
+SysPkg --> World : query/update\npositions, tiles
+SysPkg --> Entities : apply effects\n(e.g. speed, score)
 
-Entities --> EventBus
-World --> EventBus
+' --- Event triggers and handling ---
+Entities --> EventBus : publish\n(e.g. inhaler pickup)
+World --> EventBus : tile-based triggers
 
 EventBus --> InhalerEvent
 EventBus --> HiddenEvent
 EventBus --> NegativeEvent
 
-InhalerEvent --> SpeedBoost
-HiddenEvent --> Movement
-NegativeEvent --> Audio
+InhalerEvent --> SpeedBoost : apply 30s\nspeed boost
+HiddenEvent --> Movement : invert controls\n(30s)
+NegativeEvent --> Audio : play SFX /\npopup cue
 
-ScoreCalc --> Orchestrator
-GameOverLogic --> Orchestrator
-GameOverLogic --> Audio
+' --- Score/Timer/Game Over logic ---
+ScoreCalc --> Orchestrator : update score\nbased on time
+GameOverLogic --> Orchestrator : game over(win/lose)
+GameOverLogic --> Audio : play end\nsound
 
+' --- Connections to UI ---
+Orchestrator ..> EventBus : state changes
+SysPkg ..> Audio : play SFX/Music
+SysPkg ..> Orchestrator : dispatch win/lose
+
+' Legend at bottom
 legend bottom
-  Movement, SpeedBoost, Score, GameOver logic.
-  EventBus routes Inhaler, Hidden, Negative events.
+  **Diagram Scope:** This diagram illustrates all **Game Logic (Systems) and Event components** and their **peer-to-peer runtime dependencies** (flat Component View).
+  **Focus:** Systems execute core game rules, driven by the Orchestrator's tick, and interact via the Event System for decoupled communication (e.g., event triggers for power-ups).
 end legend
+@enduml
+
 @enduml

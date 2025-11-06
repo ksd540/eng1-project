@@ -13,9 +13,15 @@ import com.badlogic.gdx.maps.tiled.renderers.OrthogonalTiledMapRenderer;
 import io.eng1group5.uoymaze.EntityComponentSystem.components.PositionComponent;
 import io.eng1group5.uoymaze.EntityComponentSystem.components.PlayerComponent;
 import io.eng1group5.uoymaze.EntityComponentSystem.orchestrators.EventOrchestrator;
+import io.eng1group5.uoymaze.screens.UoYMazeGame;
 
+/**
+ * Renders all the visual elements of the game.
+ * Draws the tilemap, player entity, the camera tracking and any text that is displayed
+ */
 public class RenderSystem extends EntitySystem {
 
+    private final UoYMazeGame GAME;
     private final ComponentMapper<PositionComponent> POSITION_MAPPER = ComponentMapper.getFor(PositionComponent.class);
     private ImmutableArray<Entity> PLAYERS;
     private final OrthographicCamera CAMERA;
@@ -26,8 +32,19 @@ public class RenderSystem extends EntitySystem {
     private final EventOrchestrator EVENTS;
     private final float PLAYER_SIZE;
 
-    public RenderSystem(OrthographicCamera camera, OrthogonalTiledMapRenderer mapRenderer, EventOrchestrator events, float playerSize) {
+    /**
+     * Initialises the render system and all the visual components.
+     *
+     * @param camera The camera that the player views the game through.
+     * @param mapRenderer The renderer that draws the map.
+     * @param events The event orchestrator.
+     * @param playerSize The size of the player entity.
+     * @param game The UoYMazeGame object.
+     */
+    public RenderSystem(OrthographicCamera camera, OrthogonalTiledMapRenderer mapRenderer, EventOrchestrator events,
+                        float playerSize, UoYMazeGame game) {
         // Initialises all the visual components when the game is run.
+        this.GAME = game;
         this.CAMERA = camera;
         this.MAP_RENDERER = mapRenderer;
         this.EVENTS = events;
@@ -36,16 +53,29 @@ public class RenderSystem extends EntitySystem {
         FONT.getData().setScale(2f);
     }
 
+    /**
+     * Called when the system is added to the engine.
+     * Retrieves the player entity in order to track it with the camera.
+     *
+     * @param engine The engine that manages entities and systems.
+     */
     @Override
     public void addedToEngine(Engine engine) {
         // Adds the player to the engine.
         PLAYERS = engine.getEntitiesFor(Family.all(PlayerComponent.class, PositionComponent.class).get());
     }
 
+    /**
+     * Updates the rendering system each frame.
+     * Clears the previous frame, updates the camera, renders the tilemap, draws the player and shows text.
+     *
+     * @param deltaTime The time since the last frame.
+     */
     @Override
     public void update(float deltaTime) {
-        // Clears the previous frame before drawing a new one.
-        Gdx.gl.glClearColor(0f, 0f, 0f, 1f);
+        // Clears the previous frame before drawing a new one. Does this by filling the screen with green.
+        // The float values are the RGB value of the green colour. values can only be between 0 and 1.
+        Gdx.gl.glClearColor(0.133f, 0.694f, 0.298f, 1f);
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
         // Makes the camera follow the player.
         if (PLAYERS.size() > 0) {
@@ -71,16 +101,14 @@ public class RenderSystem extends EntitySystem {
         SHAPE_RENDERER.end();
 
         if (EVENTS.isGameWon() && PLAYERS.size() > 0) {
-            // Draws the end text above the player if the game has been won.
-            // will be changed to the proper end screen later.
-            PositionComponent position = POSITION_MAPPER.get(PLAYERS.first());
-            BATCH.setProjectionMatrix(CAMERA.combined);
-            BATCH.begin();
-            FONT.draw(BATCH, "You Win!", position.positionX - 50, position.positionY + 60);
-            BATCH.end();
+            GAME.setWinScreen();
         }
     }
 
+    /**
+     * Disposes of any leftover processes once the game is closed.
+     * Prevents memory leaks.
+     */
     public void dispose() {
         // Disposes of these things when the game is closed.
         SHAPE_RENDERER.dispose();

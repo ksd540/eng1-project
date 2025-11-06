@@ -12,9 +12,14 @@ import io.eng1group5.uoymaze.EntityComponentSystem.systems.PlayerControlSystem;
 import io.eng1group5.uoymaze.EntityComponentSystem.systems.MovementSystem;
 import io.eng1group5.uoymaze.EntityComponentSystem.systems.RenderSystem;
 import io.eng1group5.uoymaze.EntityComponentSystem.systems.MapCollisionSystem;
+import io.eng1group5.uoymaze.screens.UoYMazeGame;
 
+/**
+ * Manages the crucial systems of the game including map and player loading, rendering and collision.
+ */
 public class GameOrchestrator {
 
+    private final UoYMazeGame GAME;
     private final Engine ENGINE;
     private final TiledMap MAP;
     private final OrthogonalTiledMapRenderer MAP_RENDERER;
@@ -24,8 +29,16 @@ public class GameOrchestrator {
     private final float TILE_SIZE = 32f;
     final float PLAYER_SIZE = TILE_SIZE * 0.8f;
 
-    public GameOrchestrator(TiledMap map, OrthographicCamera camera, OrthogonalTiledMapRenderer mapRenderer) {
+    /**
+     * Creates the game orchestrator and initialises other essential systems.
+     * @param map The tilemap used as the game's map.
+     * @param camera The camera that the game is viewed from.
+     * @param mapRenderer The renderer that displays the map every frame.
+     * @param game The UoYMazeGame object.
+     */
+    public GameOrchestrator(TiledMap map, OrthographicCamera camera, OrthogonalTiledMapRenderer mapRenderer, UoYMazeGame game) {
         // Initialises the player and all the systems required when the game first launches.
+        this.GAME = game;
         this.MAP = map;
         this.MAP_RENDERER = mapRenderer;
         this.ENGINE = new Engine();
@@ -34,16 +47,20 @@ public class GameOrchestrator {
         createPlayer();
         ENGINE.addSystem(new PlayerControlSystem(EVENTS));
         ENGINE.addSystem(new MovementSystem(COLLISION, EVENTS));
-        this.RENDER_SYSTEM = new RenderSystem(camera, mapRenderer, EVENTS, PLAYER_SIZE);
+        this.RENDER_SYSTEM = new RenderSystem(camera, mapRenderer, EVENTS, PLAYER_SIZE, GAME);
         ENGINE.addSystem(RENDER_SYSTEM);
     }
 
+    /**
+     * Creates the player entity and assigns the required position and movement components.
+     * The spawn location is decided by the spawnTile variables.
+     */
     private void createPlayer() {
         // Creates the player entity.
         Entity player = new Entity();
         // Player spawn location can be easily changed here.
-        float spawnTileX = 48;
-        float spawnTileY = 2;
+        float spawnTileX = 1;
+        float spawnTileY = 1;
         // Converts the aforementioned spawn tiles into coordinates in the game map.
         // TILE_SIZE/2f centres the player on that tile.
         PositionComponent position = new PositionComponent(spawnTileX * TILE_SIZE + TILE_SIZE/2f,
@@ -56,16 +73,22 @@ public class GameOrchestrator {
         ENGINE.addEntity(player);
     }
 
-    public void update(float delta) {
-        // Updates the game state every frame.
-        ENGINE.update(delta);
+    /**
+     * Updates the game engine logic every frame so that everything continues to run.
+     *
+     * @param deltaTime The time since the last frame.
+     */
+    public void update(float deltaTime) {
+        ENGINE.update(deltaTime);
+        EVENTS.update(deltaTime);
     }
 
+    /**
+     * Disposes of all systems and resources when the game is closed so no memory leaks remain.
+     */
     public void dispose() {
-        // Triggered when the game is closed so that no processes continue.
         RENDER_SYSTEM.dispose();
         MAP.dispose();
         MAP_RENDERER.dispose();
     }
-
 }

@@ -68,10 +68,9 @@ public class StartScreen implements Screen {
         GAME.font.draw(GAME.batch, "Escape the maze by finding Central Hall.", Gdx.graphics.getWidth() * .10f,
                 Gdx.graphics.getHeight() * .65f);
 
-        GAME.italicFont.draw(GAME.batch,
-                "Remember that ducks enjoy seeds, and that the damp can make you disorientated.",
-                Gdx.graphics.getWidth() * .05f, Gdx.graphics.getHeight() * .5f, Gdx.graphics.getWidth() * 0.9f,
-                1, true);
+        GAME.italicFont.draw(GAME.batch, "Remember that ducks enjoy seeds, and that the damp can make you disorientated.",
+            Gdx.graphics.getWidth() * .10f, Gdx.graphics.getHeight() * .5f, Gdx.graphics.getWidth()*0.9f,
+            -1, true);
 
         GAME.font.draw(GAME.batch, "You have 5 minutes! Press space to play.", Gdx.graphics.getWidth() * .10f,
                 Gdx.graphics.getHeight() * .15f);
@@ -79,8 +78,15 @@ public class StartScreen implements Screen {
         GAME.batch.end();
     }
 
+    /**
+     * Prevent the aspect ratio of the text from breaking when the window is resized.
+     *
+     * @param width Width of screen
+     * @param height Height of screen
+     */
     @Override
     public void resize(int width, int height) {
+        GAME.batch.getProjectionMatrix().setToOrtho2D(0, 0, width, height);
     }
 
     @Override
