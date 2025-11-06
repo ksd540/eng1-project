@@ -16,6 +16,7 @@ import com.badlogic.gdx.audio.Music;
  * The game screen (in which the user will play the maze game)
  */
 public class GameScreen implements Screen {
+
     private GameOrchestrator gameOrchestrator;
     private OrthographicCamera camera;
     private FillViewport viewport;
@@ -58,7 +59,8 @@ public class GameScreen implements Screen {
         OrthogonalTiledMapRenderer renderer = new OrthogonalTiledMapRenderer(map, 1f);
 
         // Creates the main game orchestrator.
-        gameOrchestrator = new GameOrchestrator(map, camera, renderer);
+        gameOrchestrator = new GameOrchestrator(map, camera, renderer, GAME);
+
         GAME.render();
 
         music.setLooping(true);

@@ -19,6 +19,20 @@ public class UoYMazeGame extends Game {
     protected BitmapFont italicFont;
 
     /**
+     * The screen displayed when the game starts
+     */
+    public StartScreen startScreen;
+    /**
+     * The screen displayed when the game is won
+     */
+    public WinScreen winScreen;
+    /**
+     * The screen displayed when the game is lost
+     */
+    public LoseScreen loseScreen;
+
+
+    /**
      * Entry point of maze game. Called when the game is first started.
      */
     @Override
@@ -29,7 +43,11 @@ public class UoYMazeGame extends Game {
         boldFont = new BitmapFont(Gdx.files.internal("assets/fonts/CascadiaCode42Bold.fnt"));
         italicFont = new BitmapFont(Gdx.files.internal("assets/fonts/CascadiaCode25Italic.fnt"));
 
-        setScreen(new StartScreen(this));
+        startScreen = new StartScreen(this);
+        winScreen = new WinScreen(this);
+        loseScreen = new LoseScreen(this);
+        this.setStartScreen();
+
         super.render();
     }
 
@@ -48,5 +66,26 @@ public class UoYMazeGame extends Game {
         font.dispose();
         boldFont.dispose();
         italicFont.dispose();
+    }
+
+    /**
+     * Sets the current screen to the Start screen
+     */
+    public void setStartScreen() {
+        setScreen(startScreen);
+    }
+
+    /**
+     * Sets the current screen to the Win screen
+     */
+    public void setWinScreen() {
+        setScreen(winScreen);
+    }
+
+    /**
+     * Sets the current screen to the Lose screen
+     */
+    public void setLoseScreen() {
+        setScreen(loseScreen);
     }
 }
