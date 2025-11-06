@@ -45,7 +45,7 @@ package "Other Objects" as OtherPkg {
   component "DuckGateTile"
   component "SeedTile"
   component "InhalerTile"
-  component "CentralHallTile"
+  component "EndDoorTile"
   component "MouldyTile"
 }
 
