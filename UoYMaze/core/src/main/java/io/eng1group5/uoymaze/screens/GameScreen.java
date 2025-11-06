@@ -34,7 +34,7 @@ public class GameScreen implements Screen {
      */
     public GameScreen(UoYMazeGame game) {
         this.GAME = game;
-        this.FONT = new BitmapFont(Gdx.files.internal("assets/fonts/CascadiaCode25Italic.fnt"));
+        this.FONT = new BitmapFont(Gdx.files.internal("assets/fonts/CascadiaCode25WhiteOutlined.fnt"));
 
     }
 
@@ -86,12 +86,22 @@ public class GameScreen implements Screen {
         gameOrchestrator.update(delta);
 
         // Draw timer
-        spriteBatch.setProjectionMatrix(camera.combined);
         spriteBatch.begin();
-        FONT.draw(spriteBatch, "You Win!", Gdx.graphics.getWidth() * .05f,
-            Gdx.graphics.getHeight() * .05f);
-        System.out.println(viewport.getScreenX());
+        FONT.draw(spriteBatch, formatTimeLeft(gameOrchestrator.getEventOrchestrator().getTimeLeft()),
+            Gdx.graphics.getWidth() * .85f, Gdx.graphics.getHeight() * .95f);
         spriteBatch.end();
+    }
+
+    /**
+     * Format the time left on the game timer into a string
+     *
+     * @param timeLeft The number of seconds left on the game timer
+     * @return Formatted string of form "M:S" where M is minutes and S is seconds
+     */
+    private String formatTimeLeft(float timeLeft) {
+        int minutesLeft = (int) timeLeft / 60;
+        int secondsLeft = (int) timeLeft - (minutesLeft * 60);
+        return String.format("%d:%d ", minutesLeft, secondsLeft);
     }
 
     /**

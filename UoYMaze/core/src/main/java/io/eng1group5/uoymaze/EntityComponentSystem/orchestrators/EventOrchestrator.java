@@ -11,10 +11,7 @@ public class EventOrchestrator {
     private boolean gameLost = false;
     private boolean speedBoostActive = false;
     private float speedBoostTimer = 0f;
-    /**
-     * The five-minute timer for the game in seconds
-     */
-    public float gameTimer = 300f;
+    private float gameTimer = 300f;
 
     /**
      * Triggers the event based on the name passed into the method.

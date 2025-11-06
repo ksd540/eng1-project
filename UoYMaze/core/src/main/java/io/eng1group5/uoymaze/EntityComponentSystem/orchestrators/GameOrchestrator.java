@@ -52,6 +52,10 @@ public class GameOrchestrator {
         ENGINE.addSystem(RENDER_SYSTEM);
     }
 
+    public EventOrchestrator getEventOrchestrator() {
+        return EVENTS;
+    }
+
     /**
      * Creates the player entity and assigns the required position and movement components.
      * The spawn location is decided by the spawnTile variables.
