@@ -61,7 +61,7 @@ package "Other Objects" as OtherPkg {
   component "DuckGateTile"
   component "SeedTile"
   component "InhalerTile"
-  component "MouldyTile (Hidden)"
+  component "MouldyTile"
   component "FloorTile"
   component "WallTile"
   component "EndDoorTile"
