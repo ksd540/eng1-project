@@ -1,0 +1,89 @@
+@startuml
+title World & Entities — Component View
+
+skinparam dpi 300
+skinparam shadowing false
+skinparam componentStyle rectangle
+skinparam packageStyle rectangle
+skinparam defaultFontSize 15
+skinparam linetype ortho
+skinparam nodesep 55
+skinparam ranksep 75
+skinparam ArrowThickness 1.2
+skinparam wrapWidth 130
+' skinparam svgLinkTarget _blank  ' (optional if exporting SVG)
+
+' Tall/narrow layout helps prevent right-edge clipping
+top to bottom direction
+
+' --- Invisible spacer on the far right to force extra canvas width ---
+rectangle " " as _SPACER
+_SPACER -[hidden]-> _SPACER
+
+' --- External collaborators (context only) ---
+component "Game\nOrchestrator" as Orchestrator
+component "Event\nSystem" as Events
+component "Game Logic /\nSystems" as Systems
+
+' --- World model ---
+package "World" as WorldPkg {
+  component "Maze /\nMap" as Map
+  component "Tile" as Tile
+  component "Position" as Position
+  component "Collision" as Collision
+}
+
+' --- Entities (runtime actors + visuals) ---
+package "Entities" as EntPkg {
+  component "Player" as Player
+  component "Duck" as Duck
+  component "Bird\nSeeds" as Seeds
+  component "Inhaler\nObject" as Inhaler
+  component "Central\nHall" as CentralHall
+  component "Janitor" as Janitor
+  component "Sprite\n(Image)" as Sprite
+}
+
+' --- Core relations: entities live in the world ---
+Player  ..> Position : read/write
+Duck    ..> Position : read/write
+Seeds   ..> Position : read/write
+Inhaler ..> Position : read/write
+CentralHall ..> Position : read/write
+Janitor ..> Position : read/write
+
+' Entities consult collision via world
+EntPkg ..> Collision 
+
+' Tiles compose the map
+Map o- Tile
+Position .. Tile
+Collision .. Tile
+
+' --- Orchestrator & Systems context ---
+Orchestrator --> WorldPkg : queries
+Orchestrator --> EntPkg   : spawn/update
+Systems ..> WorldPkg : movement,\nspatial queries
+Systems ..> EntPkg   : apply effects\n(e.g., speed)
+
+' --- Event triggers from tiles & entities ---
+Tile ..> Events : trigger (Inhaler /\nHidden /\nNegative)
+Player ..> Events : interactions (pick\nseeds, reach hall)
+
+' --- Visuals relation ---
+Player -- Sprite
+Duck -- Sprite
+Janitor -- Sprite
+Inhaler -- Sprite
+CentralHall -- Sprite
+Seeds -- Sprite
+
+' --- Pull a couple nodes toward the spacer (adds right margin) ---
+Map -[hidden]-> _SPACER
+EntPkg -[hidden]-> _SPACER
+
+legend bottom
+  **Diagram Scope:** This diagram illustrates the **internal components of the World and Entities** packages and their **runtime dependencies** (Component View).
+  **Focus:** Entities depend on World components (Position, Collision) for spatial awareness, while Orchestrator and Systems manage their lifecycle and state updates.
+end legend
+@enduml
