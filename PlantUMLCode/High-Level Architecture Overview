@@ -1,5 +1,5 @@
 @startuml
-title High-Level Architecture Overview
+title High-Level Architecture Overview — Component View
 
 skinparam dpi 300
 skinparam shadowing false
@@ -13,26 +13,29 @@ skinparam ArrowThickness 1.2
 skinparam wrapWidth 130
 top to bottom direction
 
+' Core components
 component "Game\nOrchestrator" as Orchestrator
 rectangle "UI &\nMenus" as UI
-rectangle "Map/Tiles" as Map
-rectangle "Entities\n(Player)" as Entities
+rectangle "World\n(Map/Tiles)" as World
+rectangle "Entities\n(Player, Duck…)" as Entities
 rectangle "Game Logic /\nSystems" as Systems
 rectangle "Event\nSystem" as Events
 rectangle "Audio\n(Music/SFX)" as Audio
 
-Orchestrator --> UI       : UI commands /\ncollect input
-Orchestrator --> Map    : map queries /\nplacement/collision
-Orchestrator --> Entities : spawn /\n update
-Orchestrator --> Systems  : rules /\nscoring/movement
-Orchestrator --> Events   : push
-Orchestrator --> Audio    : \nmusic cues
+' Primary dependencies (wrapped labels)
+Orchestrator --> UI       : control flow /\nuser input
+Orchestrator --> World    : state changes /\nqueries
+Orchestrator --> Entities : lifecycle /\nstate updates
+Orchestrator --> Systems  : game loop /\nrule execution
+Orchestrator --> Events   : coordination /\nmanagement
+Orchestrator --> Audio    : lifecycle cues
 
-UI ..> Audio       : volume /\nmute
-Events ..> Systems : dispatch\ntriggers
+' Key cross-links (minimal)
+UI ..> Audio       : configuration
+Events ..> Systems : dispatch /\ntriggers
 
 legend bottom
-  Shows only major components and dependencies.
-  Internals are detailed in following diagrams.
+  **Diagram Scope:** This diagram illustrates the **major architectural components** of the game and their **high-level dependencies** (Component View).
+  **Control Style:** Delegated — The Orchestrator manages the game loop and delegates work to the primary systems.
 end legend
 @enduml
