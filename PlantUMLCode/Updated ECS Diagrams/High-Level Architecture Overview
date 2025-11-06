@@ -18,13 +18,11 @@ package "Screens" as Screens {
   component "MazeGame"
   component "StartScreen"
   component "GameScreen"
-  component "«planned» PauseScreen"
-  component "«planned» SettingsScreen"
-  component "«planned» GameOverScreen"
-  component "«planned» HUD: Score"
-  component "«planned» HUD: Timer"
-  component "«planned» Popups"
-  component "«planned» VolumeControl"
+  component "PauseScreen"
+  component "SettingsScreen"
+  component "GameOverScreen"
+  component "HUD: Timer"
+  component "Popups"
 }
 
 package "Orchestrators" as Orchs {
@@ -54,7 +52,7 @@ package "Systems" as SystemsPkg {
   component "MovementSystem"
   component "MapCollisionSystem"
   component "RenderSystem"
-  component "«planned» GameOverConditions"
+  component "GameOverConditions"
 }
 
 package "Other Objects" as OtherPkg {
@@ -72,9 +70,9 @@ package "Other Objects" as OtherPkg {
 
 package "Events" as EventsPkg {
   component "EventBus"
-  component "«planned» InhalerEvent"
-  component "«planned» HiddenEvent"
-  component "«planned» NegativeEvent"
+  component "InhalerEvent"
+  component "HiddenEvent"
+  component "NegativeEvent"
 }
 
 MazeGame --> StartScreen
@@ -92,28 +90,13 @@ RenderSystem --> GameScreen
 
 GameOrchestrator --> Score
 GameOrchestrator --> Timer
-"«planned» HUD: Score" .. Score
-"«planned» HUD: Timer" .. Timer
-"«planned» GameOverConditions" --> Score
-"«planned» GameOverConditions" --> Timer
 
+"HUD: Timer" .. Timer
+"GameOverConditions" --> Score
+"GameOverConditions" --> Timer
+Score --> GameOverScreen
 WorldPkg ..> OtherPkg
 EventsPkg ..> OtherPkg
 
-legend left
-  Scope
-  - Current = implemented now
-  - «planned» = to be added later
 
-  Responsibilities
-  - Orchestrators: GameOrchestrator runs loop/state; EventOrchestrator routes events
-  - Systems: input, movement, map collision, rendering; GameOver «planned»
-  - World/Entity: Map/Tile/Collision/Position; single entity Player with ECS components
-  - Other Objects: Score & Timer (objects); tile sprites (DuckGate/Seed/Inhaler/CentralHall/Mouldy/Floor/Wall/Door)
-  - Screens/UI: MazeGame switches screens; Start/Game implemented; others «planned»
-
-  Notes
-  - Only Player is an entity; all other gameplay items live as tiles/objects
-  - Events decouple triggers from systems; more tile-triggered events «planned»
-end legend
 @enduml
