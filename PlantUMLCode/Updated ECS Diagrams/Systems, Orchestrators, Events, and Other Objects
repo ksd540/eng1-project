@@ -24,7 +24,7 @@ package "Systems" as SystemsPkg {
   component "MovementSystem"
   component "MapCollisionSystem"
   component "RenderSystem"
-  component "«planned» GameOverConditions"
+  component "GameOverConditions"
 }
 
 package "World" as WorldPkg {
@@ -45,18 +45,18 @@ package "Other Objects" as OtherPkg {
   component "DuckGateTile"
   component "SeedTile"
   component "InhalerTile"
-  component "CentralHallTile"
-  component "MouldyTile (Hidden)"
+  component "EndDoorTile"
+  component "MouldyTile"
 }
 
 package "Events" as EventsPkg {
   component "EventBus"
-  component "«planned» InhalerEvent"
-  component "«planned» HiddenEvent"
-  component "«planned» NegativeEvent"
+  component "InhalerEvent"
+  component "HiddenEvent"
+  component "NegativeEvent"
 }
 
-component "GameScreen"
+
 
 GameOrchestrator --> SystemsPkg
 GameOrchestrator --> EventOrchestrator
@@ -68,24 +68,10 @@ SystemsPkg --> ECSPkg
 
 GameOrchestrator --> Score
 GameOrchestrator --> Timer
-"«planned» GameOverConditions" --> Score
-"«planned» GameOverConditions" --> Timer
+GameOverConditions --> Score
+GameOverConditions --> Timer
 
 EventsPkg ..> OtherPkg
 SystemsPkg ..> OtherPkg
 
-legend left
-  Scope
-  - Current: PlayerControl, Movement, MapCollision, Render
-  - «planned»: GameOverConditions and additional Events
-
-  Responsibilities
-  - GameOrchestrator: tick/state; updates Score/Timer
-  - EventOrchestrator: route publish/subscribe
-  - Systems: mechanics & rendering; consult World/ECS/Other Objects
-  - Other Objects: Score/Timer & tile sprites used by logic/events
-
-  Notes
-  - GameOverConditions will read Score & Timer when implemented
-end legend
 @enduml

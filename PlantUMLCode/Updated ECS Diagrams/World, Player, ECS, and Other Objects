@@ -41,11 +41,10 @@ package "Other Objects" as OtherPkg {
   component "DuckGateTile"
   component "SeedTile"
   component "InhalerTile"
-  component "CentralHallTile"
-  component "MouldyTile (Hidden)"
+  component "EndDoorTile"
+  component "MouldyTile"
   component "FloorTile"
   component "WallTile"
-  component "DoorTile"
 }
 
 EntityPkg --> ECSPkg
