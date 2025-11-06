@@ -22,13 +22,10 @@ package "Screens" as Screens {
   component "MazeGame"
   component "StartScreen"
   component "GameScreen"
-  component "«planned» PauseScreen"
-  component "«planned» SettingsScreen"
-  component "«planned» GameOverScreen"
-  component "«planned» HUD: Score"
-  component "«planned» HUD: Timer"
-  component "«planned» Popups"
-  component "«planned» VolumeControl"
+  component "PauseScreen"
+  component "GameOverScreen"
+  component "HUD: Timer"
+  component "Popups"
 }
 
 package "Other Objects" as OtherPkg {
@@ -42,29 +39,13 @@ StartScreen --> GameOrchestrator
 GameScreen --> PlayerControlSystem
 RenderSystem --> GameScreen
 
-GameOrchestrator --> "«planned» PauseScreen"
-GameOrchestrator --> "«planned» SettingsScreen"
-GameOrchestrator --> "«planned» GameOverScreen"
-GameOrchestrator --> "«planned» HUD: Score"
-GameOrchestrator --> "«planned» HUD: Timer"
-GameOrchestrator --> "«planned» Popups"
+GameOrchestrator --> "PauseScreen"
+GameOrchestrator --> "GameOverScreen"
+GameOrchestrator --> "Score"
+GameOrchestrator --> "HUD: Timer"
+GameOrchestrator --> "Popups"
 
-"«planned» HUD: Score" .. Score
-"«planned» HUD: Timer" .. Timer
-"«planned» VolumeControl" .. GameOrchestrator
 
-legend left
-  Scope
-  - Current: MazeGame, StartScreen, GameScreen
-  - «planned»: Pause, Settings, GameOver, HUD (Score/Timer), Popups, Volume
+"HUD: Timer" .. Timer
 
-  Responsibilities
-  - GameOrchestrator: controls screen flow; updates Score and Timer
-  - PlayerControlSystem: maps input → intents
-  - RenderSystem: draws the active screen/world frame
 
-  Notes
-  - HUD reads Score/Timer from Other Objects
-  - GameScreen hosts input and rendering
-end legend
-@enduml
