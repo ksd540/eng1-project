@@ -14,6 +14,8 @@ import io.eng1group5.uoymaze.EntityComponentSystem.components.PositionComponent;
 import io.eng1group5.uoymaze.EntityComponentSystem.components.PlayerComponent;
 import io.eng1group5.uoymaze.EntityComponentSystem.orchestrators.EventOrchestrator;
 import io.eng1group5.uoymaze.screens.UoYMazeGame;
+import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
 /**
  * Renders all the visual elements of the game.
@@ -31,6 +33,8 @@ public class RenderSystem extends EntitySystem {
     private final BitmapFont FONT = new BitmapFont();
     private final EventOrchestrator EVENTS;
     private final float PLAYER_SIZE;
+    private Texture texture;
+    private SpriteBatch player;
 
     /**
      * Initialises the render system and all the visual components.
@@ -51,6 +55,8 @@ public class RenderSystem extends EntitySystem {
         this.PLAYER_SIZE = playerSize;
         FONT.setColor(Color.YELLOW);
         FONT.getData().setScale(2f);
+        texture = new Texture(Gdx.files.internal("assets/sprites/Character.png"));
+        player = new SpriteBatch();
     }
 
     /**
@@ -88,17 +94,14 @@ public class RenderSystem extends EntitySystem {
         MAP_RENDERER.setView(CAMERA);
         // Renders map.
         MAP_RENDERER.render();
-        // Prepares the shape renderer to draw the player square.
-        SHAPE_RENDERER.setProjectionMatrix(CAMERA.combined);
-        SHAPE_RENDERER.begin(ShapeRenderer.ShapeType.Filled);
-        SHAPE_RENDERER.setColor(Color.BLUE);
-        // Draws the player, which is currently just a blue square. will be changed to a sprite later.
+
+        // Draws the player positioned in the middle of the screen.
         for (Entity e : PLAYERS) {
 
-            PositionComponent pos = POSITION_MAPPER.get(e);
-            SHAPE_RENDERER.rect(pos.positionX - PLAYER_SIZE /2f, pos.positionY - PLAYER_SIZE /2f, PLAYER_SIZE, PLAYER_SIZE);
+            player.begin();
+            player.draw(texture, 440, 323, 75, 70);
+            player.end();
         }
-        SHAPE_RENDERER.end();
 
         if (EVENTS.isGameWon() && PLAYERS.size() > 0) {
             GAME.setWinScreen();

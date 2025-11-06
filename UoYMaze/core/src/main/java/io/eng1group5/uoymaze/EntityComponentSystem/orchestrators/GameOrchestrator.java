@@ -27,7 +27,7 @@ public class GameOrchestrator {
     final MapCollisionSystem COLLISION;
     private final RenderSystem RENDER_SYSTEM;
     private final float TILE_SIZE = 32f;
-    final float PLAYER_SIZE = TILE_SIZE * 0.8f;
+    final float PLAYER_SIZE = TILE_SIZE * 0.7f;
 
     /**
      * Creates the game orchestrator and initialises other essential systems.
