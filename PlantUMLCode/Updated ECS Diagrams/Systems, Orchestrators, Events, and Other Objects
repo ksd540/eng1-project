@@ -74,3 +74,4 @@ GameOverConditions --> Timer
 EventsPkg ..> OtherPkg
 SystemsPkg ..> OtherPkg
 
+@enduml
