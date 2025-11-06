@@ -48,4 +48,4 @@ GameOrchestrator --> "Popups"
 
 "HUD: Timer" .. Timer
 
-
+@enduml
