@@ -12,6 +12,8 @@ public class EventOrchestrator {
     private boolean speedBoostActive = false;
     private float speedBoostTimer = 0f;
     private float gameTimer = 300f;
+    private boolean hiddenEventActive = false;
+    private float hiddenEventTimer = 0f;
 
     /**
      * Triggers the event based on the name passed into the method.
@@ -24,6 +26,9 @@ public class EventOrchestrator {
         }
         if ("SPEED_BOOST".equals(event)) {
             ActivateSpeedBoost();
+        }
+        if ("HIDDEN_EVENT".equals(event)) {
+            ActivateHiddenEvent();
         }
     }
 
@@ -59,11 +64,27 @@ public class EventOrchestrator {
     }
 
     /**
+     * Checks if the hidden event is currently active.
+     * @return True if it is active, false otherwise.
+     */
+    public boolean isHiddenEventActive() {
+        return hiddenEventActive;
+    }
+
+    /**
      * Activates the speed boost effect on the player character for 30 seconds.
      */
     private void ActivateSpeedBoost() {
         speedBoostActive = true;
         speedBoostTimer = 30f;
+    }
+
+    /**
+     * Activates the hidden event effect on the player for 30 seconds.
+     */
+    private void ActivateHiddenEvent() {
+        hiddenEventActive = true;
+        hiddenEventTimer = 30f;
     }
 
     /**
@@ -84,6 +105,13 @@ public class EventOrchestrator {
             if (speedBoostTimer <= 0f) {
                 speedBoostActive = false;
                 speedBoostTimer = 0f;
+            }
+        }
+        if (hiddenEventActive) {
+            hiddenEventTimer -= deltaTime;
+            if (hiddenEventTimer <= 0f) {
+                hiddenEventActive = false;
+                hiddenEventTimer = 0f;
             }
         }
     }

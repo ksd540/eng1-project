@@ -87,6 +87,10 @@ public class MovementSystem extends EntitySystem {
                     // End door reached so trigger the PLAYER_WIN event.
                     EVENTS.trigger("SPEED_BOOST");
                 }
+                if (collision == CollisionType.HIDDEN) {
+                    // End door reached so trigger the PLAYER_WIN event.
+                    EVENTS.trigger("HIDDEN_EVENT");
+                }
 
 
             }

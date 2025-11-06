@@ -73,8 +73,9 @@ public class RenderSystem extends EntitySystem {
      */
     @Override
     public void update(float deltaTime) {
-        // Clears the previous frame before drawing a new one.
-        Gdx.gl.glClearColor(0f, 0f, 0f, 1f);
+        // Clears the previous frame before drawing a new one. Does this by filling the screen with green.
+        // The float values are the RGB value of the green colour. values can only be between 0 and 1.
+        Gdx.gl.glClearColor(0.133f, 0.694f, 0.298f, 1f);
         Gdx.gl.glClear(GL20.GL_COLOR_BUFFER_BIT);
         // Makes the camera follow the player.
         if (PLAYERS.size() > 0) {
