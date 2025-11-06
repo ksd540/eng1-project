@@ -5,13 +5,7 @@ import com.badlogic.gdx.Input;
 import com.badlogic.gdx.InputAdapter;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.GL20;
-import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
-import com.badlogic.gdx.maps.tiled.TiledMap;
-import com.badlogic.gdx.maps.tiled.TmxMapLoader;
-import com.badlogic.gdx.maps.tiled.renderers.OrthogonalTiledMapRenderer;
-
-import io.eng1group5.uoymaze.EntityComponentSystem.orchestrators.GameOrchestrator;
 
 /**
  * The start screen shown at the start of the game.
@@ -19,7 +13,6 @@ import io.eng1group5.uoymaze.EntityComponentSystem.orchestrators.GameOrchestrato
  */
 public class StartScreen implements Screen {
 
-    private GameOrchestrator gameOrchestrator;
     private final Texture backgroundImage;
     // UoYMazeGame GAME is responsible for handling multiple screens
     private final UoYMazeGame GAME;
@@ -41,23 +34,12 @@ public class StartScreen implements Screen {
      */
     @Override
     public void show() {
-        // Creates the camera.
-        OrthographicCamera camera = new OrthographicCamera();
-        // 320x240 is NOT the resolution. Changing these values will change the amount
-        // of space visible on screen.
-        // smaller viewport = more zoomed in.
-        camera.setToOrtho(false, 320, 240);
-        // Loads the tilemap.
-        TiledMap map = new TmxMapLoader().load("maps/maze.tmx");
-        OrthogonalTiledMapRenderer renderer = new OrthogonalTiledMapRenderer(map, 1f);
-        // Creates the main game orchestrator.
-        gameOrchestrator = new GameOrchestrator(map, camera, renderer);
 
         Gdx.input.setInputProcessor(new InputAdapter() {
             @Override
             public boolean keyDown(int keyCode) {
                 if (keyCode == Input.Keys.SPACE) {
-                    GAME.setScreen(new GameScreen(GAME, gameOrchestrator));
+                    GAME.setScreen(new GameScreen(GAME));
                     GAME.render();
                 }
                 return true;

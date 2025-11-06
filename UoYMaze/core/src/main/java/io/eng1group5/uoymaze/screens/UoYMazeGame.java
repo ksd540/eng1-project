@@ -17,6 +17,7 @@ public class UoYMazeGame extends Game {
     protected BitmapFont font;
     protected BitmapFont boldFont;
     protected BitmapFont italicFont;
+    protected BitmapFont outlinedFont;
 
     /**
      * Entry point of maze game. Called when the game is first started.
@@ -28,6 +29,7 @@ public class UoYMazeGame extends Game {
         font = new BitmapFont(Gdx.files.internal("UoYMaze/assets/fonts/CascadiaCode32.fnt"));
         boldFont = new BitmapFont(Gdx.files.internal("UoYMaze/assets/fonts/CascadiaCode42Bold.fnt"));
         italicFont = new BitmapFont(Gdx.files.internal("UoYMaze/assets/fonts/CascadiaCode25Italic.fnt"));
+        outlinedFont = new BitmapFont(Gdx.files.internal("UoYMaze/assets/fonts/CascadiaCode25WhiteOutlined.fnt"));
 
         setScreen(new StartScreen(this));
         super.render();
