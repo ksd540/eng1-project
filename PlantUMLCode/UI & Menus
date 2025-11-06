@@ -1,10 +1,10 @@
 @startuml
-title UI & Menus — Component View
+title UI & Menus — Component View (Flat)
 
+' --- Style Settings ---
 skinparam dpi 300
 skinparam shadowing false
 skinparam componentStyle rectangle
-skinparam packageStyle rectangle
 skinparam defaultFontSize 15
 skinparam linetype ortho
 skinparam nodesep 55
@@ -13,49 +13,49 @@ skinparam ArrowThickness 1.2
 skinparam wrapWidth 130
 top to bottom direction
 
+' Context components (now peers)
 component "Game\nOrchestrator" as Orchestrator
 component "Audio\n(Music/SFX)" as Audio
 
-package "\n                                                             UI & Menus" as UI {
-  component "Start\nScreen" as StartScreen
-  component "Pause\nScreen" as PauseScreen
-  component "Settings\nScreen" as SettingsScreen
-  component "Game Over\nScreen" as GameOverScreen
-  component "Score" as HudScore
-  component "Timer" as HudTimer
-  component "Start\nButton" as StartBtn
-  component "Pause\nButton" as PauseBtn
-  component "Volume\nControl" as VolumeCtrl
-  component "Pop-ups" as Popups
-}
+' UI components (now peers)
+component "Start\nScreen" as StartScreen
+component "Pause\nScreen" as PauseScreen
+component "Settings\nScreen" as SettingsScreen
+component "Game Over\nScreen" as GameOverScreen
+component "HUD:\nScore" as HudScore
+component "HUD:\nTimer" as HudTimer
+component "Start\nButton" as StartBtn
+component "Pause\nButton" as PauseBtn
+component "Volume\nControl" as VolumeCtrl
+component "Pop-ups\n(Service)" as Popups
 
-StartBtn --> Orchestrator : startGame()
-PauseBtn --> Orchestrator : pause()
-SettingsScreen --> Orchestrator : backToGame()
-
-Orchestrator --> StartScreen    : show/hide
-Orchestrator --> PauseScreen    : show/hide
-Orchestrator --> SettingsScreen : show/hide
-Orchestrator --> GameOverScreen : show(score/result)?
-Orchestrator --> HudScore       : setScore?
-Orchestrator --> HudTimer       : setTime?
-Orchestrator --> Popups         : show(msg)?
-
-VolumeCtrl --> Audio : setVolume\n/ muteToggle
-
-StartScreen -[dotted]-> StartBtn
-PauseScreen -[dotted]-> PauseBtn
+' Internal Associations (now peer relations)
+StartScreen  -[dotted]-> StartBtn
+PauseScreen  -[dotted]-> PauseBtn
 SettingsScreen -[dotted]-> VolumeCtrl
 
-legend bottom
-CRC Stereotypes: 
-- Pup-Ups - Service Provider
-- Volume Control -  Interfacer, Service Provider
-- Score - Information Holder, Coordinator
-- Timer - Information Holder
+' External Relations
 
-UI Interacts with Orchestrator for state change
-and with audio for volume/mute.
-Function names are still examples and not finalised.
+' UI → Orchestrator (inputs)
+StartBtn  --> Orchestrator : user interaction
+PauseBtn  --> Orchestrator : user interaction
+SettingsScreen --> Orchestrator : state change request
+
+' Orchestrator → UI (commands)
+Orchestrator --> StartScreen    : display control
+Orchestrator --> PauseScreen    : display control
+Orchestrator --> SettingsScreen : display control
+Orchestrator --> GameOverScreen : display results
+Orchestrator --> HudScore       : data update
+Orchestrator --> HudTimer       : data update
+Orchestrator --> Popups         : show notification
+
+' UI ↔ Audio
+VolumeCtrl --> Audio : configuration update
+
+' Legend at bottom
+legend bottom
+  **Diagram Scope:** This diagram illustrates the **detailed UI and Menu components** and their **direct dependencies** with external systems (flat Component View).
+  **Focus:** UI components primarily interact with the Orchestrator for game state changes and with Audio for volume settings.
 end legend
 @enduml
