@@ -64,10 +64,18 @@ public class PlayerControlSystem extends EntitySystem {
             float directionX = 0f;
             float directionY = 0f;
             // Detects player's keyboard input. works with arrow keys and WASD.
-            if (Gdx.input.isKeyPressed(Input.Keys.UP) || Gdx.input.isKeyPressed(Input.Keys.W)) directionY += 1f;
-            if (Gdx.input.isKeyPressed(Input.Keys.DOWN) || Gdx.input.isKeyPressed(Input.Keys.S)) directionY -= 1f;
-            if (Gdx.input.isKeyPressed(Input.Keys.LEFT) || Gdx.input.isKeyPressed(Input.Keys.A)) directionX -= 1f;
-            if (Gdx.input.isKeyPressed(Input.Keys.RIGHT) || Gdx.input.isKeyPressed(Input.Keys.D)) directionX += 1f;
+            if (Gdx.input.isKeyPressed(Input.Keys.UP) || Gdx.input.isKeyPressed(Input.Keys.W)) {
+                directionY += EVENTS.isHiddenEventActive() ? -1f : 1f;
+            }
+            if (Gdx.input.isKeyPressed(Input.Keys.DOWN) || Gdx.input.isKeyPressed(Input.Keys.S)) {
+                directionY -= EVENTS.isHiddenEventActive() ? -1f : 1f;
+            }
+            if (Gdx.input.isKeyPressed(Input.Keys.LEFT) || Gdx.input.isKeyPressed(Input.Keys.A)) {
+                directionX -= EVENTS.isHiddenEventActive() ? -1f : 1f;
+            }
+            if (Gdx.input.isKeyPressed(Input.Keys.RIGHT) || Gdx.input.isKeyPressed(Input.Keys.D)) {
+                directionX += EVENTS.isHiddenEventActive() ? -1f : 1f;
+            }
             // Prevents the player from moving faster diagonally by stacking movement speed in 2 directions.
             if (directionX != 0f || directionY != 0f) {
                 float length = (float) Math.sqrt(directionX * directionX + directionY * directionY);

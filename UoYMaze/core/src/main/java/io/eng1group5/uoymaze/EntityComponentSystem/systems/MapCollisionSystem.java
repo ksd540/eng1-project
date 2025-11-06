@@ -76,6 +76,7 @@ public class MapCollisionSystem {
         NO_COLLISION,
         WALL,
         INHALER,
+        HIDDEN,
         END_DOOR;
     }
 
@@ -89,6 +90,12 @@ public class MapCollisionSystem {
      * @return The CollisionType corresponding to the tile IDs collided with.
      */
     public CollisionType checkForCollision(float x, float y, float halfSize) {
+
+        boolean hitWall = false;
+        boolean hitInhaler = false;
+        boolean hitHidden = false;
+        boolean hitEndDoor = false;
+
         // Gets the first layer from the tilemap. Currently the map only has one layer.
         TiledMapTileLayer layer = (TiledMapTileLayer) MAP.getLayers().get(0);
         // These variables track the tiles the player is currently in or attempting to move to.
@@ -106,24 +113,33 @@ public class MapCollisionSystem {
                 TiledMapTile tile = cell.getTile();
                 int id = tile.getId();
                 if (id == TileIds.GREEN_WALL.tileId() || id == TileIds.WHITE_WALL.tileId()) {
-                    return CollisionType.WALL;
+                    hitWall = true;
                 }
-                if (id == TileIds.DUCK.tileId()) {
-                    if (!playerHasSeeds) {
-                        return CollisionType.WALL;
-                    }
+                else if (id == TileIds.DUCK.tileId() && !playerHasSeeds) {
+                    hitWall = true;
                 }
-                if (id == TileIds.SEED.tileId()) {
+                else if (id == TileIds.SEED.tileId()) {
                     playerHasSeeds = true;
                 }
-                if (id == TileIds.INHALER.tileId()) {
-                    return CollisionType.INHALER;
+                else if (id == TileIds.INHALER.tileId()) {
+                    hitInhaler = true;
                 }
-                if (id == TileIds.END_DOOR.tileId()) {
-                    return CollisionType.END_DOOR;
+                else if (id == TileIds.HIDDEN.tileId()) {
+                    hitHidden = true;
+                }
+                else if (id == TileIds.END_DOOR.tileId()) {
+                    hitEndDoor = true;
                 }
             }
         }
+
+        // After scanning all tiles, it then returns the collision type. Wall must always be at the top here
+        // Since stopping movement takes priority.
+        if (hitWall) return CollisionType.WALL;
+        if (hitEndDoor) return CollisionType.END_DOOR;
+        if (hitInhaler) return CollisionType.INHALER;
+        if (hitHidden) return CollisionType.HIDDEN;
+
         return CollisionType.NO_COLLISION;
     }
 }
