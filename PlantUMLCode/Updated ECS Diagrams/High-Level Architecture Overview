@@ -61,11 +61,10 @@ package "Other Objects" as OtherPkg {
   component "DuckGateTile"
   component "SeedTile"
   component "InhalerTile"
-  component "CentralHallTile"
   component "MouldyTile (Hidden)"
   component "FloorTile"
   component "WallTile"
-  component "DoorTile"
+  component "EndDoorTile"
 }
 
 package "Events" as EventsPkg {
