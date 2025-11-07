@@ -61,8 +61,8 @@ public class GameScreen implements Screen {
 
         // 320x240 is NOT the resolution. Changing these values will change the amount of space visible on screen.
         // smaller viewport = more zoomed in.
-        final float VIEWPORT_WIDTH = 320f;
-        final float VIEWPORT_HEIGHT = 240f;
+        final float VIEWPORT_WIDTH = 4800f;
+        final float VIEWPORT_HEIGHT = 3600f;
 
         music = Gdx.audio.newMusic(Gdx.files.internal("music.mp3"));
 
@@ -100,13 +100,6 @@ public class GameScreen implements Screen {
         music.play();
     }
 
-    public void displayBuildings() {
-        buildingsSpriteBatch.setProjectionMatrix(gameCamera.combined);
-        buildingsSpriteBatch.begin();
-        buildingsSpriteBatch.draw(CentralHall, Gdx.graphics.getWidth() * .05f, Gdx.graphics.getHeight() * .05f);
-        userInfoSpriteBatch.end();
-    }
-
     /**
      * Renders the new frame using the GameOrchestrator's update method.
      * Continually called while GameScreen is showing, this allows the game to be animated.
@@ -122,6 +115,14 @@ public class GameScreen implements Screen {
         gameOrchestrator.update(delta);
 
         this.drawTimer();
+        this.drawBuildings();
+    }
+
+    public void drawBuildings() {
+        buildingsSpriteBatch.setProjectionMatrix(gameCamera.combined);
+        buildingsSpriteBatch.begin();
+        buildingsSpriteBatch.draw(CentralHall, 100, 100);
+        buildingsSpriteBatch.end();
     }
 
     /**
