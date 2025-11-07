@@ -1,12 +1,12 @@
 package io.eng1group5.uoymaze.EntityComponentSystem.orchestrators;
 
-
 /**
  * Handles game events triggered by the player colliding with the player.
  * Detects the triggers for these events and then applies their effects.
  */
 public class EventOrchestrator {
 
+    public String eventMessage = "";
     private boolean gameWon = false;
     private boolean speedBoostActive = false;
     private float speedBoostTimer = 0f;
@@ -24,9 +24,12 @@ public class EventOrchestrator {
         }
         if ("SPEED_BOOST".equals(event)) {
             ActivateSpeedBoost();
+            this.eventMessage = "Inhaler collected! 30 second speed boost!";
+            
         }
         if ("HIDDEN_EVENT".equals(event)) {
             ActivateHiddenEvent();
+            this.eventMessage = "You ran into mould! Controls inverted for 30 seconds!";
         }
     }
 
@@ -87,6 +90,7 @@ public class EventOrchestrator {
             if (hiddenEventTimer <= 0f) {
                 hiddenEventActive = false;
                 hiddenEventTimer = 0f;
+                eventMessage = "";
             }
         }
     }

@@ -3,6 +3,7 @@ package io.eng1group5.uoymaze.screens;
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.OrthographicCamera;
+import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.maps.tiled.TiledMap;
 import com.badlogic.gdx.maps.tiled.TmxMapLoader;
@@ -21,6 +22,7 @@ public class GameScreen implements Screen {
     private OrthographicCamera camera;
     private FillViewport viewport;
     private SpriteBatch spriteBatch;
+    private final BitmapFont FONT;
     // UoYMazeGame GAME is responsible for handling multiple screens
     private final UoYMazeGame GAME;
     Music music;
@@ -32,6 +34,8 @@ public class GameScreen implements Screen {
      */
     public GameScreen(UoYMazeGame game) {
         this.GAME = game;
+        this.FONT = new BitmapFont(Gdx.files.internal("assets/fonts/CascadiaCode25Italic.fnt"));
+
     }
 
     /**
@@ -69,6 +73,19 @@ public class GameScreen implements Screen {
     }
 
     /**
+     * Writes message to screen with information about triggered event. 
+     * @param eventMessage
+     */
+    public void writeEventMessage(String eventMessage) {
+        spriteBatch.setProjectionMatrix(camera.combined);
+        spriteBatch.begin();
+        FONT.draw(spriteBatch, eventMessage, Gdx.graphics.getWidth() * .05f,
+                    Gdx.graphics.getHeight() * .05f);
+        System.out.println(viewport.getScreenX());
+        spriteBatch.end();
+    }
+
+    /**
      * Renders the new frame using the GameOrchestrator's update method.
      * Continually called while GameScreen is showing, this allows the game to be animated.
      *
@@ -80,6 +97,8 @@ public class GameScreen implements Screen {
         viewport.apply();
         camera.update();
         gameOrchestrator.update(delta);
+        String eventMessage = gameOrchestrator.getEventMessage();
+        if(!eventMessage.isEmpty()) writeEventMessage(eventMessage);
     }
 
     /**

@@ -74,6 +74,21 @@ public class GameOrchestrator {
     }
 
     /**
+     * Getter method for eventMessage in EventOrchestrator. eventMessage will be 
+     * a message with information about an event, such as temporary speed boost
+     * speed boost. If no event is active, eventMessage is the empty string.
+     * @return Empty string if no event triggered, otherwise a message with information about
+     * the triggered event.
+     */
+    public String getEventMessage() {
+        if (!this.EVENTS.eventMessage.isEmpty()) {
+            System.out.println(this.EVENTS.eventMessage);
+        }
+        return this.EVENTS.eventMessage;
+    }
+
+
+    /**
      * Updates the game engine logic every frame so that everything continues to run.
      *
      * @param deltaTime The time since the last frame.
@@ -91,4 +106,5 @@ public class GameOrchestrator {
         MAP.dispose();
         MAP_RENDERER.dispose();
     }
+    
 }
