@@ -7,6 +7,7 @@ package io.eng1group5.uoymaze.EntityComponentSystem.orchestrators;
 public class EventOrchestrator {
 
     public String eventMessage = "";
+    private boolean duckMessageActive = false; 
     private boolean gameWon = false;
     private boolean gameLost = false;
     private boolean speedBoostActive = false;
@@ -34,9 +35,11 @@ public class EventOrchestrator {
         }
         if ("DUCK".equals(event)) {
             this.eventMessage = "Quack! Bring me duck seeds to pass!";
+            this.duckMessageActive = true;
         }
         if ("HIDE_DUCK_MESSAGE".equals(event)) {
             this.eventMessage = "";
+            this.duckMessageActive = false;
         }
     }
 
@@ -113,7 +116,9 @@ public class EventOrchestrator {
             if (speedBoostTimer <= 0f) {
                 speedBoostActive = false;
                 speedBoostTimer = 0f;
-                eventMessage = "";
+                // Hide the message after 30 seconds pass unless the message has changed to
+                // the duck telling the player to collect the seeds.
+                if (!duckMessageActive) eventMessage = "";
             }
         }
         if (hiddenEventActive) {
@@ -121,7 +126,9 @@ public class EventOrchestrator {
             if (hiddenEventTimer <= 0f) {
                 hiddenEventActive = false;
                 hiddenEventTimer = 0f;
-                eventMessage = "";
+                // Hide the message after 30 seconds pass unless the message has changed to
+                // the duck telling the player to collect the seeds.
+                if (!duckMessageActive) eventMessage = "";
             }
         }
     }
