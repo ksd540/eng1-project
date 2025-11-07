@@ -20,24 +20,11 @@ public class UoYMazeGame extends Game {
     protected BitmapFont outlinedFont;
 
     /**
-     * The screen displayed when the game starts
-     */
-    public StartScreen startScreen;
-    /**
-     * The screen displayed when the game is won
-     */
-    public WinScreen winScreen;
-    /**
-     * The screen displayed when the game is lost
-     */
-    public LoseScreen loseScreen;
-
-
-    /**
      * Entry point of maze game. Called when the game is first started.
      */
     @Override
     public void create() {
+
         batch = new SpriteBatch();
         shapeRenderer = new ShapeRenderer();
         font = new BitmapFont(Gdx.files.internal("assets/fonts/CascadiaCode32.fnt"));
@@ -45,9 +32,6 @@ public class UoYMazeGame extends Game {
         italicFont = new BitmapFont(Gdx.files.internal("assets/fonts/CascadiaCode25Italic.fnt"));
         outlinedFont = new BitmapFont(Gdx.files.internal("assets/fonts/CascadiaCode25WhiteOutlined.fnt"));
 
-        startScreen = new StartScreen(this);
-        winScreen = new WinScreen(this);
-        loseScreen = new LoseScreen(this);
         this.setStartScreen();
 
         super.render();
@@ -74,20 +58,22 @@ public class UoYMazeGame extends Game {
      * Sets the current screen to the Start screen
      */
     public void setStartScreen() {
-        setScreen(startScreen);
+        setScreen(new StartScreen(this));
     }
 
     /**
      * Sets the current screen to the Win screen
+     *
+     * @param secondsLeft The number of seconds left on the game timer
      */
-    public void setWinScreen() {
-        setScreen(winScreen);
+    public void setWinScreen(float secondsLeft) {
+        setScreen(new WinScreen(this, secondsLeft));
     }
 
     /**
      * Sets the current screen to the Lose screen
      */
     public void setLoseScreen() {
-        setScreen(loseScreen);
+        setScreen(new LoseScreen(this));
     }
 }
