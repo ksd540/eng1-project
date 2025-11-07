@@ -24,7 +24,7 @@ public class PauseScreen implements Screen {
     public PauseScreen(UoYMazeGame game, GameScreen pausedScreen) {
         this.GAME = game;
         this.pausedScreen = pausedScreen;
-        backgroundImage = new Texture("UoYMaze/assets/maps/startScreenBackground.png");
+        backgroundImage = new Texture("assets/maps/startScreenBackground.png");
     }
 
     /**
@@ -85,4 +85,5 @@ public class PauseScreen implements Screen {
     }
 
 }
+
 
