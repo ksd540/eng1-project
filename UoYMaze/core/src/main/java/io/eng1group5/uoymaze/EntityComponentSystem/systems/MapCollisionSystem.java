@@ -75,6 +75,9 @@ public class MapCollisionSystem {
     public enum CollisionType {
         NO_COLLISION,
         WALL,
+        DUCK,
+        DUCK_NO_COLLISION, // This tile means the player has passed on the duck tile with seeds, 
+                            // and therefore can pass. It is required to hide the event message.
         INHALER,
         HIDDEN,
         END_DOOR;
@@ -92,6 +95,8 @@ public class MapCollisionSystem {
     public CollisionType checkForCollision(float x, float y, float halfSize) {
 
         boolean hitWall = false;
+        boolean hitDuckWithoutSeeds = false;
+        boolean hitDuckWithSeeds = false;
         boolean hitInhaler = false;
         boolean hitHidden = false;
         boolean hitEndDoor = false;
@@ -113,10 +118,16 @@ public class MapCollisionSystem {
                 TiledMapTile tile = cell.getTile();
                 int id = tile.getId();
                 if (id == TileIds.GREEN_WALL.tileId() || id == TileIds.WHITE_WALL.tileId()) {
-                     hitWall = true;
-                }
-                else if (id == TileIds.DUCK.tileId() && !playerHasSeeds) {
                     hitWall = true;
+                }
+                else if (id == TileIds.DUCK.tileId()) {
+                    if (playerHasSeeds) {
+                        hitDuckWithSeeds = true;
+                        hitDuckWithoutSeeds = false;
+                    }
+                    else {
+                        hitDuckWithoutSeeds = true;
+                    }
                 }
                 else if (id == TileIds.SEED.tileId()) {
                     playerHasSeeds = true;
@@ -135,6 +146,8 @@ public class MapCollisionSystem {
 
         // After scanning all tiles, it then returns the collision type. Wall must always be at the top here
         // Since stopping movement takes priority.
+        if (hitDuckWithSeeds) return CollisionType.DUCK_NO_COLLISION;
+        if (hitDuckWithoutSeeds) return CollisionType.DUCK;
         if (hitWall) return CollisionType.WALL;
         if (hitEndDoor) return CollisionType.END_DOOR;
         if (hitInhaler) return CollisionType.INHALER;

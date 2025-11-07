@@ -69,12 +69,14 @@ public class MovementSystem extends EntitySystem {
             // Checks the tile properties of the tiles the entity will move to.
             CollisionType collision = COLLISION.checkForCollision(newX, newY);
 
-            if (collision == CollisionType.WALL) {
+            if (collision == CollisionType.WALL || collision == CollisionType.DUCK) {
                 // Wall reached, stop all movement.
+                if (collision == CollisionType.DUCK) EVENTS.trigger("DUCK");
                 movement.velocityX = 0f;
                 movement.velocityY = 0f;
             }
             else {
+        
                 // Continues movement as a wall was not encountered.
                 position.positionX = newX;
                 position.positionY = newY;
@@ -82,6 +84,9 @@ public class MovementSystem extends EntitySystem {
                 if (collision == CollisionType.END_DOOR) {
                     // End door reached so trigger the PLAYER_WIN event.
                     EVENTS.trigger("PLAYER_WIN");
+                }
+                if (collision == CollisionType.DUCK_NO_COLLISION) {
+                    EVENTS.trigger("HIDE_DUCK_MESSAGE");
                 }
                 if (collision == CollisionType.INHALER) {
                     // End door reached so trigger the PLAYER_WIN event.
@@ -91,7 +96,6 @@ public class MovementSystem extends EntitySystem {
                     // End door reached so trigger the PLAYER_WIN event.
                     EVENTS.trigger("HIDDEN_EVENT");
                 }
-
 
             }
         }

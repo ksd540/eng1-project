@@ -27,11 +27,16 @@ public class EventOrchestrator {
         if ("SPEED_BOOST".equals(event)) {
             ActivateSpeedBoost();
             this.eventMessage = "Inhaler collected! Speed boost!";
-            
         }
         if ("HIDDEN_EVENT".equals(event)) {
             ActivateHiddenEvent();
             this.eventMessage = "You ran into mould! Controls inverted!";
+        }
+        if ("DUCK".equals(event)) {
+            this.eventMessage = "Quack! Bring me duck seeds to pass!";
+        }
+        if ("HIDE_DUCK_MESSAGE".equals(event)) {
+            this.eventMessage = "";
         }
     }
 
