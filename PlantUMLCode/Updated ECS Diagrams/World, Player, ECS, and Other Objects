@@ -20,7 +20,7 @@ component "RenderSystem" as RenderSystem
 
 package "World" as WorldPkg {
   component "Maze / Map"
-  component "Tile (data)"
+  component "Tile"
   component "Collision"
   component "Position"
 }
@@ -51,21 +51,7 @@ EntityPkg --> ECSPkg
 WorldPkg ..> OtherPkg
 
 MovementSystem --> WorldPkg
+MovementSystem --> Player
 MapCollisionSystem --> WorldPkg
 RenderSystem --> WorldPkg
 RenderSystem --> EntityPkg
-
-legend left
-  Scope
-  - Current: world data + player entity (ECS) + movement/collision/render systems
-  - Other Objects: Score/Timer + all tile sprites (DuckGate/Seed/Inhaler/CentralHall/Mouldy/Floor/Wall/Door)
-
-  Responsibilities
-  - Movement: updates Position
-  - MapCollision: validates moves against tiles
-  - Render: draws map and player
-
-  Notes
-  - Non-player gameplay items live as tiles/objects in World/Other Objects
-end legend
-@enduml
