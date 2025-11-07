@@ -29,11 +29,8 @@ public class RenderSystem extends EntitySystem {
     private final SpriteBatch BATCH = new SpriteBatch();
     private final BitmapFont FONT = new BitmapFont();
     private final EventOrchestrator EVENTS;
-    private Texture texture;
-    private SpriteBatch player;
-    private final float WORLD_WIDTH = 960f;
-    private final float WORLD_HEIGHT = 720f;
-    private final float TILE_SIZE = 32f;
+    private final Texture texture;
+    private final SpriteBatch player;
 
     /**
      * Initialises the render system and all the visual components.
@@ -45,7 +42,7 @@ public class RenderSystem extends EntitySystem {
      * @param game The UoYMazeGame object.
      */
     public RenderSystem(OrthographicCamera camera, OrthogonalTiledMapRenderer mapRenderer, EventOrchestrator events,
-                        float playerSize, UoYMazeGame game) {
+                        UoYMazeGame game) {
         // Initialises all the visual components when the game is run.
         this.GAME = game;
         this.CAMERA = camera;
@@ -92,6 +89,11 @@ public class RenderSystem extends EntitySystem {
         MAP_RENDERER.setView(CAMERA);
         // Renders map.
         MAP_RENDERER.render();
+
+        // Specifies resolution and tile size which are used to display player sprite.
+        float WORLD_WIDTH = 960f;
+        float WORLD_HEIGHT = 720f;
+        float TILE_SIZE = 32f;
 
         // Draws the player positioned in the middle of the screen.
         player.begin();
