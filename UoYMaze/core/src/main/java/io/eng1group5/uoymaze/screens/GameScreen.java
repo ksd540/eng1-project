@@ -119,8 +119,8 @@ public class GameScreen implements Screen {
         gameCamera.update();
         gameOrchestrator.update(delta);
 
-        this.drawTimer();
         this.drawBuildings();
+        this.drawTimer();
     }
 
     /**
@@ -132,9 +132,9 @@ public class GameScreen implements Screen {
         //Full map size is 1600x1600. Building positions based off map.
         buildingsSpriteBatch.begin();
         buildingsSpriteBatch.draw(CentralHall, 1290f, 1470f);
-        buildingsSpriteBatch.draw(RonCooke, 1050f, 100f);
+        buildingsSpriteBatch.draw(RonCooke, 1000f, 70f, 288f, 192f);
         buildingsSpriteBatch.draw(Nisa, 420f, 704f);
-        buildingsSpriteBatch.draw(IanWand, 200f, 1455f);
+        buildingsSpriteBatch.draw(IanWand, 20f, 1445f, 384f, 256f);
         buildingsSpriteBatch.end();
     }
 
