@@ -8,14 +8,12 @@ import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
-import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.maps.tiled.renderers.OrthogonalTiledMapRenderer;
 import io.eng1group5.uoymaze.EntityComponentSystem.components.PositionComponent;
 import io.eng1group5.uoymaze.EntityComponentSystem.components.PlayerComponent;
 import io.eng1group5.uoymaze.EntityComponentSystem.orchestrators.EventOrchestrator;
 import io.eng1group5.uoymaze.screens.UoYMazeGame;
 import com.badlogic.gdx.graphics.Texture;
-import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
 /**
  * Renders all the visual elements of the game.
@@ -28,13 +26,14 @@ public class RenderSystem extends EntitySystem {
     private ImmutableArray<Entity> PLAYERS;
     private final OrthographicCamera CAMERA;
     private final OrthogonalTiledMapRenderer MAP_RENDERER;
-    private final ShapeRenderer SHAPE_RENDERER = new ShapeRenderer();
     private final SpriteBatch BATCH = new SpriteBatch();
     private final BitmapFont FONT = new BitmapFont();
     private final EventOrchestrator EVENTS;
-    private final float PLAYER_SIZE;
     private Texture texture;
     private SpriteBatch player;
+    private final float WORLD_WIDTH = 960f;
+    private final float WORLD_HEIGHT = 720f;
+    private final float TILE_SIZE = 32f;
 
     /**
      * Initialises the render system and all the visual components.
@@ -52,7 +51,6 @@ public class RenderSystem extends EntitySystem {
         this.CAMERA = camera;
         this.MAP_RENDERER = mapRenderer;
         this.EVENTS = events;
-        this.PLAYER_SIZE = playerSize;
         FONT.setColor(Color.YELLOW);
         FONT.getData().setScale(2f);
         texture = new Texture(Gdx.files.internal("assets/sprites/Character.png"));
@@ -96,12 +94,10 @@ public class RenderSystem extends EntitySystem {
         MAP_RENDERER.render();
 
         // Draws the player positioned in the middle of the screen.
-        for (Entity e : PLAYERS) {
-
-            player.begin();
-            player.draw(texture, 440, 323, 75, 70);
-            player.end();
-        }
+        player.begin();
+        player.draw(texture, (WORLD_WIDTH - (TILE_SIZE * 2f)) /2f, (WORLD_HEIGHT - (TILE_SIZE * 2f)) /2f,
+                    TILE_SIZE * 2.1f, TILE_SIZE * 2.1f);
+        player.end();
 
         if (EVENTS.isGameWon() && PLAYERS.size() > 0) {
             GAME.setWinScreen();
@@ -114,7 +110,6 @@ public class RenderSystem extends EntitySystem {
      */
     public void dispose() {
         // Disposes of these things when the game is closed.
-        SHAPE_RENDERER.dispose();
         BATCH.dispose();
         FONT.dispose();
     }
