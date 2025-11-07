@@ -27,8 +27,8 @@ public class GameScreen implements Screen {
     private FillViewport gameViewport;
 
     // Used for displaying timer
-    private Viewport timerViewport;
-    private SpriteBatch timerSpriteBatch;
+    private Viewport userInfoViewport;
+    private SpriteBatch userInfoSpriteBatch;
     private GlyphLayout glyphLayout;
     private final BitmapFont FONT;
 
@@ -44,9 +44,7 @@ public class GameScreen implements Screen {
      */
     public GameScreen(UoYMazeGame game) {
         this.GAME = game;
-        this.FONT = new BitmapFont(Gdx.files.internal("assets/fonts/CascadiaCode25WhiteOutlined.fnt"));
-
-    }
+        this.FONT = new BitmapFont(Gdx.files.internal("assets/fonts/CascadiaCode25WhiteOutlined.fnt"));    }
 
     /**
      * Creates gameCamera, map, renderer and game orchestrator, then renders the game.
@@ -72,12 +70,12 @@ public class GameScreen implements Screen {
         // These are separate to the game camera and viewport to allow the timer to stay the same size
         // and in the right place when the window is resized
         OrthographicCamera timerCamera = new OrthographicCamera();
-        this.timerViewport = new ScreenViewport(timerCamera);
+        this.userInfoViewport = new ScreenViewport(timerCamera);
         // The glyph layout deals with the text positioning and wrapping
         // It allows the text to be redrawn in the correct place at the correct size when the screen is resized
         this.glyphLayout = new GlyphLayout();
         // The spritebatch is used to draw the timer to the screen
-        timerSpriteBatch = new SpriteBatch();
+        userInfoSpriteBatch = new SpriteBatch();
 
         // Loads the tilemap.
         TiledMap map = new TmxMapLoader().load("maps/maze.tmx");
@@ -94,6 +92,19 @@ public class GameScreen implements Screen {
     }
 
     /**
+     * Writes message to screen with information about triggered event.
+     * @param eventMessage Message containing event information to write,
+     */
+    public void writeEventMessage(String eventMessage) {
+        userInfoSpriteBatch.setProjectionMatrix(gameCamera.combined);
+        userInfoSpriteBatch.begin();
+        FONT.draw(userInfoSpriteBatch, eventMessage, Gdx.graphics.getWidth() * .05f,
+                    Gdx.graphics.getHeight() * .05f);
+        System.out.println(userInfoViewport.getScreenX());
+        userInfoSpriteBatch.end();
+    }
+
+    /**
      * Renders the new frame using the GameOrchestrator's update method.
      * Continually called while GameScreen is showing, this allows the game to be animated.
      *
@@ -106,7 +117,8 @@ public class GameScreen implements Screen {
         gameViewport.apply();
         gameCamera.update();
         gameOrchestrator.update(delta);
-
+        String eventMessage = gameOrchestrator.getEventMessage();
+        if(!eventMessage.isEmpty()) writeEventMessage(eventMessage);
         this.drawTimer();
     }
 
@@ -116,23 +128,25 @@ public class GameScreen implements Screen {
     private void drawTimer() {
 
         // Creates the viewport
-        timerViewport.apply();
+        userInfoViewport.apply();
         // Sets the projection matrix for the sprite batch (which effectively draws the objects on the screen)
         // This calculates the size of objects on the screen according to the camera and the viewport
-        timerSpriteBatch.setProjectionMatrix(timerViewport.getCamera().combined);
+        userInfoSpriteBatch.setProjectionMatrix(userInfoViewport.getCamera().combined);
 
         // This allows the timer to be scaled properly when the screen is resized
         glyphLayout.setText(FONT, formatTimeLeft(gameOrchestrator.getEventOrchestrator().getTimeLeft()));
 
         // Coordinates for timer placement
         float TIMER_PADDING = 0.9f;
-        float timerX = (timerViewport.getWorldWidth() - glyphLayout.width) * TIMER_PADDING;
-        float timerY = timerViewport.getWorldHeight() * TIMER_PADDING;
+        float timerX = (userInfoViewport.getWorldWidth() - glyphLayout.width) * TIMER_PADDING;
+        float timerY = userInfoViewport.getWorldHeight() * TIMER_PADDING;
 
-        timerSpriteBatch.begin();
+        userInfoSpriteBatch.begin();
         // Drawing the timer text to the screen at coordinates (timerX, timerY)
-        FONT.draw(timerSpriteBatch, glyphLayout, timerX, timerY);
-        timerSpriteBatch.end();
+        FONT.draw(userInfoSpriteBatch, glyphLayout, timerX, timerY);
+        userInfoSpriteBatch.end();
+        String eventMessage = gameOrchestrator.getEventMessage();
+        if(!eventMessage.isEmpty()) writeEventMessage(eventMessage);
     }
 
     /**
@@ -160,7 +174,7 @@ public class GameScreen implements Screen {
     @Override
     public void resize(int width, int height) {
         gameViewport.update(width, height, true);
-        timerViewport.update(width, height, true);
+        userInfoViewport.update(width, height, true);
     }
 
     @Override
@@ -177,6 +191,6 @@ public class GameScreen implements Screen {
     @Override
     public void dispose() {
         gameOrchestrator.dispose();
-        timerSpriteBatch.dispose();
+        userInfoSpriteBatch.dispose();
     }
 }

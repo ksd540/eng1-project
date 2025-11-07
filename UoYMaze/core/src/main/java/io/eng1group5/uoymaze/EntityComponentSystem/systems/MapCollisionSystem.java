@@ -113,7 +113,7 @@ public class MapCollisionSystem {
                 TiledMapTile tile = cell.getTile();
                 int id = tile.getId();
                 if (id == TileIds.GREEN_WALL.tileId() || id == TileIds.WHITE_WALL.tileId()) {
-                    hitWall = true;
+                     hitWall = true;
                 }
                 else if (id == TileIds.DUCK.tileId() && !playerHasSeeds) {
                     hitWall = true;
