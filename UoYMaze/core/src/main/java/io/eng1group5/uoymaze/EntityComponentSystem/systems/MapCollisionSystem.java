@@ -121,6 +121,7 @@ public class MapCollisionSystem {
                         hitWall = true;
                     } else {
                         cell.setTile(MAP.getTileSets().getTile(TileIds.DUCK_HAPPY.tileId()));
+                        playerHasSeeds = false;
                     }
                 }
                 else if (id == TileIds.SEED.tileId()) {
