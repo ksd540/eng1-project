@@ -54,7 +54,8 @@ public class MapCollisionSystem {
         SEED(6),
         HIDDEN(7),
         INHALER(8),
-        END_DOOR(9);
+        END_DOOR(9),
+        DUCK_HAPPY(10);
 
         private final int tileId;
 
@@ -115,11 +116,16 @@ public class MapCollisionSystem {
                 if (id == TileIds.GREEN_WALL.tileId() || id == TileIds.WHITE_WALL.tileId()) {
                     hitWall = true;
                 }
-                else if (id == TileIds.DUCK.tileId() && !playerHasSeeds) {
-                    hitWall = true;
+                else if (id == TileIds.DUCK.tileId()) {
+                    if (!playerHasSeeds) {
+                        hitWall = true;
+                    } else {
+                        cell.setTile(MAP.getTileSets().getTile(TileIds.DUCK_HAPPY.tileId()));
+                    }
                 }
                 else if (id == TileIds.SEED.tileId()) {
                     playerHasSeeds = true;
+                    cell.setTile(MAP.getTileSets().getTile(TileIds.FLOOR_2.tileId()));
                 }
                 else if (id == TileIds.INHALER.tileId()) {
                     hitInhaler = true;
