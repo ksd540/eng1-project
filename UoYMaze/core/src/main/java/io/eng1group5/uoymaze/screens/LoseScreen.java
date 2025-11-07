@@ -24,11 +24,6 @@ public class LoseScreen implements Screen {
         backgroundImage = new Texture("assets/maps/startScreenBackground.png");
     }
 
-    @Override
-    public void show() {
-
-    }
-
     /**
      * Create screen graphic including background image and text.
      *
@@ -62,6 +57,9 @@ public class LoseScreen implements Screen {
     public void resize(int width, int height) {
         GAME.batch.getProjectionMatrix().setToOrtho2D(0, 0, width, height);
     }
+
+    @Override
+    public void show() {}
 
     @Override
     public void pause() {}

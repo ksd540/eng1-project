@@ -29,6 +29,7 @@ public class GameOrchestrator {
     private final float TILE_SIZE = 32f;
     final float PLAYER_SIZE = TILE_SIZE * 0.8f;
 
+
     /**
      * Creates the game orchestrator and initialises other essential systems.
      * @param map The tilemap used as the game's map.
@@ -49,6 +50,10 @@ public class GameOrchestrator {
         ENGINE.addSystem(new MovementSystem(COLLISION, EVENTS));
         this.RENDER_SYSTEM = new RenderSystem(camera, mapRenderer, EVENTS, PLAYER_SIZE, GAME);
         ENGINE.addSystem(RENDER_SYSTEM);
+    }
+
+    public EventOrchestrator getEventOrchestrator() {
+        return EVENTS;
     }
 
     /**

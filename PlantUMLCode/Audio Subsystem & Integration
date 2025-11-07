@@ -1,5 +1,5 @@
 @startuml
-title Audio Subsystem & Integration
+title Audio Subsystem & Integration — Component View 
 
 skinparam dpi 300
 skinparam shadowing false
@@ -13,48 +13,55 @@ skinparam ArrowThickness 1.2
 skinparam wrapWidth 130
 top to bottom direction
 
+' --- Context components (kept minimal) ---
 component "Game\nOrchestrator" as Orchestrator
 component "UI:\nVolume Control" as VolumeCtrl
-
-package "Events" as EventPkg {
+package "Events" as Events {
   component "EventBus" as EventBus
   component "Negative\nEvent" as NegativeEvent
   component "Hidden\nEvent" as HiddenEvent
   component "Inhaler\nEvent" as InhalerEvent
 }
-
 package "Systems" as Systems {
   component "Game Over\nConditions" as GameOverLogic
   component "Movement\nSystem" as Movement
 }
 
-package "Audio" as AudioPkg {
+' --- Audio package (from CRCs) ---
+package "\n \n \n \n \n \nAudio" as AudioPkg {
   component "Music" as Music
   component "Sound\nEffects" as SFX
 }
 
-Orchestrator --> Music : play()\npause()/stop()
-Orchestrator --> SFX   : play sound
+' --- Control & lifecycle interactions ---
+Orchestrator --> Music : play/stop/\npause/resume
+Orchestrator --> SFX   : cue UI /\nsystem sounds
 
-VolumeCtrl --> Music : setVolume\n/ muteToggle
-VolumeCtrl --> SFX   : setVolume\n/ muteToggle
+' --- Volume control (UI) ---
+VolumeCtrl --> Music : Set Volume(level)\n/Toggle Mute()
+VolumeCtrl --> SFX   : Set Volume(level)\n/Toggle Mute()
 
+' --- Event-driven cues (effects & feedback) ---
 EventBus --> NegativeEvent
 EventBus --> HiddenEvent
 EventBus --> InhalerEvent
 
-NegativeEvent --> SFX : play\nblocked
-HiddenEvent  --> SFX : play\ninvert
-InhalerEvent --> SFX : play\npowerup
+NegativeEvent --> SFX : play "blocked"\nSFX
+HiddenEvent  --> SFX : play "invert"\nSFX
+InhalerEvent --> SFX : play "powerup"\nSFX
 
-GameOverLogic --> Music : stop\nplay end
-GameOverLogic --> SFX   : play\nwin/lose
+' --- System-driven cues (win/lose, hits, etc.) ---
+GameOverLogic --> Music : stop current /\nplay end theme
+GameOverLogic --> SFX   : play win/lose\njingle
+Movement ..> SFX : optional step /\ncollision SFX
 
-Movement ..> SFX
+' --- Optional back-notifications  ---
+Music ..> Orchestrator : track ended
+SFX ..> Orchestrator   : sfx ready
 
+' Legend at bottom
 legend bottom
-  Music and SFX as service providers.
-  Volume Control adjusts volume/mute.
-  Events and Game Logic trigger audio cues.
+  **Diagram Scope:** This diagram illustrates all **Audio subsystem components** and their **peer-to-peer runtime dependencies** with external systems (flat Component View).
+  **Focus:** The Audio subsystem receives control signals from the Orchestrator and the UI, and receives various cues from the Event System and Game Logic Systems.
 end legend
 @enduml
