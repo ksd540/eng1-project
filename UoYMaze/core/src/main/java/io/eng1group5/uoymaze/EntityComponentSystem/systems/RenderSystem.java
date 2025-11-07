@@ -38,7 +38,6 @@ public class RenderSystem extends EntitySystem {
      * @param camera The camera that the player views the game through.
      * @param mapRenderer The renderer that draws the map.
      * @param events The event orchestrator.
-     * @param playerSize The size of the player entity.
      * @param game The UoYMazeGame object.
      */
     public RenderSystem(OrthographicCamera camera, OrthogonalTiledMapRenderer mapRenderer, EventOrchestrator events,
