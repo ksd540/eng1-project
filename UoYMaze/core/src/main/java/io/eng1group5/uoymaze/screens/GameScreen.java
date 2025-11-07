@@ -93,7 +93,7 @@ public class GameScreen implements Screen {
 
     /**
      * Uses the userInfoSpriteBatch to write text to the screen that stays stationary. For the ease
-     * of the programmer, whether the parameters drawFromLeft and drawFromTop can be changed to
+     * of the programmer, the parameters drawFromLeft and drawFromTop can be changed to
      * make it easier to draw text nearer to different sides of the screen. For example, leaving
      * both as true will make (0, 0) the top left corner, while both as false will make (0, 0) the
      * bottom right corner instead.
