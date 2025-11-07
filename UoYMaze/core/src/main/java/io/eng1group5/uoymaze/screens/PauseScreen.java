@@ -55,8 +55,8 @@ public class PauseScreen implements Screen {
 
         GAME.batch.draw(backgroundImage, 0, 0, Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
 
-        GAME.font.draw(GAME.batch, "Game Paused", Gdx.graphics.getWidth() * 0.4f, Gdx.graphics.getHeight() * 0.8f);
-        GAME.font.draw(GAME.batch, "press space to resume", Gdx.graphics.getWidth() * 0.3f,
+        GAME.boldFont.draw(GAME.batch, "Game Paused", Gdx.graphics.getWidth() * 0.33f, Gdx.graphics.getHeight() * 0.8f);
+        GAME.font.draw(GAME.batch, "Press space to resume", Gdx.graphics.getWidth() * 0.3f,
                 Gdx.graphics.getHeight() * 0.7f);
 
         GAME.batch.end();
@@ -64,6 +64,7 @@ public class PauseScreen implements Screen {
 
     @Override
     public void resize(int width, int height) {
+        GAME.batch.getProjectionMatrix().setToOrtho2D(0, 0, width, height);
     }
 
     @Override
@@ -84,3 +85,4 @@ public class PauseScreen implements Screen {
     }
 
 }
+
