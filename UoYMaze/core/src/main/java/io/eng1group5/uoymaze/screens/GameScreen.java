@@ -125,9 +125,13 @@ public class GameScreen implements Screen {
         gameCamera.update();
         gameOrchestrator.update(delta);
         
+        int width = Gdx.graphics.getWidth();
+        int height = Gdx.graphics.getHeight();
+        
         GAME.batch.begin();
-        GAME.outlinedFont.draw(GAME.batch, "press space to pause", Gdx.graphics.getWidth() * 0.05f,
-                Gdx.graphics.getHeight() * 0.1f);
+        GAME.batch.getProjectionMatrix().setToOrtho2D(0, 0, width, height);
+        GAME.outlinedFont.draw(GAME.batch, "press space to pause", width * 0.05f,
+                height * 0.1f);
         GAME.batch.end();
 
         this.drawTimer();
