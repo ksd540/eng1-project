@@ -36,7 +36,10 @@ public class GameScreen implements Screen {
 
     // Used for displaying background images.#
     private SpriteBatch buildingsSpriteBatch;
-    private Texture centralHall;
+    private Texture CentralHall;
+    private Texture RonCooke;
+    private Texture Nisa;
+    private Texture IanWand;
 
     Music music;
 
@@ -87,7 +90,10 @@ public class GameScreen implements Screen {
         TiledMap map = new TmxMapLoader().load("maps/maze.tmx");
         OrthogonalTiledMapRenderer renderer = new OrthogonalTiledMapRenderer(map, 1f);
         //Loads the building images.
-        centralHall = new Texture(Gdx.files.internal("assets/maps/MapComponents/CentralHall.png"));
+        CentralHall = new Texture(Gdx.files.internal("assets/maps/MapComponents/CentralHall.png"));
+        RonCooke = new Texture(Gdx.files.internal("assets/maps/MapComponents/RonCooke.png"));
+        Nisa = new Texture(Gdx.files.internal("assets/maps/MapComponents/Nisa.png"));
+        IanWand = new Texture(Gdx.files.internal("assets/maps/MapComponents/IanWand.png"));
 
         // Creates the main game orchestrator.
         gameOrchestrator = new GameOrchestrator(map, gameCamera, renderer, GAME);
@@ -125,7 +131,10 @@ public class GameScreen implements Screen {
 
         //Full map size is 1600x1600. Building positions based off map.
         buildingsSpriteBatch.begin();
-        buildingsSpriteBatch.draw(centralHall, 1328f, 1468f);
+        buildingsSpriteBatch.draw(CentralHall, 1290f, 1470f);
+        buildingsSpriteBatch.draw(RonCooke, 1050f, 100f);
+        buildingsSpriteBatch.draw(Nisa, 420f, 704f);
+        buildingsSpriteBatch.draw(IanWand, 200f, 1455f);
         buildingsSpriteBatch.end();
     }
 
