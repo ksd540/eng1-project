@@ -43,6 +43,7 @@ public class RenderSystem extends EntitySystem {
      * @param mapRenderer The renderer that draws the map.
      * @param events The event orchestrator.
      * @param game The UoYMazeGame object.
+     * @param collision The collision system.
      */
     public RenderSystem(OrthographicCamera camera, OrthogonalTiledMapRenderer mapRenderer, EventOrchestrator events,
                         UoYMazeGame game, MapCollisionSystem collision) {
