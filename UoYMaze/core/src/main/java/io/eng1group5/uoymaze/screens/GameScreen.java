@@ -92,16 +92,49 @@ public class GameScreen implements Screen {
     }
 
     /**
+     * Uses the userInfoSpriteBatch to write text to the screen that stays stationary. For the ease
+     * of the programmer, whether the parameters drawFromLeft and drawFromTop can be changed to
+     * make it easier to draw text nearer to different sides of the screen. For example, leaving
+     * both as true will make (0, 0) the top left corner, while both as false will make (0, 0) the
+     * bottom right corner instead.
+     * @param text
+     * @param FONT
+     * @param textPadding
+     * @param xPosition
+     * @param yPosition
+     * @param drawFromLeft
+     * @param drawFromTop
+     */
+    private void writeTextToScreen(String text, BitmapFont FONT, float textPadding, float xPosition,
+                                         float yPosition, boolean drawFromLeft, boolean drawFromTop) {
+        userInfoViewport.apply();
+        // Sets the projection matrix for the sprite batch (which effectively draws the objects on the screen)
+        // This calculates the size of objects on the screen according to the camera and the viewport
+        userInfoSpriteBatch.setProjectionMatrix(userInfoViewport.getCamera().combined);
+
+        // This allows the timer to be scaled properly when the screen is resized
+        glyphLayout.setText(FONT, formatTimeLeft(gameOrchestrator.getEventOrchestrator().getTimeLeft()));
+
+        // Coordinates for timer placement.
+        // The variables drawFromLeft and drawFromTop can be used to more easily write text nearer to
+        // different edges of the screen.
+        xPosition = (drawFromLeft) ? glyphLayout.width * textPadding - xPosition :
+                                (userInfoViewport.getWorldWidth() - glyphLayout.width) * textPadding - xPosition;
+        yPosition = (drawFromTop) ? userInfoViewport.getWorldHeight() * textPadding - yPosition :
+                                (userInfoViewport.getWorldHeight() - glyphLayout.height) * textPadding - yPosition;
+
+        userInfoSpriteBatch.begin();
+        // Drawing the timer text to the screen at coordinates (timerX, timerY)
+        FONT.draw(userInfoSpriteBatch, text, xPosition, yPosition);
+        userInfoSpriteBatch.end();
+    }
+
+    /**
      * Writes message to screen with information about triggered event.
      * @param eventMessage Message containing event information to write,
      */
     public void writeEventMessage(String eventMessage) {
-        userInfoSpriteBatch.setProjectionMatrix(gameCamera.combined);
-        userInfoSpriteBatch.begin();
-        FONT.draw(userInfoSpriteBatch, eventMessage, Gdx.graphics.getWidth() * .05f,
-                    Gdx.graphics.getHeight() * .05f);
-        System.out.println(userInfoViewport.getScreenX());
-        userInfoSpriteBatch.end();
+        this.writeTextToScreen(eventMessage, FONT, 0.2f, 10f, 10f, true, true);
     }
 
     /**
@@ -118,35 +151,16 @@ public class GameScreen implements Screen {
         gameCamera.update();
         gameOrchestrator.update(delta);
         String eventMessage = gameOrchestrator.getEventMessage();
-        if(!eventMessage.isEmpty()) writeEventMessage(eventMessage);
+        if(!eventMessage.isEmpty()) this.writeEventMessage(eventMessage);
         this.drawTimer();
     }
 
     /**
      * Draws text on the screen using the timer to display how much game time is left.
      */
-    private void drawTimer() {
-
-        // Creates the viewport
-        userInfoViewport.apply();
-        // Sets the projection matrix for the sprite batch (which effectively draws the objects on the screen)
-        // This calculates the size of objects on the screen according to the camera and the viewport
-        userInfoSpriteBatch.setProjectionMatrix(userInfoViewport.getCamera().combined);
-
-        // This allows the timer to be scaled properly when the screen is resized
-        glyphLayout.setText(FONT, formatTimeLeft(gameOrchestrator.getEventOrchestrator().getTimeLeft()));
-
-        // Coordinates for timer placement
-        float TIMER_PADDING = 0.9f;
-        float timerX = (userInfoViewport.getWorldWidth() - glyphLayout.width) * TIMER_PADDING;
-        float timerY = userInfoViewport.getWorldHeight() * TIMER_PADDING;
-
-        userInfoSpriteBatch.begin();
-        // Drawing the timer text to the screen at coordinates (timerX, timerY)
-        FONT.draw(userInfoSpriteBatch, glyphLayout, timerX, timerY);
-        userInfoSpriteBatch.end();
-        String eventMessage = gameOrchestrator.getEventMessage();
-        if(!eventMessage.isEmpty()) writeEventMessage(eventMessage);
+     private void drawTimer() {
+        String timeRemaining = formatTimeLeft(gameOrchestrator.getEventOrchestrator().getTimeLeft());
+        writeTextToScreen(timeRemaining, FONT, 0.9f, 0, 0, false, true);
     }
 
     /**
@@ -161,7 +175,6 @@ public class GameScreen implements Screen {
         int secondsLeft = (int) timeLeft - (minutesLeft * 60);
         return String.format("%d:%02d ", minutesLeft, secondsLeft);
     }
-
 
     /**
      * Prevent the aspect ratio from breaking when the window is resized.

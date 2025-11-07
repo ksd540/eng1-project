@@ -86,9 +86,6 @@ public class GameOrchestrator {
      * the triggered event.
      */
     public String getEventMessage() {
-        if (!this.EVENTS.eventMessage.isEmpty()) {
-            System.out.println(this.EVENTS.eventMessage);
-        }
         return this.EVENTS.eventMessage;
     }
 

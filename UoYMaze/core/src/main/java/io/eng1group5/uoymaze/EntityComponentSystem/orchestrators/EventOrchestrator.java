@@ -26,12 +26,12 @@ public class EventOrchestrator {
         }
         if ("SPEED_BOOST".equals(event)) {
             ActivateSpeedBoost();
-            this.eventMessage = "Inhaler collected! 30 second speed boost!";
+            this.eventMessage = "Inhaler collected! Speed boost!";
             
         }
         if ("HIDDEN_EVENT".equals(event)) {
             ActivateHiddenEvent();
-            this.eventMessage = "You ran into mould! Controls inverted for 30 seconds!";
+            this.eventMessage = "You ran into mould! Controls inverted!";
         }
     }
 
