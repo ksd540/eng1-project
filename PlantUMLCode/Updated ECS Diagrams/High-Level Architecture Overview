@@ -19,10 +19,9 @@ package "Screens" as Screens {
   component "StartScreen"
   component "GameScreen"
   component "PauseScreen"
-  component "SettingsScreen"
-  component "GameOverScreen"
+  component "WinScreen"
+  component "LoseScreen"
   component "HUD: Timer"
-  component "Popups"
 }
 
 package "Orchestrators" as Orchs {
@@ -72,30 +71,39 @@ package "Events" as EventsPkg {
   component "InhalerEvent"
   component "HiddenEvent"
   component "NegativeEvent"
+  component "EventMessage"
 }
 
 MazeGame --> StartScreen
 MazeGame --> GameScreen
 StartScreen --> GameOrchestrator
-
 GameOrchestrator --> SystemsPkg
 GameOrchestrator --> EventOrchestrator
+GameOrchestrator --> PauseScreen
 EventOrchestrator --> EventsPkg
-
+EventOrchestrator --> EventMessage
 SystemsPkg --> WorldPkg
 SystemsPkg --> EntityPkg
 EntityPkg --> ECSPkg
 RenderSystem --> GameScreen
-
-GameOrchestrator --> Score
-GameOrchestrator --> Timer
-
+EventMessage --> GameScreen
+GameOrchestrator --> EventMessage
+EventOrchestrator --> Timer
 "HUD: Timer" .. Timer
-"GameOverConditions" --> Score
-"GameOverConditions" --> Timer
-Score --> GameOverScreen
+GameOverConditions --> Score
+GameOverConditions --> Timer
+Score --> WinScreen
+Score --> LoseScreen
+InhalerEvent --> InhalerTile
+HiddenEvent --> MouldyTile
+NegativeEvent --> DuckGateTile
 WorldPkg ..> OtherPkg
 EventsPkg ..> OtherPkg
+Tile .. FloorTile
+EndDoorTile --> GameOverConditions
+MapCollisionSystem .. WorldPkg
+MovementSystem .. WorldPkg
+Player --> PlayerControlSystem
 
 
 @enduml

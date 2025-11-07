@@ -1,5 +1,5 @@
 @startuml
-title Audio (Music Only) & UI Control
+title Audio (Music Only)
 
 skinparam dpi 100
 skinparam shadowing false
@@ -14,7 +14,7 @@ skinparam wrapWidth 80
 top to bottom direction
 scale max 16384 width
 
-component "GameOrchestrator" as GameOrchestrator
+component StartScreen
 
 
 package "Audio" as AudioPkg {
@@ -23,7 +23,7 @@ package "Audio" as AudioPkg {
 
 
 
-GameOrchestrator --> Music
+StartScreen --> Music
 
 
 
