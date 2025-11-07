@@ -108,6 +108,7 @@ public class EventOrchestrator {
             if (speedBoostTimer <= 0f) {
                 speedBoostActive = false;
                 speedBoostTimer = 0f;
+                eventMessage = "";
             }
         }
         if (hiddenEventActive) {

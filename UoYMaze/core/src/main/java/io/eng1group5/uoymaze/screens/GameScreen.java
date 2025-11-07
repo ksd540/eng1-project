@@ -97,13 +97,13 @@ public class GameScreen implements Screen {
      * make it easier to draw text nearer to different sides of the screen. For example, leaving
      * both as true will make (0, 0) the top left corner, while both as false will make (0, 0) the
      * bottom right corner instead.
-     * @param text
-     * @param FONT
-     * @param textPadding
+     * @param text Text that should be drawn to screen
+     * @param FONT Font used
+     * @param textPadding How much padding the text should have
      * @param xPosition
      * @param yPosition
-     * @param drawFromLeft
-     * @param drawFromTop
+     * @param drawFromLeft Is x = 0 the left of the screen? true = yes and false = no, it is the right of the screen
+     * @param drawFromTop  Is y = 0 the top of the screen? true = yes and false = no, it is the bottom of the screen
      */
     private void writeTextToScreen(String text, BitmapFont FONT, float textPadding, float xPosition,
                                          float yPosition, boolean drawFromLeft, boolean drawFromTop) {
