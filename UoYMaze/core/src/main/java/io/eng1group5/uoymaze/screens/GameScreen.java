@@ -4,13 +4,15 @@ import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
+import com.badlogic.gdx.graphics.g2d.GlyphLayout;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.maps.tiled.TiledMap;
 import com.badlogic.gdx.maps.tiled.TmxMapLoader;
 import com.badlogic.gdx.maps.tiled.renderers.OrthogonalTiledMapRenderer;
 import com.badlogic.gdx.utils.viewport.FillViewport;
 
-import com.badlogic.gdx.utils.viewport.FitViewport;
+import com.badlogic.gdx.utils.viewport.ScreenViewport;
+import com.badlogic.gdx.utils.viewport.Viewport;
 import io.eng1group5.uoymaze.EntityComponentSystem.orchestrators.GameOrchestrator;
 import com.badlogic.gdx.audio.Music;
 
@@ -19,17 +21,20 @@ import com.badlogic.gdx.audio.Music;
  */
 public class GameScreen implements Screen {
 
+    // Used for displaying game
     private GameOrchestrator gameOrchestrator;
     private OrthographicCamera gameCamera;
     private FillViewport gameViewport;
 
+    // Used for displaying timer
+    private Viewport timerViewport;
     private SpriteBatch timerSpriteBatch;
-    private OrthographicCamera timerCamera;
-    private FitViewport timerViewport;
-
+    private GlyphLayout glyphLayout;
     private final BitmapFont FONT;
+
     // UoYMazeGame GAME is responsible for handling multiple screens
     private final UoYMazeGame GAME;
+
     Music music;
 
     /**
@@ -58,14 +63,21 @@ public class GameScreen implements Screen {
         music = Gdx.audio.newMusic(Gdx.files.internal("music.mp3"));
 
         // Creates the camera and viewport following the game
+        // An orthographic camera does not change the size of the object according to its distance from the camera
         gameCamera = new OrthographicCamera();
+        // The viewport allows the window to be resized so that the game always fills the screen
         gameViewport = new FillViewport(VIEWPORT_WIDTH, VIEWPORT_HEIGHT, gameCamera);
-        timerSpriteBatch = new SpriteBatch();
 
-        // Creates the camera and viewport for the timer
-        this.timerCamera = new OrthographicCamera();
-        this.timerViewport = new FitViewport(VIEWPORT_WIDTH, VIEWPORT_HEIGHT, timerCamera);
-        this.timerSpriteBatch = new SpriteBatch();
+        // Create camera, viewport and glyph layout for timer
+        // These are separate to the game camera and viewport to allow the timer to stay the same size
+        // and in the right place when the window is resized
+        OrthographicCamera timerCamera = new OrthographicCamera();
+        this.timerViewport = new ScreenViewport(timerCamera);
+        // The glyph layout deals with the text positioning and wrapping
+        // It allows the text to be redrawn in the correct place at the correct size when the screen is resized
+        this.glyphLayout = new GlyphLayout();
+        // The spritebatch is used to draw the timer to the screen
+        timerSpriteBatch = new SpriteBatch();
 
         // Loads the tilemap.
         TiledMap map = new TmxMapLoader().load("maps/maze.tmx");
@@ -78,7 +90,7 @@ public class GameScreen implements Screen {
 
         music.setLooping(true);
         music.setVolume(.4f);
-        //music.play();
+        music.play();
     }
 
     /**
@@ -95,14 +107,37 @@ public class GameScreen implements Screen {
         gameCamera.update();
         gameOrchestrator.update(delta);
 
-        timerViewport.apply();
-        timerCamera.update();
+        this.drawTimer();
+    }
 
-        this.drawTimer(Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
+    /**
+     * Draws text on the screen using the timer to display how much game time is left.
+     */
+    private void drawTimer() {
+
+        // Creates the viewport
+        timerViewport.apply();
+        // Sets the projection matrix for the sprite batch (which effectively draws the objects on the screen)
+        // This calculates the size of objects on the screen according to the camera and the viewport
+        timerSpriteBatch.setProjectionMatrix(timerViewport.getCamera().combined);
+
+        // This allows the timer to be scaled properly when the screen is resized
+        glyphLayout.setText(FONT, formatTimeLeft(gameOrchestrator.getEventOrchestrator().getTimeLeft()));
+
+        // Coordinates for timer placement
+        float TIMER_PADDING = 0.9f;
+        float timerX = (timerViewport.getWorldWidth() - glyphLayout.width) * TIMER_PADDING;
+        float timerY = timerViewport.getWorldHeight() * TIMER_PADDING;
+
+        timerSpriteBatch.begin();
+        // Drawing the timer text to the screen at coordinates (timerX, timerY)
+        FONT.draw(timerSpriteBatch, glyphLayout, timerX, timerY);
+        timerSpriteBatch.end();
     }
 
     /**
      * Format the time left on the game timer as a string
+     * Will zero-pad the seconds (e.g. 5 seconds will display as 05)
      *
      * @param timeLeft The number of seconds left on the game timer
      * @return Formatted string of form "M:S" where M is minutes and S is seconds
@@ -110,25 +145,14 @@ public class GameScreen implements Screen {
     private String formatTimeLeft(float timeLeft) {
         int minutesLeft = (int) timeLeft / 60;
         int secondsLeft = (int) timeLeft - (minutesLeft * 60);
-        return String.format("%d:%d ", minutesLeft, secondsLeft);
+        return String.format("%d:%02d ", minutesLeft, secondsLeft);
     }
 
-    /**
-     * Draw the timer on the timerSpriteBatch in the corner of the screen
-     *
-     * @param width Width of the screen
-     * @param height Height of the screen
-     */
-    private void drawTimer(float width, float height) {
-        timerSpriteBatch.begin();
-        FONT.draw(timerSpriteBatch, formatTimeLeft(gameOrchestrator.getEventOrchestrator().getTimeLeft()),
-            width*0.05f, height*0.1f);
-        timerSpriteBatch.end();
-    }
 
     /**
      * Prevent the aspect ratio from breaking when the window is resized.
-     * This is achieved by updating the gameViewport to fix the size of the screen.
+     * This is achieved by updating the viewports to fix the size of the screen.
+     * Called whenever the screen is resized.
      *
      * @param width Width of screen
      * @param height Height of screen
@@ -137,7 +161,6 @@ public class GameScreen implements Screen {
     public void resize(int width, int height) {
         gameViewport.update(width, height, true);
         timerViewport.update(width, height, true);
-//        this.drawTimer(width, height);
     }
 
     @Override
@@ -154,6 +177,6 @@ public class GameScreen implements Screen {
     @Override
     public void dispose() {
         gameOrchestrator.dispose();
-        //spriteBatch.dispose();
+        timerSpriteBatch.dispose();
     }
 }
