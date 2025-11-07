@@ -95,13 +95,14 @@ public class GameScreen implements Screen {
     public void render(float delta) {
         delta = Gdx.graphics.getDeltaTime();
         
+        viewport.apply();
+        camera.update();
+        gameOrchestrator.update(delta);
+        
         GAME.batch.begin();
         GAME.outlinedFont.draw(GAME.batch, "press space to pause", Gdx.graphics.getWidth() * 0.05f,
                 Gdx.graphics.getHeight() * 0.1f);
         GAME.batch.end();
-        viewport.apply();
-        camera.update();
-        gameOrchestrator.update(delta);
     }
 
     /**
