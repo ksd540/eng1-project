@@ -8,8 +8,10 @@ package io.eng1group5.uoymaze.EntityComponentSystem.orchestrators;
 public class EventOrchestrator {
 
     private boolean gameWon = false;
+    private boolean gameLost = false;
     private boolean speedBoostActive = false;
     private float speedBoostTimer = 0f;
+    private float gameTimer = 300f;
     private boolean hiddenEventActive = false;
     private float hiddenEventTimer = 0f;
 
@@ -36,6 +38,21 @@ public class EventOrchestrator {
      */
     public boolean isGameWon() {
         return gameWon;
+    }
+
+    /**
+     * Checks if the game has been lost.
+     * @return True if won, otherwise return false
+     */
+    public boolean isGameLost() {
+        return gameLost;
+    }
+
+    /**
+     * Returns time left in seconds
+     */
+    public float getTimeLeft() {
+        return gameTimer;
     }
 
     /**
@@ -75,6 +92,14 @@ public class EventOrchestrator {
      * @param deltaTime The time passed since the last frame.
      */
     public void update(float deltaTime) {
+
+        // Update game timer
+        // If player has been playing for over 5 minutes, game is over
+        gameTimer -= deltaTime;
+        if (gameTimer < 0) {
+            gameLost = true;
+        }
+
         if (speedBoostActive) {
             speedBoostTimer -= deltaTime;
             if (speedBoostTimer <= 0f) {

@@ -11,6 +11,8 @@ import com.badlogic.gdx.graphics.Texture;
 public class WinScreen implements Screen {
 
     private final Texture backgroundImage;
+    private final String timeLeftString;
+    private final int score;
     // UoYMazeGame GAME is responsible for handling multiple screens
     private final UoYMazeGame GAME;
 
@@ -18,14 +20,13 @@ public class WinScreen implements Screen {
      * Constructor
      *
      * @param game The UoYMazeGame object used to manage multiple screens
+     * @param secondsLeft The number of seconds left on the game timer
      */
-    public WinScreen(UoYMazeGame game) {
+    public WinScreen(UoYMazeGame game, float secondsLeft) {
         this.GAME = game;
-        backgroundImage = new Texture("assets/maps/startScreenBackground.png");
-    }
-
-    @Override
-    public void show() {
+        this.backgroundImage = new Texture("assets/maps/startScreenBackground.png");
+        this.timeLeftString = formatTimeLeft(secondsLeft);
+        this.score = calculateScore(secondsLeft);
 
     }
 
@@ -50,13 +51,37 @@ public class WinScreen implements Screen {
         GAME.font.draw(GAME.batch, "You managed to escape the maze, well done!", Gdx.graphics.getWidth() * .10f,
             Gdx.graphics.getHeight() * .65f);
 
-        GAME.italicFont.draw(GAME.batch, "You had [time] minutes left.",
+        GAME.italicFont.draw(GAME.batch, String.format("You had %s left.", timeLeftString),
             Gdx.graphics.getWidth() * .10f, Gdx.graphics.getHeight() * .5f);
 
-        GAME.italicFont.draw(GAME.batch, "Your score is: ", Gdx.graphics.getWidth() * .10f,
+        GAME.italicFont.draw(GAME.batch, String.format("Your score is: %d", score), Gdx.graphics.getWidth() * .10f,
             Gdx.graphics.getHeight() * .45f);
 
         GAME.batch.end();
+    }
+
+    /**
+     * Format the time left on the game timer into a string
+     *
+     * @param timeLeft The number of seconds left on the game timer
+     * @return Formatted string of form "M minutes and S seconds" where M and S are integers
+     */
+    private String formatTimeLeft(float timeLeft) {
+        int minutesLeft = (int) timeLeft / 60;
+        int secondsLeft = (int) timeLeft - (minutesLeft * 60);
+        return String.format("%d minutes and %d seconds", minutesLeft, secondsLeft);
+    }
+
+    /**
+     * Calculates the player's score
+     *
+     * @param timeLeft Number of seconds left on the timer
+     * @return Player's score
+     */
+    private int calculateScore(float timeLeft) {
+        // Constant used to calculate the score, chosen arbitrarily
+        int SCORE_CONSTANT = 7;
+        return (int) timeLeft* SCORE_CONSTANT;
     }
 
     /**
@@ -69,6 +94,9 @@ public class WinScreen implements Screen {
     public void resize(int width, int height) {
         GAME.batch.getProjectionMatrix().setToOrtho2D(0, 0, width, height);
     }
+
+    @Override
+    public void show() {}
 
     @Override
     public void pause() {}

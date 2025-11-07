@@ -100,7 +100,9 @@ public class RenderSystem extends EntitySystem {
         player.end();
 
         if (EVENTS.isGameWon() && PLAYERS.size() > 0) {
-            GAME.setWinScreen();
+            GAME.setWinScreen(EVENTS.getTimeLeft());
+        } else if (EVENTS.isGameLost() && PLAYERS.size() > 0) {
+            GAME.setLoseScreen();
         }
     }
 
