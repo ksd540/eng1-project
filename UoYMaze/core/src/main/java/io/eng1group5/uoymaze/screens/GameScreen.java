@@ -20,7 +20,6 @@ import com.badlogic.gdx.graphics.Texture;
  * The game screen (in which the user will play the maze game)
  */
 public class GameScreen implements Screen {
-
     // Used for displaying game
     private GameOrchestrator gameOrchestrator;
     private OrthographicCamera gameCamera;
@@ -35,9 +34,9 @@ public class GameScreen implements Screen {
     // UoYMazeGame GAME is responsible for handling multiple screens
     private final UoYMazeGame GAME;
 
-    // Used for adding images to background.#
-    private Texture CentralHall;
+    // Used for displaying background images.#
     private SpriteBatch buildingsSpriteBatch;
+    private Texture centralHall;
 
     Music music;
 
@@ -61,8 +60,8 @@ public class GameScreen implements Screen {
 
         // 320x240 is NOT the resolution. Changing these values will change the amount of space visible on screen.
         // smaller viewport = more zoomed in.
-        final float VIEWPORT_WIDTH = 4800f;
-        final float VIEWPORT_HEIGHT = 3600f;
+        final float VIEWPORT_WIDTH = 320f;
+        final float VIEWPORT_HEIGHT = 240f;
 
         music = Gdx.audio.newMusic(Gdx.files.internal("music.mp3"));
 
@@ -82,18 +81,18 @@ public class GameScreen implements Screen {
         this.glyphLayout = new GlyphLayout();
         // The spritebatch is used to draw the timer to the screen
         timerSpriteBatch = new SpriteBatch();
-
+        //The spritebatch is used to draw background buildings
+        buildingsSpriteBatch = new SpriteBatch();
         // Loads the tilemap.
         TiledMap map = new TmxMapLoader().load("maps/maze.tmx");
         OrthogonalTiledMapRenderer renderer = new OrthogonalTiledMapRenderer(map, 1f);
+        //Loads the building images.
+        centralHall = new Texture(Gdx.files.internal("assets/maps/MapComponents/CentralHall.png"));
 
         // Creates the main game orchestrator.
         gameOrchestrator = new GameOrchestrator(map, gameCamera, renderer, GAME);
 
         GAME.render();
-
-        CentralHall = new Texture(Gdx.files.internal("assets/maps/MapComponents/CentralHall.png"));
-        buildingsSpriteBatch = new SpriteBatch();
 
         music.setLooping(true);
         music.setVolume(.4f);
@@ -118,10 +117,15 @@ public class GameScreen implements Screen {
         this.drawBuildings();
     }
 
+    /**
+     * Draws buildings in background.
+     */
     public void drawBuildings() {
         buildingsSpriteBatch.setProjectionMatrix(gameCamera.combined);
+
+        //Full map size is 1600x1600. Building positions based off map.
         buildingsSpriteBatch.begin();
-        buildingsSpriteBatch.draw(CentralHall, 100, 100);
+        buildingsSpriteBatch.draw(centralHall, 1328f, 1468f);
         buildingsSpriteBatch.end();
     }
 
@@ -193,5 +197,6 @@ public class GameScreen implements Screen {
     public void dispose() {
         gameOrchestrator.dispose();
         timerSpriteBatch.dispose();
+        buildingsSpriteBatch.dispose();
     }
 }
