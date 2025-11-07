@@ -150,9 +150,9 @@ public class MapCollisionSystem {
 
         // After scanning all tiles, it then returns the collision type. Collisions that stop movement
         // such as the wall or the duck must take priority.
-        if (hitDuckWithSeeds) return CollisionType.DUCK_NO_COLLISION;
         if (hitDuckWithoutSeeds) return CollisionType.DUCK;
         if (hitWall) return CollisionType.WALL;
+        if (hitDuckWithSeeds) return CollisionType.DUCK_NO_COLLISION;
         if (hitEndDoor) return CollisionType.END_DOOR;
         if (hitInhaler) return CollisionType.INHALER;
         if (hitHidden) return CollisionType.HIDDEN;
