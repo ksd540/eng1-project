@@ -8,12 +8,12 @@ import com.badlogic.gdx.graphics.GL20;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
-import com.badlogic.gdx.graphics.glutils.ShapeRenderer;
 import com.badlogic.gdx.maps.tiled.renderers.OrthogonalTiledMapRenderer;
 import io.eng1group5.uoymaze.EntityComponentSystem.components.PositionComponent;
 import io.eng1group5.uoymaze.EntityComponentSystem.components.PlayerComponent;
 import io.eng1group5.uoymaze.EntityComponentSystem.orchestrators.EventOrchestrator;
 import io.eng1group5.uoymaze.screens.UoYMazeGame;
+import com.badlogic.gdx.graphics.Texture;
 
 /**
  * Renders all the visual elements of the game.
@@ -26,11 +26,11 @@ public class RenderSystem extends EntitySystem {
     private ImmutableArray<Entity> PLAYERS;
     private final OrthographicCamera CAMERA;
     private final OrthogonalTiledMapRenderer MAP_RENDERER;
-    private final ShapeRenderer SHAPE_RENDERER = new ShapeRenderer();
     private final SpriteBatch BATCH = new SpriteBatch();
     private final BitmapFont FONT = new BitmapFont();
     private final EventOrchestrator EVENTS;
-    private final float PLAYER_SIZE;
+    private final Texture texture;
+    private final SpriteBatch player;
 
     /**
      * Initialises the render system and all the visual components.
@@ -38,19 +38,19 @@ public class RenderSystem extends EntitySystem {
      * @param camera The camera that the player views the game through.
      * @param mapRenderer The renderer that draws the map.
      * @param events The event orchestrator.
-     * @param playerSize The size of the player entity.
      * @param game The UoYMazeGame object.
      */
     public RenderSystem(OrthographicCamera camera, OrthogonalTiledMapRenderer mapRenderer, EventOrchestrator events,
-                        float playerSize, UoYMazeGame game) {
+                        UoYMazeGame game) {
         // Initialises all the visual components when the game is run.
         this.GAME = game;
         this.CAMERA = camera;
         this.MAP_RENDERER = mapRenderer;
         this.EVENTS = events;
-        this.PLAYER_SIZE = playerSize;
         FONT.setColor(Color.YELLOW);
         FONT.getData().setScale(2f);
+        texture = new Texture(Gdx.files.internal("assets/sprites/Character.png"));
+        player = new SpriteBatch();
     }
 
     /**
@@ -88,17 +88,17 @@ public class RenderSystem extends EntitySystem {
         MAP_RENDERER.setView(CAMERA);
         // Renders map.
         MAP_RENDERER.render();
-        // Prepares the shape renderer to draw the player square.
-        SHAPE_RENDERER.setProjectionMatrix(CAMERA.combined);
-        SHAPE_RENDERER.begin(ShapeRenderer.ShapeType.Filled);
-        SHAPE_RENDERER.setColor(Color.BLUE);
-        // Draws the player, which is currently just a blue square. will be changed to a sprite later.
-        for (Entity e : PLAYERS) {
 
-            PositionComponent pos = POSITION_MAPPER.get(e);
-            SHAPE_RENDERER.rect(pos.positionX - PLAYER_SIZE /2f, pos.positionY - PLAYER_SIZE /2f, PLAYER_SIZE, PLAYER_SIZE);
-        }
-        SHAPE_RENDERER.end();
+        // Specifies resolution and tile size which are used to display player sprite.
+        float WORLD_WIDTH = 960f;
+        float WORLD_HEIGHT = 720f;
+        float TILE_SIZE = 32f;
+
+        // Draws the player positioned in the middle of the screen.
+        player.begin();
+        player.draw(texture, (WORLD_WIDTH - (TILE_SIZE * 2f)) /2f, (WORLD_HEIGHT - (TILE_SIZE * 2f)) /2f,
+                    TILE_SIZE * 2.1f, TILE_SIZE * 2.1f);
+        player.end();
 
         if (EVENTS.isGameWon() && PLAYERS.size() > 0) {
             GAME.setWinScreen(EVENTS.getTimeLeft());
@@ -113,7 +113,6 @@ public class RenderSystem extends EntitySystem {
      */
     public void dispose() {
         // Disposes of these things when the game is closed.
-        SHAPE_RENDERER.dispose();
         BATCH.dispose();
         FONT.dispose();
     }
