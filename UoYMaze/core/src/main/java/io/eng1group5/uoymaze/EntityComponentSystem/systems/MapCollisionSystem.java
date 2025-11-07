@@ -54,7 +54,8 @@ public class MapCollisionSystem {
         SEED(6),
         HIDDEN(7),
         INHALER(8),
-        END_DOOR(9);
+        END_DOOR(9),
+        DUCK_HAPPY(10);
 
         private final int tileId;
 
@@ -124,6 +125,8 @@ public class MapCollisionSystem {
                     if (playerHasSeeds) {
                         hitDuckWithSeeds = true;
                         hitDuckWithoutSeeds = false;
+                        playerHasSeeds = false;
+                        cell.setTile(MAP.getTileSets().getTile(TileIds.DUCK_HAPPY.tileId())); // Change duck sprite to happy duck
                     }
                     else {
                         hitDuckWithoutSeeds = true;
@@ -131,6 +134,7 @@ public class MapCollisionSystem {
                 }
                 else if (id == TileIds.SEED.tileId()) {
                     playerHasSeeds = true;
+                    cell.setTile(MAP.getTileSets().getTile(TileIds.FLOOR_2.tileId()));
                 }
                 else if (id == TileIds.INHALER.tileId()) {
                     hitInhaler = true;
@@ -144,8 +148,8 @@ public class MapCollisionSystem {
             }
         }
 
-        // After scanning all tiles, it then returns the collision type. Wall must always be at the top here
-        // Since stopping movement takes priority.
+        // After scanning all tiles, it then returns the collision type. Collisions that stop movement
+        // such as the wall or the duck must take priority.
         if (hitDuckWithSeeds) return CollisionType.DUCK_NO_COLLISION;
         if (hitDuckWithoutSeeds) return CollisionType.DUCK;
         if (hitWall) return CollisionType.WALL;

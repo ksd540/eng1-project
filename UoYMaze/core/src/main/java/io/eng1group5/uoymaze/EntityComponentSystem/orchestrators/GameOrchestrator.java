@@ -27,7 +27,7 @@ public class GameOrchestrator {
     final MapCollisionSystem COLLISION;
     private final RenderSystem RENDER_SYSTEM;
     private final float TILE_SIZE = 32f;
-    final float PLAYER_SIZE = TILE_SIZE * 0.8f;
+    final float PLAYER_SIZE = TILE_SIZE * 0.7f;
 
 
     /**
@@ -48,7 +48,7 @@ public class GameOrchestrator {
         createPlayer();
         ENGINE.addSystem(new PlayerControlSystem(EVENTS));
         ENGINE.addSystem(new MovementSystem(COLLISION, EVENTS));
-        this.RENDER_SYSTEM = new RenderSystem(camera, mapRenderer, EVENTS, PLAYER_SIZE, GAME);
+        this.RENDER_SYSTEM = new RenderSystem(camera, mapRenderer, EVENTS, GAME, COLLISION);
         ENGINE.addSystem(RENDER_SYSTEM);
     }
 
