@@ -10,6 +10,8 @@ import com.badlogic.gdx.maps.tiled.TmxMapLoader;
 import com.badlogic.gdx.maps.tiled.renderers.OrthogonalTiledMapRenderer;
 import com.badlogic.gdx.utils.viewport.FillViewport;
 
+import com.badlogic.gdx.utils.viewport.ScreenViewport;
+import com.badlogic.gdx.utils.viewport.Viewport;
 import io.eng1group5.uoymaze.EntityComponentSystem.orchestrators.GameOrchestrator;
 import com.badlogic.gdx.audio.Music;
 
@@ -21,11 +23,16 @@ public class GameScreen implements Screen {
     private GameOrchestrator gameOrchestrator;
     private OrthographicCamera camera;
     private FillViewport viewport;
-    private SpriteBatch spriteBatch;
+    private SpriteBatch timerSpriteBatch;
     private final BitmapFont FONT;
     // UoYMazeGame GAME is responsible for handling multiple screens
     private final UoYMazeGame GAME;
     Music music;
+
+    //Variables
+    private SpriteBatch timerBatch;
+    private OrthographicCamera timerCamera;
+    private Viewport timerViewport;
 
     /**
      * Constructor
@@ -56,7 +63,12 @@ public class GameScreen implements Screen {
         camera = new OrthographicCamera();
 
         viewport = new FillViewport(VIEWPORT_WIDTH, VIEWPORT_HEIGHT, camera);
-        spriteBatch = new SpriteBatch();
+        timerSpriteBatch = new SpriteBatch();
+
+        //In create method
+        this.timerCamera = new OrthographicCamera();
+        this.timerViewport = new ScreenViewport(timerCamera);
+        this.timerBatch = new SpriteBatch();
 
         // Loads the tilemap.
         TiledMap map = new TmxMapLoader().load("maps/maze.tmx");
@@ -69,7 +81,7 @@ public class GameScreen implements Screen {
 
         music.setLooping(true);
         music.setVolume(.4f);
-        music.play();
+        //music.play();
     }
 
     /**
@@ -85,11 +97,19 @@ public class GameScreen implements Screen {
         camera.update();
         gameOrchestrator.update(delta);
 
-        // Draw timer
-        spriteBatch.begin();
-        FONT.draw(spriteBatch, formatTimeLeft(gameOrchestrator.getEventOrchestrator().getTimeLeft()),
-            Gdx.graphics.getWidth() * .85f, Gdx.graphics.getHeight() * .95f);
-        spriteBatch.end();
+        float worldW = viewport.getWorldWidth();
+        float worldH = viewport.getWorldHeight();
+
+//        this.drawTimer(worldW, worldH);
+        timerViewport.apply();
+
+        float x = timerViewport.getWorldWidth();
+        float y = timerViewport.getWorldHeight();
+
+        timerBatch.begin();
+
+        FONT.draw(timerBatch, formatTimeLeft(gameOrchestrator.getEventOrchestrator().getTimeLeft()), x,y);
+        timerBatch.end();
     }
 
     /**
@@ -104,6 +124,13 @@ public class GameScreen implements Screen {
         return String.format("%d:%d ", minutesLeft, secondsLeft);
     }
 
+    private void drawTimer(float width, float height) {
+        timerSpriteBatch.begin();
+        FONT.draw(timerSpriteBatch, formatTimeLeft(gameOrchestrator.getEventOrchestrator().getTimeLeft()),
+            width*2.7f, height*2.9f);
+        timerSpriteBatch.end();
+    }
+
     /**
      * Prevent the aspect ratio from breaking when the window is resized.
      * This is achieved by updating the viewport to fix the size of the screen.
@@ -114,6 +141,8 @@ public class GameScreen implements Screen {
     @Override
     public void resize(int width, int height) {
         viewport.update(width, height, true);
+        timerViewport.update(width, height, true);
+//        this.drawTimer(width, height);
     }
 
     @Override
@@ -130,6 +159,6 @@ public class GameScreen implements Screen {
     @Override
     public void dispose() {
         gameOrchestrator.dispose();
-        spriteBatch.dispose();
+        //spriteBatch.dispose();
     }
 }
