@@ -13,17 +13,17 @@ public class PauseScreen implements Screen {
 
     private final UoYMazeGame GAME;
     private final Texture backgroundImage;
-    private final GameScreen pausedScreen;
+    private final GameScreen gameScreen;
 
     /**
      * constructor
      *
-     * @param pausedScreen The screen that was paused before switching to this
-     *                     screen
+     * @param gameScreen The screen that was paused before switching to this
+     *     screen
      */
-    public PauseScreen(UoYMazeGame game, GameScreen pausedScreen) {
+    public PauseScreen(UoYMazeGame game, GameScreen gameScreen) {
         this.GAME = game;
-        this.pausedScreen = pausedScreen;
+        this.gameScreen = gameScreen;
         backgroundImage = new Texture("assets/maps/startScreenBackground.png");
     }
 
@@ -38,7 +38,7 @@ public class PauseScreen implements Screen {
             @Override
             public boolean keyDown(int keyCode) {
                 if (keyCode == Input.Keys.SPACE) {
-                    GAME.setScreen(pausedScreen);
+                    GAME.setScreen(gameScreen);
                     GAME.render();
                 }
                 return true;
@@ -85,5 +85,6 @@ public class PauseScreen implements Screen {
     }
 
 }
+
 
 
