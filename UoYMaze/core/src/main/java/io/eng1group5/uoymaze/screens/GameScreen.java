@@ -10,8 +10,7 @@ import com.badlogic.gdx.maps.tiled.TmxMapLoader;
 import com.badlogic.gdx.maps.tiled.renderers.OrthogonalTiledMapRenderer;
 import com.badlogic.gdx.utils.viewport.FillViewport;
 
-import com.badlogic.gdx.utils.viewport.ScreenViewport;
-import com.badlogic.gdx.utils.viewport.Viewport;
+import com.badlogic.gdx.utils.viewport.FitViewport;
 import io.eng1group5.uoymaze.EntityComponentSystem.orchestrators.GameOrchestrator;
 import com.badlogic.gdx.audio.Music;
 
@@ -21,18 +20,17 @@ import com.badlogic.gdx.audio.Music;
 public class GameScreen implements Screen {
 
     private GameOrchestrator gameOrchestrator;
-    private OrthographicCamera camera;
-    private FillViewport viewport;
+    private OrthographicCamera gameCamera;
+    private FillViewport gameViewport;
+
     private SpriteBatch timerSpriteBatch;
+    private OrthographicCamera timerCamera;
+    private FitViewport timerViewport;
+
     private final BitmapFont FONT;
     // UoYMazeGame GAME is responsible for handling multiple screens
     private final UoYMazeGame GAME;
     Music music;
-
-    //Variables
-    private SpriteBatch timerBatch;
-    private OrthographicCamera timerCamera;
-    private Viewport timerViewport;
 
     /**
      * Constructor
@@ -46,7 +44,7 @@ public class GameScreen implements Screen {
     }
 
     /**
-     * Creates camera, map, renderer and game orchestrator, then renders the game.
+     * Creates gameCamera, map, renderer and game orchestrator, then renders the game.
      * Automatically called when this screen becomes the current screen
      */
     @Override
@@ -59,23 +57,22 @@ public class GameScreen implements Screen {
 
         music = Gdx.audio.newMusic(Gdx.files.internal("music.mp3"));
 
-        // Creates the camera.
-        camera = new OrthographicCamera();
-
-        viewport = new FillViewport(VIEWPORT_WIDTH, VIEWPORT_HEIGHT, camera);
+        // Creates the camera and viewport following the game
+        gameCamera = new OrthographicCamera();
+        gameViewport = new FillViewport(VIEWPORT_WIDTH, VIEWPORT_HEIGHT, gameCamera);
         timerSpriteBatch = new SpriteBatch();
 
-        //In create method
+        // Creates the camera and viewport for the timer
         this.timerCamera = new OrthographicCamera();
-        this.timerViewport = new ScreenViewport(timerCamera);
-        this.timerBatch = new SpriteBatch();
+        this.timerViewport = new FitViewport(VIEWPORT_WIDTH, VIEWPORT_HEIGHT, timerCamera);
+        this.timerSpriteBatch = new SpriteBatch();
 
         // Loads the tilemap.
         TiledMap map = new TmxMapLoader().load("maps/maze.tmx");
         OrthogonalTiledMapRenderer renderer = new OrthogonalTiledMapRenderer(map, 1f);
 
         // Creates the main game orchestrator.
-        gameOrchestrator = new GameOrchestrator(map, camera, renderer, GAME);
+        gameOrchestrator = new GameOrchestrator(map, gameCamera, renderer, GAME);
 
         GAME.render();
 
@@ -93,27 +90,19 @@ public class GameScreen implements Screen {
     @Override
     public void render(float delta) {
         delta = Gdx.graphics.getDeltaTime();
-        viewport.apply();
-        camera.update();
+
+        gameViewport.apply();
+        gameCamera.update();
         gameOrchestrator.update(delta);
 
-        float worldW = viewport.getWorldWidth();
-        float worldH = viewport.getWorldHeight();
-
-//        this.drawTimer(worldW, worldH);
         timerViewport.apply();
+        timerCamera.update();
 
-        float x = timerViewport.getWorldWidth();
-        float y = timerViewport.getWorldHeight();
-
-        timerBatch.begin();
-
-        FONT.draw(timerBatch, formatTimeLeft(gameOrchestrator.getEventOrchestrator().getTimeLeft()), x,y);
-        timerBatch.end();
+        this.drawTimer(Gdx.graphics.getWidth(), Gdx.graphics.getHeight());
     }
 
     /**
-     * Format the time left on the game timer into a string
+     * Format the time left on the game timer as a string
      *
      * @param timeLeft The number of seconds left on the game timer
      * @return Formatted string of form "M:S" where M is minutes and S is seconds
@@ -124,23 +113,29 @@ public class GameScreen implements Screen {
         return String.format("%d:%d ", minutesLeft, secondsLeft);
     }
 
+    /**
+     * Draw the timer on the timerSpriteBatch in the corner of the screen
+     *
+     * @param width Width of the screen
+     * @param height Height of the screen
+     */
     private void drawTimer(float width, float height) {
         timerSpriteBatch.begin();
         FONT.draw(timerSpriteBatch, formatTimeLeft(gameOrchestrator.getEventOrchestrator().getTimeLeft()),
-            width*2.7f, height*2.9f);
+            width*0.05f, height*0.1f);
         timerSpriteBatch.end();
     }
 
     /**
      * Prevent the aspect ratio from breaking when the window is resized.
-     * This is achieved by updating the viewport to fix the size of the screen.
+     * This is achieved by updating the gameViewport to fix the size of the screen.
      *
      * @param width Width of screen
      * @param height Height of screen
      */
     @Override
     public void resize(int width, int height) {
-        viewport.update(width, height, true);
+        gameViewport.update(width, height, true);
         timerViewport.update(width, height, true);
 //        this.drawTimer(width, height);
     }
