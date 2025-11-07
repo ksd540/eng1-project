@@ -10,11 +10,11 @@ import com.badlogic.gdx.maps.tiled.TiledMap;
 import com.badlogic.gdx.maps.tiled.TmxMapLoader;
 import com.badlogic.gdx.maps.tiled.renderers.OrthogonalTiledMapRenderer;
 import com.badlogic.gdx.utils.viewport.FillViewport;
-
 import com.badlogic.gdx.utils.viewport.ScreenViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import io.eng1group5.uoymaze.EntityComponentSystem.orchestrators.GameOrchestrator;
 import com.badlogic.gdx.audio.Music;
+import com.badlogic.gdx.graphics.Texture;
 
 /**
  * The game screen (in which the user will play the maze game)
@@ -34,6 +34,10 @@ public class GameScreen implements Screen {
 
     // UoYMazeGame GAME is responsible for handling multiple screens
     private final UoYMazeGame GAME;
+
+    // Used for adding images to background.#
+    private Texture CentralHall;
+    private SpriteBatch buildingsSpriteBatch;
 
     Music music;
 
@@ -88,9 +92,19 @@ public class GameScreen implements Screen {
 
         GAME.render();
 
+        CentralHall = new Texture(Gdx.files.internal("assets/maps/MapComponents/CentralHall.png"));
+        buildingsSpriteBatch = new SpriteBatch();
+
         music.setLooping(true);
         music.setVolume(.4f);
         music.play();
+    }
+
+    public void displayBuildings() {
+        buildingsSpriteBatch.setProjectionMatrix(gameCamera.combined);
+        buildingsSpriteBatch.begin();
+        buildingsSpriteBatch.draw(CentralHall, Gdx.graphics.getWidth() * .05f, Gdx.graphics.getHeight() * .05f);
+        userInfoSpriteBatch.end();
     }
 
     /**
