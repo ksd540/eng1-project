@@ -7,7 +7,7 @@ import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.Texture;
 
 /**
- * the pause screen
+ * The pause screen
  */
 public class PauseScreen implements Screen {
 
@@ -28,7 +28,7 @@ public class PauseScreen implements Screen {
     }
 
     /**
-     * checks for space key press, when space key is pressed
+     * Checks for space key press, when space key is pressed
      * switches back to the screen that was paused.
      * Automatically called when this screen is the current screen
      */
@@ -47,7 +47,7 @@ public class PauseScreen implements Screen {
     }
 
     /**
-     * renders the background and the text on the screen
+     * Renders the background and the text on the screen
      */
     @Override
     public void render(float delta) {
@@ -62,6 +62,13 @@ public class PauseScreen implements Screen {
         GAME.batch.end();
     }
 
+    /**
+     * Resizes the assets on screen to fit on the screen 
+     * when the resolution changes (e.g. fullscreened).
+     * 
+     * @param width Width of screen
+     * @param height Height of screen
+     */
     @Override
     public void resize(int width, int height) {
         GAME.batch.getProjectionMatrix().setToOrtho2D(0, 0, width, height);
@@ -75,6 +82,9 @@ public class PauseScreen implements Screen {
     public void resume() {
     }
 
+    /**
+     * Disposes any resources the screen is using to save memory
+     */
     @Override
     public void hide() {
         this.dispose();
@@ -85,6 +95,7 @@ public class PauseScreen implements Screen {
     }
 
 }
+
 
 
 
