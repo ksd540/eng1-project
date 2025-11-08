@@ -76,6 +76,9 @@ public class MapCollisionSystem {
     public enum CollisionType {
         NO_COLLISION,
         WALL,
+        DUCK,
+        DUCK_NO_COLLISION, // This tile means the player has passed on the duck tile with seeds, 
+                            // and therefore can pass. It is required to hide the event message.
         INHALER,
         HIDDEN,
         END_DOOR;
@@ -93,6 +96,8 @@ public class MapCollisionSystem {
     public CollisionType checkForCollision(float x, float y, float halfSize) {
 
         boolean hitWall = false;
+        boolean hitDuckWithoutSeeds = false;
+        boolean hitDuckWithSeeds = false;
         boolean hitInhaler = false;
         boolean hitHidden = false;
         boolean hitEndDoor = false;
@@ -117,10 +122,14 @@ public class MapCollisionSystem {
                     hitWall = true;
                 }
                 else if (id == TileIds.DUCK.tileId()) {
-                    if (!playerHasSeeds) {
-                        hitWall = true;
-                    } else {
-                        cell.setTile(MAP.getTileSets().getTile(TileIds.DUCK_HAPPY.tileId()));
+                    if (playerHasSeeds) {
+                        hitDuckWithSeeds = true;
+                        hitDuckWithoutSeeds = false;
+                        playerHasSeeds = false;
+                        cell.setTile(MAP.getTileSets().getTile(TileIds.DUCK_HAPPY.tileId())); // Change duck sprite to happy duck
+                    }
+                    else {
+                        hitDuckWithoutSeeds = true;
                     }
                 }
                 else if (id == TileIds.SEED.tileId()) {
@@ -139,9 +148,11 @@ public class MapCollisionSystem {
             }
         }
 
-        // After scanning all tiles, it then returns the collision type. Wall must always be at the top here
-        // Since stopping movement takes priority.
+        // After scanning all tiles, it then returns the collision type. Collisions that stop movement
+        // such as the wall or the duck must take priority.
+        if (hitDuckWithoutSeeds) return CollisionType.DUCK;
         if (hitWall) return CollisionType.WALL;
+        if (hitDuckWithSeeds) return CollisionType.DUCK_NO_COLLISION;
         if (hitEndDoor) return CollisionType.END_DOOR;
         if (hitInhaler) return CollisionType.INHALER;
         if (hitHidden) return CollisionType.HIDDEN;

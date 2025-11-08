@@ -29,8 +29,12 @@ public class RenderSystem extends EntitySystem {
     private final SpriteBatch BATCH = new SpriteBatch();
     private final BitmapFont FONT = new BitmapFont();
     private final EventOrchestrator EVENTS;
-    private final Texture texture;
+    private final Texture characterSprite;
+    private final Texture characterWithSeedsSprite;
+    private final Texture characterGreenSprite;
+    private final Texture characterGreenWithSeedsSprite;
     private final SpriteBatch player;
+    private final MapCollisionSystem COLLISION;
 
     /**
      * Initialises the render system and all the visual components.
@@ -39,9 +43,10 @@ public class RenderSystem extends EntitySystem {
      * @param mapRenderer The renderer that draws the map.
      * @param events The event orchestrator.
      * @param game The UoYMazeGame object.
+     * @param collision The collision system.
      */
     public RenderSystem(OrthographicCamera camera, OrthogonalTiledMapRenderer mapRenderer, EventOrchestrator events,
-                        UoYMazeGame game) {
+                        UoYMazeGame game, MapCollisionSystem collision) {
         // Initialises all the visual components when the game is run.
         this.GAME = game;
         this.CAMERA = camera;
@@ -49,8 +54,12 @@ public class RenderSystem extends EntitySystem {
         this.EVENTS = events;
         FONT.setColor(Color.YELLOW);
         FONT.getData().setScale(2f);
-        texture = new Texture(Gdx.files.internal("assets/sprites/Character.png"));
+        characterSprite = new Texture(Gdx.files.internal("assets/sprites/Character.png"));
+        characterWithSeedsSprite = new Texture(Gdx.files.internal("assets/sprites/CharacterWithSeeds.png"));
+        characterGreenSprite = new Texture(Gdx.files.internal("assets/sprites/GreenCharacter.png"));
+        characterGreenWithSeedsSprite = new Texture(Gdx.files.internal("assets/sprites/GreenCharacterWithSeeds.png"));
         player = new SpriteBatch();
+        this.COLLISION = collision;
     }
 
     /**
@@ -96,8 +105,19 @@ public class RenderSystem extends EntitySystem {
 
         // Draws the player positioned in the middle of the screen.
         player.begin();
-        player.draw(texture, (WORLD_WIDTH - (TILE_SIZE * 2f)) /2f, (WORLD_HEIGHT - (TILE_SIZE * 2f)) /2f,
-                    TILE_SIZE * 2.1f, TILE_SIZE * 2.1f);
+        if (COLLISION.playerHasSeeds && EVENTS.isHiddenEventActive()) {
+            player.draw(characterGreenWithSeedsSprite, (WORLD_WIDTH - (TILE_SIZE * 2f)) /2f, (WORLD_HEIGHT - (TILE_SIZE * 2f)) /2f,
+                TILE_SIZE * 2.1f, TILE_SIZE * 2.1f);
+        } else if (COLLISION.playerHasSeeds && !EVENTS.isHiddenEventActive()) {
+            player.draw(characterWithSeedsSprite, (WORLD_WIDTH - (TILE_SIZE * 2f)) /2f, (WORLD_HEIGHT - (TILE_SIZE * 2f)) /2f,
+                TILE_SIZE * 2.1f, TILE_SIZE * 2.1f);
+        } else if (!COLLISION.playerHasSeeds && EVENTS.isHiddenEventActive()) {
+            player.draw(characterGreenSprite, (WORLD_WIDTH - (TILE_SIZE * 2f)) /2f, (WORLD_HEIGHT - (TILE_SIZE * 2f)) /2f,
+                TILE_SIZE * 2.1f, TILE_SIZE * 2.1f);
+        } else {
+            player.draw(characterSprite, (WORLD_WIDTH - (TILE_SIZE * 2f)) /2f, (WORLD_HEIGHT - (TILE_SIZE * 2f)) /2f,
+                TILE_SIZE * 2.1f, TILE_SIZE * 2.1f);
+        }
         player.end();
 
         if (EVENTS.isGameWon() && PLAYERS.size() > 0) {

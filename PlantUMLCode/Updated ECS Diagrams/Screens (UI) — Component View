@@ -14,18 +14,19 @@ skinparam wrapWidth 80
 top to bottom direction
 scale max 16384 width
 
-component "GameOrchestrator" as GameOrchestrator
-component "PlayerControlSystem" as PlayerControlSystem
-component "RenderSystem" as RenderSystem
+component "GameOrchestrator" 
+component "EventOrchestrator" 
+
 
 package "Screens" as Screens {
   component "MazeGame"
   component "StartScreen"
   component "GameScreen"
   component "PauseScreen"
-  component "GameOverScreen"
+  component "WinScreen"
+  component "LoseScreen"
   component "HUD: Timer"
-  component "Popups"
+  component "EventMessage"
 }
 
 package "Other Objects" as OtherPkg {
@@ -35,17 +36,19 @@ package "Other Objects" as OtherPkg {
 
 MazeGame --> StartScreen
 MazeGame --> GameScreen
-StartScreen --> GameOrchestrator
-GameScreen --> PlayerControlSystem
-RenderSystem --> GameScreen
-
-GameOrchestrator --> "PauseScreen"
-GameOrchestrator --> "GameOverScreen"
-GameOrchestrator --> "Score"
+GameScreen --> "HUD: Timer"
+GameOrchestrator --> PauseScreen
+GameOrchestrator --> WinScreen
+GameOrchestrator --> LoseScreen
+GameOrchestrator --> Score
 GameOrchestrator --> "HUD: Timer"
-GameOrchestrator --> "Popups"
-
-
+GameOrchestrator --> EventMessage
+EventOrchestrator --> Timer
+EventOrchestrator --> Score
+EventOrchestrator --> WinScreen
+EventOrchestrator --> LoseScreen
 "HUD: Timer" .. Timer
+Score --> WinScreen
+Score --> LoseScreen
 
 @enduml
