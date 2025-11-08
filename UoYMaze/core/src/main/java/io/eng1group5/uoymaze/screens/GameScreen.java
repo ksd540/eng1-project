@@ -10,17 +10,16 @@ import com.badlogic.gdx.maps.tiled.TiledMap;
 import com.badlogic.gdx.maps.tiled.TmxMapLoader;
 import com.badlogic.gdx.maps.tiled.renderers.OrthogonalTiledMapRenderer;
 import com.badlogic.gdx.utils.viewport.FillViewport;
-
 import com.badlogic.gdx.utils.viewport.ScreenViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import io.eng1group5.uoymaze.EntityComponentSystem.orchestrators.GameOrchestrator;
 import com.badlogic.gdx.audio.Music;
+import com.badlogic.gdx.graphics.Texture;
 
 /**
  * The game screen (in which the user will play the maze game)
  */
 public class GameScreen implements Screen {
-
     // Used for displaying game
     private GameOrchestrator gameOrchestrator;
     private OrthographicCamera gameCamera;
@@ -34,6 +33,13 @@ public class GameScreen implements Screen {
 
     // UoYMazeGame GAME is responsible for handling multiple screens
     private final UoYMazeGame GAME;
+
+    // Used for displaying background images.#
+    private SpriteBatch buildingsSpriteBatch;
+    private Texture CentralHall;
+    private Texture RonCooke;
+    private Texture Nisa;
+    private Texture IanWand;
 
     Music music;
 
@@ -78,10 +84,16 @@ public class GameScreen implements Screen {
         this.glyphLayout = new GlyphLayout();
         // The spritebatch is used to draw the timer to the screen
         timerSpriteBatch = new SpriteBatch();
-
+        //The spritebatch is used to draw background buildings
+        buildingsSpriteBatch = new SpriteBatch();
         // Loads the tilemap.
         TiledMap map = new TmxMapLoader().load("maps/maze.tmx");
         OrthogonalTiledMapRenderer renderer = new OrthogonalTiledMapRenderer(map, 1f);
+        //Loads the building images.
+        CentralHall = new Texture(Gdx.files.internal("assets/maps/MapComponents/CentralHall.png"));
+        RonCooke = new Texture(Gdx.files.internal("assets/maps/MapComponents/RonCooke.png"));
+        Nisa = new Texture(Gdx.files.internal("assets/maps/MapComponents/Nisa.png"));
+        IanWand = new Texture(Gdx.files.internal("assets/maps/MapComponents/IanWand.png"));
 
         // Creates the main game orchestrator.
         gameOrchestrator = new GameOrchestrator(map, gameCamera, renderer, GAME);
@@ -107,7 +119,23 @@ public class GameScreen implements Screen {
         gameCamera.update();
         gameOrchestrator.update(delta);
 
+        this.drawBuildings();
         this.drawTimer();
+    }
+
+    /**
+     * Draws buildings in background.
+     */
+    public void drawBuildings() {
+        buildingsSpriteBatch.setProjectionMatrix(gameCamera.combined);
+
+        //Full map size is 1600x1600. Building positions based off map.
+        buildingsSpriteBatch.begin();
+        buildingsSpriteBatch.draw(CentralHall, 1290f, 1470f);
+        buildingsSpriteBatch.draw(RonCooke, 1000f, 70f, 288f, 192f);
+        buildingsSpriteBatch.draw(Nisa, 420f, 704f);
+        buildingsSpriteBatch.draw(IanWand, 20f, 1445f, 384f, 256f);
+        buildingsSpriteBatch.end();
     }
 
     /**
@@ -178,5 +206,6 @@ public class GameScreen implements Screen {
     public void dispose() {
         gameOrchestrator.dispose();
         timerSpriteBatch.dispose();
+        buildingsSpriteBatch.dispose();
     }
 }
