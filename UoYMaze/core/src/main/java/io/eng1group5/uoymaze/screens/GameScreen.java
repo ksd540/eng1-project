@@ -25,7 +25,7 @@ public class GameScreen implements Screen {
     private OrthographicCamera gameCamera;
     private FillViewport gameViewport;
 
-    // Used for displaying timer
+    // Viewport and SpriteBatch used for displaying text and background buildings
     private Viewport viewport;
     private SpriteBatch spriteBatch;
     private GlyphLayout glyphLayout;
@@ -34,8 +34,6 @@ public class GameScreen implements Screen {
     // UoYMazeGame GAME is responsible for handling multiple screens
     private final UoYMazeGame GAME;
 
-    // Used for displaying background images.#
-    private SpriteBatch buildingsSpriteBatch;
     private Texture CentralHall;
     private Texture RonCooke;
     private Texture Nisa;
@@ -170,7 +168,7 @@ public class GameScreen implements Screen {
      * Draws buildings in background.
      */
     public void drawBuildings() {
-        buildingsSpriteBatch.setProjectionMatrix(gameCamera.combined);
+        spriteBatch.setProjectionMatrix(gameCamera.combined);
 
         //Full map size is 1600x1600. Building positions based off map.
         spriteBatch.begin();
