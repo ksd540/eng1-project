@@ -10,30 +10,36 @@ import com.badlogic.gdx.maps.tiled.TiledMap;
 import com.badlogic.gdx.maps.tiled.TmxMapLoader;
 import com.badlogic.gdx.maps.tiled.renderers.OrthogonalTiledMapRenderer;
 import com.badlogic.gdx.utils.viewport.FillViewport;
-
 import com.badlogic.gdx.utils.viewport.ScreenViewport;
 import com.badlogic.gdx.utils.viewport.Viewport;
 import io.eng1group5.uoymaze.EntityComponentSystem.orchestrators.GameOrchestrator;
 import com.badlogic.gdx.audio.Music;
+import com.badlogic.gdx.graphics.Texture;
 
 /**
  * The game screen (in which the user will play the maze game)
  */
 public class GameScreen implements Screen {
-
     // Used for displaying game
     private GameOrchestrator gameOrchestrator;
     private OrthographicCamera gameCamera;
     private FillViewport gameViewport;
 
     // Used for displaying timer
-    private Viewport userInfoViewport;
-    private SpriteBatch userInfoSpriteBatch;
+    private Viewport viewport;
+    private SpriteBatch spriteBatch;
     private GlyphLayout glyphLayout;
     private final BitmapFont FONT;
 
     // UoYMazeGame GAME is responsible for handling multiple screens
     private final UoYMazeGame GAME;
+
+    // Used for displaying background images.#
+    private SpriteBatch buildingsSpriteBatch;
+    private Texture CentralHall;
+    private Texture RonCooke;
+    private Texture Nisa;
+    private Texture IanWand;
 
     Music music;
 
@@ -70,16 +76,20 @@ public class GameScreen implements Screen {
         // These are separate to the game camera and viewport to allow the timer to stay the same size
         // and in the right place when the window is resized
         OrthographicCamera timerCamera = new OrthographicCamera();
-        this.userInfoViewport = new ScreenViewport(timerCamera);
+        this.viewport = new ScreenViewport(timerCamera);
         // The glyph layout deals with the text positioning and wrapping
         // It allows the text to be redrawn in the correct place at the correct size when the screen is resized
         this.glyphLayout = new GlyphLayout();
-        // The spritebatch is used to draw the timer to the screen
-        userInfoSpriteBatch = new SpriteBatch();
-
+        //The spritebatch is used to draw the text and background buildings
+        spriteBatch = new SpriteBatch();
         // Loads the tilemap.
         TiledMap map = new TmxMapLoader().load("maps/maze.tmx");
         OrthogonalTiledMapRenderer renderer = new OrthogonalTiledMapRenderer(map, 1f);
+        //Loads the building images.
+        CentralHall = new Texture(Gdx.files.internal("assets/maps/MapComponents/CentralHall.png"));
+        RonCooke = new Texture(Gdx.files.internal("assets/maps/MapComponents/RonCooke.png"));
+        Nisa = new Texture(Gdx.files.internal("assets/maps/MapComponents/Nisa.png"));
+        IanWand = new Texture(Gdx.files.internal("assets/maps/MapComponents/IanWand.png"));
 
         // Creates the main game orchestrator.
         gameOrchestrator = new GameOrchestrator(map, gameCamera, renderer, GAME);
@@ -92,7 +102,7 @@ public class GameScreen implements Screen {
     }
 
     /**
-     * Uses the userInfoSpriteBatch to write text to the screen that stays stationary. For the ease
+     * Uses the spriteBatch to write text to the screen that stays stationary. For the ease
      * of the programmer, the parameters drawFromLeft and drawFromTop can be changed to
      * make it easier to draw text nearer to different sides of the screen. For example, leaving
      * both as true will make (0, 0) the top left corner, while both as false will make (0, 0) the
@@ -107,10 +117,10 @@ public class GameScreen implements Screen {
      */
     private void writeTextToScreen(String text, BitmapFont FONT, float textPadding, float xPosition,
                                          float yPosition, boolean drawFromLeft, boolean drawFromTop) {
-        userInfoViewport.apply();
+        viewport.apply();
         // Sets the projection matrix for the sprite batch (which effectively draws the objects on the screen)
         // This calculates the size of objects on the screen according to the camera and the viewport
-        userInfoSpriteBatch.setProjectionMatrix(userInfoViewport.getCamera().combined);
+        spriteBatch.setProjectionMatrix(viewport.getCamera().combined);
 
         // This allows the timer to be scaled properly when the screen is resized
         glyphLayout.setText(FONT, formatTimeLeft(gameOrchestrator.getEventOrchestrator().getTimeLeft()));
@@ -119,14 +129,14 @@ public class GameScreen implements Screen {
         // The variables drawFromLeft and drawFromTop can be used to more easily write text nearer to
         // different edges of the screen.
         xPosition = (drawFromLeft) ? glyphLayout.width * textPadding - xPosition :
-                                (userInfoViewport.getWorldWidth() - glyphLayout.width) * textPadding - xPosition;
-        yPosition = (drawFromTop) ? userInfoViewport.getWorldHeight() * textPadding - yPosition :
-                                (userInfoViewport.getWorldHeight() - glyphLayout.height) * textPadding - yPosition;
+                                (viewport.getWorldWidth() - glyphLayout.width) * textPadding - xPosition;
+        yPosition = (drawFromTop) ? viewport.getWorldHeight() * textPadding - yPosition :
+                                (viewport.getWorldHeight() - glyphLayout.height) * textPadding - yPosition;
 
-        userInfoSpriteBatch.begin();
+        spriteBatch.begin();
         // Drawing the timer text to the screen at coordinates (timerX, timerY)
-        FONT.draw(userInfoSpriteBatch, text, xPosition, yPosition);
-        userInfoSpriteBatch.end();
+        FONT.draw(spriteBatch, text, xPosition, yPosition);
+        spriteBatch.end();
     }
 
     /**
@@ -152,7 +162,23 @@ public class GameScreen implements Screen {
         gameOrchestrator.update(delta);
         String eventMessage = gameOrchestrator.getEventMessage();
         if(!eventMessage.isEmpty()) this.writeEventMessage(eventMessage);
+        this.drawBuildings();
         this.drawTimer();
+    }
+
+    /**
+     * Draws buildings in background.
+     */
+    public void drawBuildings() {
+        buildingsSpriteBatch.setProjectionMatrix(gameCamera.combined);
+
+        //Full map size is 1600x1600. Building positions based off map.
+        spriteBatch.begin();
+        spriteBatch.draw(CentralHall, 1290f, 1470f);
+        spriteBatch.draw(RonCooke, 1000f, 70f, 288f, 192f);
+        spriteBatch.draw(Nisa, 420f, 704f);
+        spriteBatch.draw(IanWand, 20f, 1445f, 384f, 256f);
+        spriteBatch.end();
     }
 
     /**
@@ -187,7 +213,7 @@ public class GameScreen implements Screen {
     @Override
     public void resize(int width, int height) {
         gameViewport.update(width, height, true);
-        userInfoViewport.update(width, height, true);
+        viewport.update(width, height, true);
     }
 
     @Override
@@ -204,6 +230,6 @@ public class GameScreen implements Screen {
     @Override
     public void dispose() {
         gameOrchestrator.dispose();
-        userInfoSpriteBatch.dispose();
+        spriteBatch.dispose();
     }
 }
