@@ -21,7 +21,7 @@ public class LoseScreen implements Screen {
      */
     public LoseScreen(UoYMazeGame game) {
         this.GAME = game;
-        backgroundImage = new Texture("assets/maps/startScreenBackground.png");
+        backgroundImage = new Texture("maps/startScreenBackground.png");
     }
 
     /**

@@ -27,10 +27,11 @@ public class UoYMazeGame extends Game {
 
         batch = new SpriteBatch();
         shapeRenderer = new ShapeRenderer();
-        font = new BitmapFont(Gdx.files.internal("assets/fonts/CascadiaCode32.fnt"));
-        boldFont = new BitmapFont(Gdx.files.internal("assets/fonts/CascadiaCode42Bold.fnt"));
-        italicFont = new BitmapFont(Gdx.files.internal("assets/fonts/CascadiaCode25Italic.fnt"));
-        outlinedFont = new BitmapFont(Gdx.files.internal("assets/fonts/CascadiaCode25WhiteOutlined.fnt"));
+
+        font = new BitmapFont(Gdx.files.internal("CascadiaCode32.fnt"));
+        boldFont = new BitmapFont(Gdx.files.internal("CascadiaCode42Bold.fnt"));
+        italicFont = new BitmapFont(Gdx.files.internal("CascadiaCode25Italic.fnt"));
+        outlinedFont = new BitmapFont(Gdx.files.internal("CascadiaCode25WhiteOutlined.fnt"));
 
         this.setStartScreen();
 

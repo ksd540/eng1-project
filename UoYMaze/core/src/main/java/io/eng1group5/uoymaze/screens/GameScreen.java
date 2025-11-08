@@ -54,7 +54,7 @@ public class GameScreen implements Screen {
     public GameScreen(UoYMazeGame game) {
         this.GAME = game;
 
-        this.FONT = new BitmapFont(Gdx.files.internal("assets/fonts/CascadiaCode25WhiteOutlined.fnt"));
+        this.FONT = new BitmapFont(Gdx.files.internal("CascadiaCode25WhiteOutlined.fnt"));
 
         // 320x240 is NOT the resolution. Changing these values will change the amount of space visible on screen.
         // smaller viewport = more zoomed in.
@@ -85,10 +85,10 @@ public class GameScreen implements Screen {
         TiledMap map = new TmxMapLoader().load("maps/maze.tmx");
         OrthogonalTiledMapRenderer renderer = new OrthogonalTiledMapRenderer(map, 1f);
         //Loads the building images.
-        CentralHall = new Texture(Gdx.files.internal("assets/maps/MapComponents/CentralHall.png"));
-        RonCooke = new Texture(Gdx.files.internal("assets/maps/MapComponents/RonCooke.png"));
-        Nisa = new Texture(Gdx.files.internal("assets/maps/MapComponents/Nisa.png"));
-        IanWand = new Texture(Gdx.files.internal("assets/maps/MapComponents/IanWand.png"));
+        CentralHall = new Texture(Gdx.files.internal("maps/MapComponents/CentralHall.png"));
+        RonCooke = new Texture(Gdx.files.internal("maps/MapComponents/RonCooke.png"));
+        Nisa = new Texture(Gdx.files.internal("maps/MapComponents/Nisa.png"));
+        IanWand = new Texture(Gdx.files.internal("maps/MapComponents/IanWand.png"));
 
         // Creates the main game orchestrator.
         gameOrchestrator = new GameOrchestrator(map, gameCamera, renderer, GAME);
@@ -101,7 +101,7 @@ public class GameScreen implements Screen {
      */
     @Override
     public void show() {
-      
+
         music = Gdx.audio.newMusic(Gdx.files.internal("music.mp3"));
 
         Gdx.input.setInputProcessor(new InputAdapter() {
@@ -180,7 +180,7 @@ public class GameScreen implements Screen {
     @Override
     public void render(float delta) {
         delta = Gdx.graphics.getDeltaTime();
-       
+
         gameViewport.apply();
         gameCamera.update();
         gameOrchestrator.update(delta);
@@ -189,10 +189,10 @@ public class GameScreen implements Screen {
         String eventMessage = gameOrchestrator.getEventMessage();
         if(!eventMessage.isEmpty()) this.writeEventMessage(eventMessage);
         this.drawTimer();
-      
+
         int width = Gdx.graphics.getWidth();
         int height = Gdx.graphics.getHeight();
-        
+
         GAME.batch.begin();
         GAME.batch.getProjectionMatrix().setToOrtho2D(0, 0, width, height);
         GAME.outlinedFont.draw(GAME.batch, "press space to pause", width * 0.05f,

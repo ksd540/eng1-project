@@ -54,10 +54,10 @@ public class RenderSystem extends EntitySystem {
         this.EVENTS = events;
         FONT.setColor(Color.YELLOW);
         FONT.getData().setScale(2f);
-        characterSprite = new Texture(Gdx.files.internal("assets/sprites/Character.png"));
-        characterWithSeedsSprite = new Texture(Gdx.files.internal("assets/sprites/CharacterWithSeeds.png"));
-        characterGreenSprite = new Texture(Gdx.files.internal("assets/sprites/GreenCharacter.png"));
-        characterGreenWithSeedsSprite = new Texture(Gdx.files.internal("assets/sprites/GreenCharacterWithSeeds.png"));
+        characterSprite = new Texture(Gdx.files.internal("sprites/Character.png"));
+        characterWithSeedsSprite = new Texture(Gdx.files.internal("sprites/CharacterWithSeeds.png"));
+        characterGreenSprite = new Texture(Gdx.files.internal("sprites/GreenCharacter.png"));
+        characterGreenWithSeedsSprite = new Texture(Gdx.files.internal("sprites/GreenCharacterWithSeeds.png"));
         player = new SpriteBatch();
         this.COLLISION = collision;
     }

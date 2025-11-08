@@ -24,7 +24,7 @@ public class StartScreen implements Screen {
      */
     public StartScreen(UoYMazeGame game) {
         this.GAME = game;
-        backgroundImage = new Texture("assets/maps/startScreenBackground.png");
+        backgroundImage = new Texture("maps/startScreenBackground.png");
     }
 
     /**

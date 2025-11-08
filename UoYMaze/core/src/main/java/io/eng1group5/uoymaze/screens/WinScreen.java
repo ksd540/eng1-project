@@ -24,7 +24,7 @@ public class WinScreen implements Screen {
      */
     public WinScreen(UoYMazeGame game, float secondsLeft) {
         this.GAME = game;
-        this.backgroundImage = new Texture("assets/maps/startScreenBackground.png");
+        this.backgroundImage = new Texture("maps/startScreenBackground.png");
         this.timeLeftString = formatTimeLeft(secondsLeft);
         this.score = calculateScore(secondsLeft);
 

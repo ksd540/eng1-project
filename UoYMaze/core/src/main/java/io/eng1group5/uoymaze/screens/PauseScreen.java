@@ -24,7 +24,7 @@ public class PauseScreen implements Screen {
     public PauseScreen(UoYMazeGame game, GameScreen gameScreen) {
         this.GAME = game;
         this.gameScreen = gameScreen;
-        backgroundImage = new Texture("assets/maps/startScreenBackground.png");
+        backgroundImage = new Texture("maps/startScreenBackground.png");
     }
 
     /**
@@ -63,9 +63,9 @@ public class PauseScreen implements Screen {
     }
 
     /**
-     * Resizes the assets on screen to fit on the screen 
+     * Resizes the assets on screen to fit on the screen
      * when the resolution changes (e.g. fullscreened).
-     * 
+     *
      * @param width Width of screen
      * @param height Height of screen
      */
