@@ -71,6 +71,10 @@ public class StartScreen implements Screen {
             Gdx.graphics.getWidth() * .10f, Gdx.graphics.getHeight() * .5f, Gdx.graphics.getWidth()*0.9f,
             -1, true);
 
+        GAME.italicFont.draw(GAME.batch, "Escape faster for a higher score.",
+            Gdx.graphics.getWidth() * .10f, Gdx.graphics.getHeight() * .4f, Gdx.graphics.getWidth()*0.9f,
+            -1, true);
+
         GAME.font.draw(GAME.batch, "You have 5 minutes! Press space to play.", Gdx.graphics.getWidth() * .10f,
             Gdx.graphics.getHeight() * .15f);
 
