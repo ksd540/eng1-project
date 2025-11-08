@@ -1,6 +1,8 @@
 package io.eng1group5.uoymaze.screens;
 
 import com.badlogic.gdx.Gdx;
+import com.badlogic.gdx.Input;
+import com.badlogic.gdx.InputAdapter;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.g2d.BitmapFont;
@@ -45,19 +47,14 @@ public class GameScreen implements Screen {
 
     /**
      * Constructor
+     * Creates the renderer, camera and map to create a GameOrchestrator.
      *
      * @param game The UoYMazeGame object used to manage multiple screens
      */
     public GameScreen(UoYMazeGame game) {
         this.GAME = game;
-        this.FONT = new BitmapFont(Gdx.files.internal("assets/fonts/CascadiaCode25WhiteOutlined.fnt"));    }
 
-    /**
-     * Creates cameras, map, renderers and game orchestrator, then renders the game.
-     * Automatically called when this screen becomes the current screen
-     */
-    @Override
-    public void show() {
+        this.FONT = new BitmapFont(Gdx.files.internal("assets/fonts/CascadiaCode25WhiteOutlined.fnt"));
 
         // 320x240 is NOT the resolution. Changing these values will change the amount of space visible on screen.
         // smaller viewport = more zoomed in.
@@ -95,6 +92,27 @@ public class GameScreen implements Screen {
 
         // Creates the main game orchestrator.
         gameOrchestrator = new GameOrchestrator(map, gameCamera, renderer, GAME);
+    }
+
+    /**
+     * Renders the game and checks for space key, when space is pressed the game is
+     * paused.
+     * Automatically called when this screen becomes the current screen
+     */
+    @Override
+    public void show() {
+      
+        music = Gdx.audio.newMusic(Gdx.files.internal("music.mp3"));
+
+        Gdx.input.setInputProcessor(new InputAdapter() {
+            @Override
+            public boolean keyDown(int keyCode) {
+                if (keyCode == Input.Keys.SPACE) {
+                    pause();
+                }
+                return true;
+            }
+        });
 
         GAME.render();
 
@@ -151,14 +169,18 @@ public class GameScreen implements Screen {
 
     /**
      * Renders the new frame using the GameOrchestrator's update method.
-     * Continually called while GameScreen is showing, this allows the game to be animated.
+     * Renders text to the screen using UoYMaze's sprite batch.
+     * Continually called while GameScreen is showing, this allows the game to be
+     * animated.
      *
      * @param delta The time in seconds since the last render.
+     * @param width Width of screen.
+     * @param height Height of screen.
      */
     @Override
     public void render(float delta) {
         delta = Gdx.graphics.getDeltaTime();
-
+       
         gameViewport.apply();
         gameCamera.update();
         gameOrchestrator.update(delta);
@@ -167,6 +189,15 @@ public class GameScreen implements Screen {
         String eventMessage = gameOrchestrator.getEventMessage();
         if(!eventMessage.isEmpty()) this.writeEventMessage(eventMessage);
         this.drawTimer();
+      
+        int width = Gdx.graphics.getWidth();
+        int height = Gdx.graphics.getHeight();
+        
+        GAME.batch.begin();
+        GAME.batch.getProjectionMatrix().setToOrtho2D(0, 0, width, height);
+        GAME.outlinedFont.draw(GAME.batch, "press space to pause", width * 0.05f,
+                height * 0.1f);
+        GAME.batch.end();
     }
 
     /**
@@ -224,11 +255,17 @@ public class GameScreen implements Screen {
         textViewport.update(width, height, true);
     }
 
+    /**
+     * Sets screen to pause screen, passing the screen that called the method.
+     */
     @Override
-    public void pause() {}
+    public void pause() {
+        GAME.setScreen(new PauseScreen(GAME, this));
+    }
 
     @Override
-    public void resume() {}
+    public void resume() {
+    }
 
     @Override
     public void hide() {

@@ -28,7 +28,8 @@ public class StartScreen implements Screen {
     }
 
     /**
-     * Listens for space key press, when this happens set current screen to game screen
+     * Listens for space key press, when this happens set current screen to game
+     * screen
      * Automatically called when this screen becomes the current screen
      */
     @Override
@@ -62,10 +63,10 @@ public class StartScreen implements Screen {
 
         // Write text on top of background image
         GAME.boldFont.draw(GAME.batch, "UoY Maze Escape!", Gdx.graphics.getWidth() * .30f,
-            Gdx.graphics.getHeight() * .85f);
+                Gdx.graphics.getHeight() * .85f);
 
         GAME.font.draw(GAME.batch, "Escape the maze by finding Central Hall.", Gdx.graphics.getWidth() * .10f,
-            Gdx.graphics.getHeight() * .65f);
+                Gdx.graphics.getHeight() * .65f);
 
         GAME.italicFont.draw(GAME.batch, "Remember that ducks enjoy seeds, and that the damp can make you disorientated.",
             Gdx.graphics.getWidth() * .10f, Gdx.graphics.getHeight() * .5f, Gdx.graphics.getWidth()*0.9f,
@@ -76,7 +77,7 @@ public class StartScreen implements Screen {
             -1, true);
 
         GAME.font.draw(GAME.batch, "You have 5 minutes! Press space to play.", Gdx.graphics.getWidth() * .10f,
-            Gdx.graphics.getHeight() * .15f);
+                Gdx.graphics.getHeight() * .15f);
 
         GAME.batch.end();
     }
@@ -93,16 +94,19 @@ public class StartScreen implements Screen {
     }
 
     @Override
-    public void pause() {}
+    public void pause() {
+    }
 
     @Override
-    public void resume() {}
+    public void resume() {
+    }
 
     @Override
-    public void hide(){
+    public void hide() {
         Gdx.input.setInputProcessor(null);
     }
 
     @Override
-    public void dispose() {}
+    public void dispose() {
+    }
 }
