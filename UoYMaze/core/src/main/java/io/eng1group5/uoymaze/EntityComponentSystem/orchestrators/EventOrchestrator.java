@@ -27,7 +27,7 @@ public class EventOrchestrator {
         }
         if ("SPEED_BOOST".equals(event)) {
             ActivateSpeedBoost();
-            this.eventMessage = "Inhaler collected! Speed boost!";
+            this.eventMessage = "You found an inhaler! Speed boost!";
         }
         if ("HIDDEN_EVENT".equals(event)) {
             ActivateHiddenEvent();
