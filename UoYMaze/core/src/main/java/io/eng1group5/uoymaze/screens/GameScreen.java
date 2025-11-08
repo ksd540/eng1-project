@@ -41,7 +41,7 @@ public class GameScreen implements Screen {
 
     /**
      * Constructor
-     * also creates the renderer, camera and map to create a GameOrchestrator
+     * Creates the renderer, camera and map to create a GameOrchestrator.
      *
      * @param game The UoYMazeGame object used to manage multiple screens
      */
@@ -83,7 +83,7 @@ public class GameScreen implements Screen {
     }
 
     /**
-     * renders the game and checks for space key, when space is pressed the game is
+     * Renders the game and checks for space key, when space is pressed the game is
      * paused.
      * Automatically called when this screen becomes the current screen
      */
@@ -111,11 +111,13 @@ public class GameScreen implements Screen {
 
     /**
      * Renders the new frame using the GameOrchestrator's update method.
+     * Renders text to the screen using UoYMaze's sprite batch.
      * Continually called while GameScreen is showing, this allows the game to be
      * animated.
-     * also renders any text that should show on this screen.
      *
      * @param delta The time in seconds since the last render.
+     * @param width Width of screen.
+     * @param height Height of screen.
      */
     @Override
     public void render(float delta) {
@@ -191,7 +193,7 @@ public class GameScreen implements Screen {
     }
 
     /**
-     * sets screen to pause screen, passing the GameScreen that called the method
+     * Sets screen to pause screen, passing the screen that called the method.
      */
     @Override
     public void pause() {
