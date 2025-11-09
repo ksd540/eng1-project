@@ -67,7 +67,6 @@ package "Other Objects" as OtherPkg {
 }
 
 package "Events" as EventsPkg {
-  component "EventBus"
   component "InhalerEvent"
   component "HiddenEvent"
   component "NegativeEvent"
