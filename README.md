@@ -6,8 +6,8 @@ The game can be run from the main method in UoYMaze/lwjgl3/src/main/java/io/eng1
 
 The code's entry point to the game is the create() method in UoYMaze/core/src/main/java/io/eng1group5/uoymaze/screens/UoYMazeGame.java
 
-IntelliJ might have trouble recognising the project structure and may not run the program.
-If this happens, try the following method:
+IntelliJ might have trouble recognising the project structure. This might cause file not found errors, or it might cause IntelliJ to not recognise the main method and refuse to run the program at all.
+If this happens, try the following:
   1. Close the project
   2. In IntelliJ, go to File then click Open
   3. In your file system, navigate to the build.gradle file in the folder UoYMaze
