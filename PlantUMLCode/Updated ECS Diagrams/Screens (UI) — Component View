@@ -1,6 +1,6 @@
 @startuml
 title Screens (UI) — Component View
-
+allowmixing
 skinparam dpi 100
 skinparam shadowing false
 skinparam componentStyle rectangle
@@ -14,17 +14,17 @@ skinparam wrapWidth 80
 top to bottom direction
 scale max 16384 width
 
-component "GameOrchestrator" 
-component "EventOrchestrator" 
+class "GameOrchestrator" 
+class "EventOrchestrator" 
 
 
 package "Screens" as Screens {
-  component "MazeGame"
-  component "StartScreen"
-  component "GameScreen"
-  component "PauseScreen"
-  component "WinScreen"
-  component "LoseScreen"
+  class "UoYMazeGame"
+  class "StartScreen"
+  class "GameScreen"
+  class "PauseScreen"
+  class "WinScreen"
+  class "LoseScreen"
   component "HUD: Timer"
   component "EventMessage"
 }
@@ -34,8 +34,8 @@ package "Other Objects" as OtherPkg {
   component "Timer"
 }
 
-MazeGame --> StartScreen
-MazeGame --> GameScreen
+UoYMazeGame --> StartScreen
+UoYMazeGame --> GameScreen
 GameScreen --> "HUD: Timer"
 GameOrchestrator --> PauseScreen
 GameOrchestrator --> WinScreen

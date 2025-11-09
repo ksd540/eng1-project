@@ -1,6 +1,6 @@
 @startuml
 title Systems, Orchestrators, Events, and Other Objects
-
+allowmixing
 skinparam dpi 100
 skinparam shadowing false
 skinparam componentStyle rectangle
@@ -11,20 +11,20 @@ skinparam nodesep 22
 skinparam ranksep 28
 skinparam ArrowThickness 1
 skinparam wrapWidth 80
-top to bottom direction
-scale max 16384 width
+left to right direction
+
 
 package "Orchestrators" as Orchs {
-  component "GameOrchestrator"
-  component "EventOrchestrator"
+  class "GameOrchestrator"
+  class "EventOrchestrator"
 }
 
 package "Systems" as SystemsPkg {
-  component "PlayerControlSystem"
-  component "MovementSystem"
-  component "MapCollisionSystem"
-  component "RenderSystem"
-  component "GameOverConditions"
+  class "PlayerControlSystem"
+  class "MovementSystem"
+  class "MapCollisionSystem"
+  class "RenderSystem"
+  class "GameOverConditions"
 }
 
 package "World" as WorldPkg {
@@ -34,9 +34,9 @@ package "World" as WorldPkg {
 }
 
 package "ECS Components" as ECSPkg {
-  component "PlayerComponent"
-  component "MovementComponent"
-  component "PositionComponent"
+  class "PlayerComponent"
+  class "MovementComponent"
+  class "PositionComponent"
 }
 
 package "Other Objects" as OtherPkg {
@@ -50,7 +50,6 @@ package "Other Objects" as OtherPkg {
 }
 
 package "Events" as EventsPkg {
-  component "EventBus"
   component "InhalerEvent"
   component "HiddenEvent"
   component "NegativeEvent"
@@ -60,17 +59,16 @@ package "Events" as EventsPkg {
 
 GameOrchestrator --> SystemsPkg
 GameOrchestrator --> EventOrchestrator
-EventOrchestrator --> EventsPkg
-
-SystemsPkg --> WorldPkg
 SystemsPkg --> ECSPkg
-
-
+EventOrchestrator --> Timer
+EventOrchestrator --> Score
+EventOrchestrator --> EventsPkg
+MapCollisionSystem ..> WorldPkg
+MovementSystem ..> WorldPkg
+Timer --> GameOverConditions
+SystemsPkg --> WorldPkg
 GameOrchestrator --> Score
 GameOrchestrator --> Timer
-GameOverConditions --> Score
-GameOverConditions --> Timer
-
 EventsPkg ..> OtherPkg
 SystemsPkg ..> OtherPkg
 

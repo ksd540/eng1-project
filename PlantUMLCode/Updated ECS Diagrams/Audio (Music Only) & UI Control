@@ -1,6 +1,6 @@
 @startuml
 title Audio (Music Only)
-
+allowmixing
 skinparam dpi 100
 skinparam shadowing false
 skinparam componentStyle rectangle
@@ -14,7 +14,7 @@ skinparam wrapWidth 80
 top to bottom direction
 scale max 16384 width
 
-component StartScreen
+class StartScreen
 
 
 package "Audio" as AudioPkg {
