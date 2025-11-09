@@ -1,6 +1,6 @@
 @startuml
 title High-Level Architecture Overview
-
+allowmixing
 skinparam dpi 100
 skinparam shadowing false
 skinparam componentStyle rectangle
@@ -15,18 +15,18 @@ top to bottom direction
 scale max 16384 width
 
 package "Screens" as Screens {
-  component "MazeGame"
-  component "StartScreen"
-  component "GameScreen"
-  component "PauseScreen"
-  component "WinScreen"
-  component "LoseScreen"
+  class "UoYMazeGame"
+  class "StartScreen"
+  class "GameScreen"
+  class "PauseScreen"
+  class "WinScreen"
+  class "LoseScreen"
   component "HUD: Timer"
 }
 
 package "Orchestrators" as Orchs {
-  component "GameOrchestrator"
-  component "EventOrchestrator"
+  class "GameOrchestrator"
+  class "EventOrchestrator"
 }
 
 package "World" as WorldPkg {
@@ -41,16 +41,16 @@ package "Entity" as EntityPkg {
 }
 
 package "ECS Components" as ECSPkg {
-  component "PlayerComponent"
-  component "MovementComponent"
-  component "PositionComponent"
+  class "PlayerComponent"
+  class "MovementComponent"
+  class "PositionComponent"
 }
 
 package "Systems" as SystemsPkg {
-  component "PlayerControlSystem"
-  component "MovementSystem"
-  component "MapCollisionSystem"
-  component "RenderSystem"
+  class "PlayerControlSystem"
+  class "MovementSystem"
+  class "MapCollisionSystem"
+  class "RenderSystem"
   component "GameOverConditions"
 }
 
@@ -74,8 +74,8 @@ package "Events" as EventsPkg {
   component "EventMessage"
 }
 
-MazeGame --> StartScreen
-MazeGame --> GameScreen
+UoYMazeGame --> StartScreen
+UoYMazeGame --> GameScreen
 StartScreen --> GameOrchestrator
 GameOrchestrator --> SystemsPkg
 GameOrchestrator --> EventOrchestrator
