@@ -11,8 +11,8 @@ skinparam nodesep 22
 skinparam ranksep 28
 skinparam ArrowThickness 1
 skinparam wrapWidth 80
-top to bottom direction
-scale max 16384 width
+left to right direction
+
 
 package "Orchestrators" as Orchs {
   class "GameOrchestrator"
@@ -59,17 +59,16 @@ package "Events" as EventsPkg {
 
 GameOrchestrator --> SystemsPkg
 GameOrchestrator --> EventOrchestrator
-EventOrchestrator --> EventsPkg
-
-SystemsPkg --> WorldPkg
 SystemsPkg --> ECSPkg
-
-
+EventOrchestrator --> Timer
+EventOrchestrator --> Score
+EventOrchestrator --> EventsPkg
+MapCollisionSystem ..> WorldPkg
+MovementSystem ..> WorldPkg
+Timer --> GameOverConditions
+SystemsPkg --> WorldPkg
 GameOrchestrator --> Score
 GameOrchestrator --> Timer
-GameOverConditions --> Score
-GameOverConditions --> Timer
-
 EventsPkg ..> OtherPkg
 SystemsPkg ..> OtherPkg
 
